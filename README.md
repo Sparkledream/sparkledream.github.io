@@ -10,6 +10,7 @@ Nothing appears in the gallery until it is approved. Three reports from differen
 
 | File | What it does |
 | --- | --- |
+| `start.js` | starts the website and connects to the database |
 | `server.js` | pages, sharing, review and rate limits |
 | `store.js` | keeps shared boards and their pictures in Postgres |
 | `public/studio.html` | the whole board maker |

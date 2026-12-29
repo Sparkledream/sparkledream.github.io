@@ -2,7 +2,7 @@
   "name": "vision-board-studio",
   "private": true,
   "type": "module",
-  "scripts": { "start": "node server.js", "test": "node --test" },
+  "scripts": { "start": "node start.js", "test": "node --test" },
   "engines": { "node": ">=20" },
   "dependencies": { "pg": "^8.13.0" }
 }

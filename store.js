@@ -4,7 +4,11 @@ import pg from 'pg';
 const LIST = 'id, title, name, w, h, created::float8 AS created';
 
 export async function postgres(url) {
-  const pool = new pg.Pool({ connectionString: url, max: 5 });
+  // Render's external database address only accepts encrypted connections; the internal one has no dots in its host
+  const outside = new URL(url).hostname.endsWith('.render.com');
+  const pool = new pg.Pool({ connectionString: url, max: 5, connectionTimeoutMillis: 10000, ssl: outside ? true : undefined });
+  pool.on('error', e => console.error('Database connection dropped:', e.message)); // the pool reconnects by itself
+  try { await pool.query('SELECT 1'); } catch (e) { await pool.end(); throw e; }
   await pool.query(`CREATE TABLE IF NOT EXISTS boards (
     id text PRIMARY KEY, title text NOT NULL, name text NOT NULL, w int NOT NULL, h int NOT NULL,
     img bytea NOT NULL, thumb bytea NOT NULL, status text NOT NULL DEFAULT 'pending',

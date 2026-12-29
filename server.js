@@ -1,7 +1,6 @@
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
-import { postgres, memory } from './store.js';
 
 const FILES = {
   '/': ['index.html', 'text/html; charset=utf-8'], '/studio': ['studio.html', 'text/html; charset=utf-8'],
@@ -96,11 +95,4 @@ export function app(store, adminKey) {
       if (!res.headersSent) send(typeof e.code === 'number' ? e.code : 500, { error: typeof e.code === 'number' ? e.message : 'Something went wrong. Try again.' }, { Connection: 'close' });
     }
   });
-}
-
-if (process.argv[1] === new URL(import.meta.url).pathname) {
-  const { DATABASE_URL, ADMIN_KEY, PORT = 10000, NODE_ENV } = process.env;
-  if (NODE_ENV === 'production' && !DATABASE_URL) throw new Error('Set DATABASE_URL: without it, shared boards vanish on every restart.');
-  if (!DATABASE_URL) console.warn('No DATABASE_URL: shared boards are kept in memory only.');
-  app(DATABASE_URL ? await postgres(DATABASE_URL) : memory(), ADMIN_KEY).listen(PORT, () => console.log('Listening on ' + PORT));
 }

@@ -323,10 +323,10 @@ $('cv').onpointerdown=e=>{e.preventDefault();const p=cp(e);
 $('cv').onpointermove=e=>{if(!down)return;
   if(tool==='free'){for(const q of (e.getCoalescedEvents?.().length?e.getCoalescedEvents():[e])){const p=cp(q),l=pts[pts.length-1];if(Math.hypot(p[0]-l[0],p[1]-l[1])>3/vs)pts.push(p)}}else pts=shape(down,cp(e));view()};
 $('cv').onpointerup=$('cv').onpointercancel=()=>{if(!down)return;down=null;const X=pts.map(p=>p[0]),Y=pts.map(p=>p[1]);closed=pts.length>2&&Math.max(...X)-Math.min(...X)>12/vs&&Math.max(...Y)-Math.min(...Y)>12/vs;if(!closed)pts=[];view()};
-async function snip(p,soft){const e=$('edge').checked,X=p.map(q=>q[0]),Y=p.map(q=>q[1]),x0=Math.min(...X),y0=Math.min(...Y),w=Math.max(...X)-x0,h=Math.max(...Y)-y0,m=e?Math.max(w,h)*.016:0,s=Math.min(1.5,1200/Math.max(w,h));
+async function snip(p,soft){if(!$('cut').open)return;$('cut').close();const e=$('edge').checked,X=p.map(q=>q[0]),Y=p.map(q=>q[1]),x0=Math.min(...X),y0=Math.min(...Y),w=Math.max(...X)-x0,h=Math.max(...Y)-y0,m=e?Math.max(w,h)*.016:0,s=Math.min(1.5,1200/Math.max(w,h));
   const c=document.createElement('canvas');c.width=Math.ceil((w+m*2)*s);c.height=Math.ceil((h+m*2)*s);const x=c.getContext('2d');x.scale(s,s);x.translate(m-x0,m-y0);trace(x,p,soft);x.closePath();
   if(e){x.fillStyle=x.strokeStyle='#fff';x.lineWidth=m*2;x.lineJoin='round';x.stroke();x.fill()}x.clip();x.drawImage(ph,0,0);
-  const b=await toBlob(c,'image/webp',.92),img=uid(),a=c.width/c.height,L=Math.min(dims()[1],dims()[2])*.48;$('cut').close();blobs.set(img,b);
+  const b=await toBlob(c,'image/webp',.92),img=uid(),a=c.width/c.height,L=Math.min(dims()[1],dims()[2])*.48;blobs.set(img,b);
   put({kind:'cut',img,a,w:a>1?L:L*a});upload(img,b)}
 $('snip').onclick=()=>snip(pts,tool==='free');
 $('whole').onclick=()=>{const W=ph.naturalWidth,H=ph.naturalHeight;snip([[0,0],[W,0],[W,H],[0,H]],false)};

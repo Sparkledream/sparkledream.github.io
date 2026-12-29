@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: vision-board-studio
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .

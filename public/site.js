@@ -55,7 +55,17 @@ if (!window.claude && window.top === window.self) {
     }
   };
   window.claude = { use: async n => (n === 'db' ? await open.then(() => db, () => null) : n === 'assets' ? await open.then(() => assets, () => null) : n === 'downloads' ? downloads : null) };
+  const b64 = async blob => { const u = new Uint8Array(await blob.arrayBuffer()); let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode(...u.subarray(i, i + 8192)); return btoa(s); };
   window.studio = {
+    gallery: () => fetch('/healthz').then(r => r.ok, () => false),
+    async share({ title, name, image, thumb }) {
+      const r = await fetch('/api/boards', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ title, name, image: await b64(image), thumb: await b64(thumb) }) })
+        .catch(() => { throw new Error('Could not reach the gallery. Check your connection and try again.'); });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || 'That did not send. Try again.');
+      // the token is what lets this browser remove the board later
+      try { localStorage.vbMine = JSON.stringify({ ...JSON.parse(localStorage.vbMine || '{}'), [d.id]: d.token }); } catch (e) { /* private mode */ }
+    },
     blob: id => run('blobs', 'readonly', s => s.get(id)).catch(() => undefined),
     async search(q) {
       const r = await fetch('https://api.openverse.org/v1/images/?page_size=20&mature=false&q=' + encodeURIComponent(q));

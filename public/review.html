@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Review boards</title><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}body{margin:0;padding:24px max(4vw,16px);background:#1b110b;color:#f4e9d8;font:16px/1.5 system-ui,sans-serif}
+h1{font:500 38px/1 Garamond,Georgia,serif}form,.do{display:flex;gap:8px;flex-wrap:wrap}input{font:16px system-ui;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #f4e9d855;background:none;color:inherit;flex:1 1 200px;max-width:340px}
+button{font:500 15px system-ui;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid #f4e9d855;background:none;color:inherit;cursor:pointer}.hot{background:#ead2a8;color:#24160d;border-color:#ead2a8}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:28px;margin-top:24px}img{width:100%;display:block;border-radius:3px;background:#eee3d0}article p{margin:10px 0;overflow-wrap:anywhere}[hidden]{display:none!important}
+</style></head><body><h1>Boards waiting for you</h1>
+<form id="f"><input id="key" type="password" autocomplete="current-password" aria-label="Review key" placeholder="Your review key"><button class="hot">Open</button></form><p id="msg" role="status">Boards appear in the gallery only after you approve them.</p><div id="list"></div>
+<script>{
+const $=i=>document.getElementById(i);let key='';try{key=sessionStorage.vbKey||''}catch(e){}
+const call=(p,m='GET')=>fetch(p,{method:m,headers:{authorization:'Bearer '+key}});
+async function open(){const r=await call('/api/boards?review=1').catch(()=>null);if(!r)return $('msg').textContent='Could not reach the gallery. Try again.';if(r.status===401){$('f').hidden=false;return $('msg').textContent='That key did not match.'}
+  try{sessionStorage.vbKey=key}catch(e){}$('f').hidden=true;const d=await r.json();$('list').textContent='';$('msg').textContent=d.boards.length?(d.next?'Showing the newest '+d.boards.length+'. Refresh for more once these are done.':''):'All caught up. Nothing is waiting.';
+  for(const b of d.boards){const a=document.createElement('article'),i=new Image,p=document.createElement('p'),w=document.createElement('div');i.alt=b.title;call('/board/'+b.id).then(r=>r.blob()).then(x=>i.src=URL.createObjectURL(x)).catch(()=>{});p.textContent=b.title+(b.name?' by '+b.name:'')+', '+new Date(b.created).toLocaleString();w.className='do';
+    for(const [t,v] of [['Approve','approve'],['Hide','hide']]){const k=document.createElement('button');k.textContent=t;if(v==='approve')k.className='hot';k.onclick=async()=>{const r=await call(`/api/boards/${b.id}/${v}`,'POST').catch(()=>null);if(r?.ok){a.remove();if(!$('list').children.length)open()}else $('msg').textContent='That did not go through. Try again.'};w.append(k)}
+    a.append(i,p,w);$('list').append(a)}}
+$('f').onsubmit=e=>{e.preventDefault();key=$('key').value.trim();open()};if(key)open();
+}</script></body></html>

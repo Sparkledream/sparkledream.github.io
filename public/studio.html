@@ -27,6 +27,7 @@ header{background:var(--bar);display:flex;align-items:center;gap:8px;padding:10p
 @media(max-width:560px){header{flex-wrap:wrap}#title{flex:1 0 50%}#stat{margin-right:auto}}
 </style>
 <header>
+<a class="go" id="home" href="/" hidden>Gallery</a>
 <input type="text" id="title" aria-label="Board name" placeholder="My 2027" maxlength="60">
 <span id="stat" role="status">Opening…</span>
 <button id="undo" disabled>Undo</button><button id="redo" disabled>Redo</button>
@@ -105,11 +106,18 @@ label.ck{display:inline-flex;gap:8px;align-items:center;min-height:44px;font-wei
 <div class="bar"><button id="cx">Cancel</button><button id="cr">Start over</button><label class="ck"><input type="checkbox" id="edge" checked>White paper edge</label><span class="sp"></span><button id="whole">Use whole picture</button><button id="snip" class="hot" disabled>Cut it out</button></div>
 </dialog>
 <dialog id="done" aria-label="Save your board">
-<div class="bar"><button id="dx">Back to board</button><span class="sp"></span><button id="jpg" class="hot">Save as JPEG</button><button id="pdf">Save as PDF</button></div>
+<div class="bar"><button id="dx">Back to board</button><span class="sp"></span><button id="jpg" class="hot">Save as JPEG</button><button id="pdf">Save as PDF</button><button id="share" hidden>Share to gallery</button></div>
 <div id="pw"><img id="pimg" alt="Your finished board"></div>
 <div class="bar"><p class="note" id="dn">On a phone, you can also press and hold the picture to save it to Photos.</p></div>
 </dialog>
 
+<style>
+#pub{margin:auto;width:min(460px,calc(100% - 32px));height:fit-content;max-height:calc(100% - 24px);overflow:auto;background:var(--bar);border-radius:14px;box-shadow:0 30px 80px #000}
+#pub::backdrop{background:#000a}#pub form{display:grid;gap:14px;padding:24px}#pub h2{font:500 32px/1.05 'Cormorant Garamond',Garamond,Georgia,serif;margin:0}#pub label{font-size:14px;color:var(--mute);display:grid;gap:2px}#pub p{margin:0;font-size:15px}
+</style>
+<dialog id="pub" aria-label="Share to gallery"><form id="pf"><h2>Hang it in the gallery</h2><p>Anyone will be able to see this board. It goes up once it has been reviewed, and you can remove it later from this browser.</p>
+<label>Board name<input type="text" id="pt" maxlength="60"></label><label>Your first name (optional)<input type="text" id="pn" maxlength="40" autocomplete="off"></label>
+<p class="note">Leave out anything private, and only use pictures you are happy to share publicly.</p><p id="ps" role="status" hidden></p><div class="row"><button type="submit" class="hot" id="pgo">Share it</button><button type="button" id="px">Not now</button></div></form></dialog>
 <script src="site.js"></script>
 <script>{
 const $=i=>document.getElementById(i),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -351,6 +359,15 @@ async function give(ext){const d=await dlP;if(!d){$('dn').textContent='Downloads
   try{await d.save({filename:name,data:ext==='pdf'?await pdf():jpg});$('dn').textContent='Saved '+name}
   catch(e){$('dn').textContent=e&&e.code==='declined'?'Not saved. Press the button again whenever you like.':'That did not save. Press and hold, or right-click, the picture instead.'}}
 $('finish').onclick=finish;$('jpg').onclick=()=>give('jpg');$('pdf').onclick=()=>give('pdf');$('dx').onclick=()=>$('done').close();
+
+/* ---------- sharing (website only) ---------- */
+let sent=null;
+if(window.studio){$('home').hidden=false;studio.gallery().then(ok=>$('share').hidden=!ok);
+  $('share').onclick=()=>{$('pt').value=B().title;$('ps').hidden=true;$('pgo').hidden=false;$('pgo').disabled=false;$('px').textContent='Not now';$('pub').showModal()};$('px').onclick=()=>$('pub').close();
+  $('pf').onsubmit=async e=>{e.preventDefault();if(sent===jpg)return;$('pgo').disabled=true;$('ps').hidden=false;$('ps').textContent='Sending your board…';
+    try{const at=async(n,q)=>{const i=await loadImg($('pimg').src),k=n/Math.max(i.naturalWidth,i.naturalHeight),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(i,0,0,c.width,c.height);return toBlob(c,'image/jpeg',q)};
+      await studio.share({title:$('pt').value,name:$('pn').value,image:await at(1600,.84),thumb:await at(640,.8)});sent=jpg;$('ps').textContent='Sent. It will appear in the gallery once it has been reviewed.';$('pgo').hidden=true;$('px').textContent='Done'}
+    catch(x){$('ps').textContent=x.message||'That did not send. Try again.';$('pgo').disabled=false}}}
 
 /* ---------- start ---------- */
 tab('pics');render();stat();

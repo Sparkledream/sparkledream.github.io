@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Vision board gallery</title>
+<meta name="description" content="A wall of vision boards. Look through what other people want more of, then make your own.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bar:#1b110b;--ink:#f4e9d8;--mute:#cbb69b;--act:#ead2a8;--on:#24160d;--rule:#f4e9d82e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#1b110b;color:var(--ink);font:16px/1.5 'Instrument Sans',system-ui,sans-serif;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#140b06b3,#140b0666 30%,#140b0699),url(room.jpg) center/cover}
+@media(max-aspect-ratio:3/4){body::before{background:linear-gradient(#140b06b3,#140b0666 30%,#140b0699),url(tall.jpg) center/cover}}
+button,.go{font:500 15px/1 'Instrument Sans',system-ui,sans-serif;color:var(--ink);background:none;border:1px solid var(--rule);border-radius:22px;min-height:44px;padding:0 18px;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}
+.hot{background:var(--act);border-color:var(--act);color:var(--on)}
+:focus-visible{outline:2px solid #d9a35f;outline-offset:3px}[hidden]{display:none!important}
+header{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;padding:clamp(28px,6vw,72px) max(4vw,16px) clamp(20px,3vw,36px)}
+h1{font:500 clamp(40px,6.4vw,76px)/.98 'Cormorant Garamond',Garamond,Georgia,serif;margin:0;max-width:10em;text-wrap:balance}
+#wall{position:relative;margin:0 max(4vw,16px)}
+.card{position:absolute;margin:0}
+.card button{display:block;width:100%;padding:0;border:0;border-radius:3px;overflow:hidden;background:#eee3d0;box-shadow:0 2px 4px #0008,0 18px 34px #0009;transition:transform .25s}
+.card button:hover{transform:translateY(-4px)}.card img{display:block;width:100%;height:100%}
+figcaption{padding:10px 2px 0;font-size:14px;line-height:1.35;color:var(--mute);text-shadow:0 1px 4px #000;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}figcaption b{color:var(--ink);font-weight:600}
+#none{padding:0 max(4vw,16px) 60px;max-width:34em;font-size:18px}
+#more{display:flex;justify-content:center;padding:36px 16px 72px}
+dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#140b06f5;color:var(--ink)}
+dialog[open]{display:flex;flex-direction:column}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;background:var(--bar)}.bar p{margin:0;flex:1 1 180px;overflow-wrap:anywhere}
+#pic{flex:1;min-height:0;padding:16px;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center}#pic img{max-width:100%;max-height:100%;box-shadow:0 24px 60px #000}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><h1>What people want more of</h1><a class="go hot" href="/studio">Make a board</a></header>
+<main><p id="none" role="status">Opening the gallery…</p><div id="wall"></div><div id="more"><button hidden>Show more</button></div></main>
+<dialog id="big" aria-label="Vision board"><div class="bar"><button id="shut">Close</button><p id="who"></p><button id="flag">Report</button><button id="gone" hidden>Remove my board</button></div><div id="pic"><img alt=""></div></dialog>
+<script>{
+const $=i=>document.getElementById(i),all=[],wall=$('wall'),more=$('more').firstChild;let next=null,busy=false,cur=null;
+const mine=()=>{try{return JSON.parse(localStorage.vbMine||'{}')}catch(e){return{}}};
+function lay(){const W=wall.clientWidth,g=W<520?14:26,n=Math.max(2,Math.min(5,Math.round(W/300))),w=(W-g*(n-1))/n,H=Array(n).fill(0);
+  for(const {b,el} of all){const c=H.indexOf(Math.min(...H)),h=w*b.h/b.w;el.style.cssText=`left:${c*(w+g)}px;top:${H[c]}px;width:${w}px`;el.firstChild.style.height=h+'px';H[c]+=h+34+g}
+  wall.style.height=Math.max(...H)+'px'}
+function add(b){const el=document.createElement('figure'),k=document.createElement('button'),i=new Image,c=document.createElement('figcaption'),t=document.createElement('b');el.className='card';
+  i.loading='lazy';i.alt=b.title;i.src='/thumb/'+b.id;k.append(i);k.setAttribute('aria-label','Open '+b.title);k.onclick=()=>show(b);t.textContent=b.title;c.append(t);if(b.name)c.append(' by '+b.name);el.append(k,c);wall.append(el);all.push({b,el})}
+async function load(){if(busy)return;busy=true;more.disabled=true;
+  try{const r=await fetch('/api/boards'+(next?'?after='+next:''));if(!r.ok)throw 0;const d=await r.json();d.boards.forEach(add);next=d.next;lay();more.hidden=!next;more.textContent='Show more';$('none').hidden=all.length>0;if(!all.length)$('none').textContent='The walls are bare. Make the first board, share it, and it will hang here.'}
+  catch(e){$('none').hidden=all.length>0;$('none').textContent='The gallery did not open.';more.hidden=false;more.textContent='Try again'}
+  busy=false;more.disabled=false}
+function show(b){cur=b;const i=$('pic').firstChild;i.src='/board/'+b.id;i.alt=b.title;$('who').textContent=b.title+(b.name?' by '+b.name:'');$('gone').hidden=!mine()[b.id];$('gone').textContent='Remove my board';$('flag').disabled=false;$('flag').textContent='Report';$('big').showModal()}
+$('shut').onclick=()=>$('big').close();$('pic').onclick=e=>{if(e.target===$('pic'))$('big').close()};
+$('flag').onclick=async()=>{$('flag').disabled=true;try{const r=await fetch(`/api/boards/${cur.id}/report`,{method:'POST'});if(!r.ok)throw 0;$('flag').textContent='Reported. Thank you'}catch(e){$('flag').disabled=false;$('flag').textContent='Try again'}};
+$('gone').onclick=async()=>{const g=$('gone');if(g.textContent!=='Remove for good?'){g.textContent='Remove for good?';return}
+  const m=mine(),r=await fetch('/api/boards/'+cur.id,{method:'DELETE',headers:{'x-board-token':m[cur.id]}}).catch(()=>null);if(!r?.ok){g.textContent='Could not remove. Try again';return}
+  delete m[cur.id];try{localStorage.vbMine=JSON.stringify(m)}catch(e){}const k=all.findIndex(x=>x.b.id===cur.id);all[k].el.remove();all.splice(k,1);$('big').close();lay()};
+more.onclick=load;const seen=new IntersectionObserver(e=>{if(e[0].isIntersecting&&next)load()},{rootMargin:'600px'});seen.observe($('more'));
+const ro=new ResizeObserver(lay);ro.observe(document.body);load();
+}</script></body></html>

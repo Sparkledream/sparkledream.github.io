@@ -66,6 +66,11 @@ if (!window.claude && window.top === window.self) {
       // the token is what lets this browser remove the board later
       try { localStorage.vbMine = JSON.stringify({ ...JSON.parse(localStorage.vbMine || '{}'), [d.id]: d.token }); } catch (e) { /* private mode */ }
     },
+    // the board kept in this browser, or null when nothing has been put on it yet
+    async board() {
+      const [board, pieces] = await Promise.all([run('docs', 'readonly', s => s.get('meta/board')), run('docs', 'readonly', s => s.getAll(IDBKeyRange.bound('pieces/', 'pieces/\uffff')))]);
+      return pieces.length ? { size: 'wide', bg: '#ffffff', title: '', ...board, pieces } : null;
+    },
     blob: id => run('blobs', 'readonly', s => s.get(id)).catch(() => undefined),
     async search(q) {
       const r = await fetch('https://api.openverse.org/v1/images/?page_size=20&mature=false&q=' + encodeURIComponent(q));

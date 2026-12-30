@@ -3,7 +3,7 @@ import { app } from './server.js';
 import { postgres, memory } from './store.js';
 
 const { DATABASE_URL, ADMIN_KEY, PORT = 10000, NODE_ENV } = process.env;
-if (!ADMIN_KEY) console.warn('ADMIN_KEY is not set, so nobody can approve boards at /review.');
+if (!ADMIN_KEY) console.warn('ADMIN_KEY is not set, so the owner has no way to remove a board.');
 
 async function connect() {
   if (!DATABASE_URL) {

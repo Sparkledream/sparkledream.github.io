@@ -4,7 +4,7 @@ import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 
 const FILES = {
   '/': ['index.html', 'text/html; charset=utf-8'], '/studio': ['studio.html', 'text/html; charset=utf-8'],
-  '/review': ['review.html', 'text/html; charset=utf-8'], '/site.js': ['site.js', 'text/javascript; charset=utf-8'],
+  '/site.js': ['site.js', 'text/javascript; charset=utf-8'], '/draw.js': ['draw.js', 'text/javascript; charset=utf-8'],
   '/room.jpg': ['room.jpg', 'image/jpeg'], '/tall.jpg': ['tall.jpg', 'image/jpeg'], '/paper.jpg': ['paper.jpg', 'image/jpeg']
 };
 const HEADERS = {
@@ -46,27 +46,25 @@ export function app(store, adminKey) {
     const url = new URL(req.url, 'http://x'), p = url.pathname, ip = req.headers['cf-connecting-ip'] || String(req.headers['x-forwarded-for'] || req.socket.remoteAddress).split(',')[0].trim();
     const send = (code, data, h = {}) => { res.writeHead(code, { ...HEADERS, 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...h }); res.end(Buffer.isBuffer(data) ? data : JSON.stringify(data)); };
     try {
-      const m = p.match(/^\/(api\/boards|board|thumb)\/([\w-]{8,40})(?:\/(report|approve|hide))?$/), id = m?.[2];
+      const m = p.match(/^\/(api\/boards|board|thumb)\/([\w-]{8,40})(?:\/(report))?$/), id = m?.[2];
       if (req.method === 'GET' && FILES[p]) {
         const [f, type] = FILES[p];
         return send(200, await readFile(new URL('./public/' + f, import.meta.url)), { 'Content-Type': type, 'Cache-Control': type.startsWith('image') ? 'public, max-age=86400' : 'no-cache' });
       }
       if (req.method === 'GET' && p === '/healthz') return send(200, { ok: true });
       if (req.method === 'GET' && p === '/api/boards') {
-        const review = url.searchParams.get('review') === '1';
-        if (review && !isAdmin(req)) return send(401, { error: 'That key did not match.' });
-        const [created, cid] = (url.searchParams.get('after') || '').split('_'), n = 24;
-        const rows = await store.list(review ? 'pending' : 'approved', n + 1, cid && Number.isFinite(+created) ? { created: +created, id: cid } : null), page = rows.slice(0, n), last = page.at(-1);
+        // an id can hold underscores itself, so only the first one separates it from the time
+        const [, created, cid] = (url.searchParams.get('after') || '').match(/^(\d+)_(.+)$/) || [], n = 24;
+        const rows = await store.list(n + 1, cid && Number.isFinite(+created) ? { created: +created, id: cid } : null), page = rows.slice(0, n), last = page.at(-1);
         return send(200, { boards: page, next: rows.length > n ? last.created + '_' + last.id : null });
       }
       if (req.method === 'GET' && m && !m[3] && m[1] !== 'api/boards') {
         const b = await store.image(id, m[1] === 'thumb');
-        if (!b || (b.status !== 'approved' && !isAdmin(req))) return send(404, { error: 'That board is not here.' });
-        return send(200, b.data, { 'Content-Type': 'image/jpeg', 'Cache-Control': b.status === 'approved' ? 'public, max-age=600' : 'no-store' });
+        if (!b) return send(404, { error: 'That board is not here.' });
+        return send(200, b.data, { 'Content-Type': 'image/jpeg', 'Cache-Control': 'public, max-age=600' });
       }
       if (req.method === 'POST' && p === '/api/boards') {
         if (limited(ip, 'post', 6)) return send(429, { error: 'That is a lot of boards at once. Try again in an hour.' });
-        if (await store.pending() >= 300) return send(503, { error: 'The gallery is full of boards waiting for review. Try again soon.' });
         const d = await body(req), img = Buffer.from(String(d.image || ''), 'base64'), thumb = Buffer.from(String(d.thumb || ''), 'base64'), a = jpegSize(img), t = jpegSize(thumb);
         if (!a || !t || a.w > 2400 || a.h > 2400 || a.w < 100 || a.h < 100 || t.w > 900 || t.h > 2000 || thumb.length > 6e5) return send(400, { error: 'That does not look like a finished board.' });
         const b = { id: randomBytes(9).toString('base64url'), title: clean(d.title, 60) || 'Untitled', name: clean(d.name, 40), w: a.w, h: a.h, img, thumb, created: Date.now() }, token = randomBytes(18).toString('base64url');
@@ -75,11 +73,6 @@ export function app(store, adminKey) {
       }
       if (req.method === 'POST' && m?.[3] === 'report') {
         if (!limited(ip, 'report' + id, 1) && !limited(ip, 'report', 20)) await store.report(id);
-        return send(200, { ok: true });
-      }
-      if (req.method === 'POST' && (m?.[3] === 'approve' || m?.[3] === 'hide')) {
-        if (!isAdmin(req)) return send(401, { error: 'That key did not match.' });
-        await store.setStatus(id, m[3] === 'approve' ? 'approved' : 'hidden');
         return send(200, { ok: true });
       }
       if (req.method === 'DELETE' && m?.[1] === 'api/boards' && !m[3]) {

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { app } from './server.js';
 import { memory, postgres } from './store.js';
+import { openverse } from './openverse.js';
 
 // the smallest header jpegSize accepts: start marker, then a frame saying how big the picture is
 const jpg = (w, h) => Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xc0, 0, 11, 8, h >> 8, h & 255, w >> 8, w & 255, 1, 1, 0x11, 0]), Buffer.alloc(20)]).toString('base64');
@@ -42,4 +43,20 @@ test('paging works when the last board on a page has underscores in its id', asy
   for (let i = 0; i < 30; i++) await store.add({ id: i === 6 ? '_an_id_12345' : 'board' + (1e6 + i), title: 'T', created: 1000 + i });
   const page = async q => (await fetch(`http://127.0.0.1:${s.address().port}/api/boards${q}`)).json(), one = await page('');
   assert.equal(one.boards.at(-1).id, '_an_id_12345'); assert.equal((await page('?after=' + one.next)).boards.length, 6);
+});
+
+test('search uses the site key, remembers results, renews its pass, and never shows the key', async t => {
+  let passes = 0, searches = 0, bad = false;
+  const fake = async (u, o) => {
+    if (u.includes('/token/')) { passes++; return Response.json({ access_token: 'pass' + passes, expires_in: 3600 }); }
+    searches++; assert.equal(o.headers.Authorization, 'Bearer pass' + passes);
+    if (bad) { bad = false; return new Response('', { status: 401 }); }
+    return u.includes('q=broken') ? new Response('', { status: 429 }) : Response.json({ results: [{ title: 'Sea', creator: 'A', license: 'by', license_version: '2.0', url: 'u', thumbnail: 't', secret: 'x' }] });
+  };
+  const s = app(memory(), 'secret', openverse('my-id', 'my-secret', fake)).listen(0), off = app(memory(), 'secret').listen(0); t.after(() => { s.close(); off.close(); });
+  const get = (q, on = s) => fetch(`http://127.0.0.1:${on.address().port}/api/search?q=${q}`);
+  const text = await (await get('ocean')).text(); assert.equal(JSON.parse(text).results[0].title, 'Sea'); assert.ok(!/secret|pass1/.test(text));
+  await get('OCEAN'); assert.equal(searches, 1, 'a repeated search is remembered');
+  bad = true; assert.equal((await get('forest')).status, 200); assert.equal(passes, 2, 'a withdrawn pass is renewed once');
+  assert.equal((await get('broken')).status, 502); assert.equal((await get('')).status, 404); assert.equal((await get('ocean', off)).status, 404, 'no key: the browser asks for itself');
 });

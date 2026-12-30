@@ -27,7 +27,8 @@ export function jpegSize(b) {
   return null;
 }
 
-export function app(store, adminKey) {
+// `search` finds pictures; leave it out when there is no key and each browser asks Openverse itself
+export function app(store, adminKey, search) {
   const hits = new Map();
   const limited = (ip, kind, max) => {
     const k = kind + ip, now = Date.now(), list = (hits.get(k) || []).filter(t => now - t < 3600e3);
@@ -52,6 +53,11 @@ export function app(store, adminKey) {
         return send(200, await readFile(new URL('./public/' + f, import.meta.url)), { 'Content-Type': type, 'Cache-Control': type.startsWith('image') ? 'public, max-age=86400' : 'no-cache' });
       }
       if (req.method === 'GET' && p === '/healthz') return send(200, { ok: true });
+      if (req.method === 'GET' && p === '/api/search') {
+        const q = clean(url.searchParams.get('q'), 100);
+        if (!search || !q || limited(ip, 'search', 80)) return send(404, { error: 'Search is not available here.' });
+        try { return send(200, { results: await search(q) }); } catch (e) { console.error(e.message); return send(502, { error: 'Search is not answering.' }); }
+      }
       if (req.method === 'GET' && p === '/api/boards') {
         // an id can hold underscores itself, so only the first one separates it from the time
         const [, created, cid] = (url.searchParams.get('after') || '').match(/^(\d+)_(.+)$/) || [], n = 24;

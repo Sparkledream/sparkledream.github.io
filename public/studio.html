@@ -47,7 +47,7 @@ header{background:var(--bar);display:flex;align-items:center;gap:8px;padding:10p
 #hr{left:50%;top:calc(-30px*var(--ik));cursor:grab}
 #hs{left:100%;top:100%;cursor:nwse-resize}#hs::after{border-radius:28%!important}
 #edit{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:flex;gap:2px;background:var(--bar);border-radius:24px;padding:2px;box-shadow:0 6px 22px #34180f30;z-index:3}
-#edit button{border:0;padding:0 11px;font-size:14px}
+#edit button{border:0;padding:0 11px;font-size:14px}@media(max-width:400px){#edit button{padding:0 8px}}
 #empty{container-type:size;background:#fdfaf4 url(paper.jpg);background-blend-mode:multiply;border-radius:4px;position:absolute;inset:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:22px;padding:clamp(14px,3vw,36px);pointer-events:none;color:#34180f}
 #empty h1{font:500 clamp(25px,7cqw,60px)/1.04 'Cormorant Garamond',Garamond,Georgia,serif;margin:0;max-width:9em;text-wrap:balance}
 #empty button{background:#2f1d11;border-color:#2f1d11;color:#f6ead8;pointer-events:auto}#empty svg{position:absolute;inset:0;width:100%;height:100%}#empty h1,#empty button{position:relative}
@@ -59,7 +59,7 @@ header{background:var(--bar);display:flex;align-items:center;gap:8px;padding:10p
 <div id="board"><div id="paper"></div><div id="sel" hidden><i id="hr" title="Turn"></i><i id="hs" title="Resize"></i></div></div>
 <div id="empty">
 <h1>What do you want more of this year?</h1><button class="hot" id="add0">Add pictures</button></div>
-<div id="edit" hidden><button data-e="front">Front</button><button data-e="back">Back</button><button data-e="flip">Flip</button><button data-e="copy">Copy</button><button data-e="del">Delete</button></div>
+<div id="edit" hidden><button data-e="cut" id="recut">Edit cut</button><button data-e="front">Front</button><button data-e="back">Back</button><button data-e="flip">Flip</button><button data-e="copy">Copy</button><button data-e="del">Delete</button></div>
 <div id="toast" role="status" hidden></div>
 </main>
 
@@ -74,16 +74,16 @@ header{background:var(--bar);display:flex;align-items:center;gap:8px;padding:10p
 .th .x{position:absolute;right:0;top:0;min-height:34px;padding:0 9px;border:0;border-radius:0 12px 0 12px;font-size:13px;background:#34180f;color:#fff}
 .sw{width:44px;padding:0;border-color:var(--rule)}
 [aria-pressed=true]{outline:1.5px solid var(--act);outline-offset:2px}
-.row:focus{outline:0}@media(max-width:600px){#p-find .row:first-child{flex-wrap:wrap}#q{flex:1 0 100%}#p-find .go{flex:1 1 auto}}
-.note{font-size:14px;color:var(--mute);margin:0}
+.row:focus{outline:0}
+.note{font-size:14px;color:var(--mute);margin:0}.note a{color:var(--ink);text-underline-offset:3px}
 .hit{height:96px;padding:0;border:0;border-radius:6px;overflow:hidden}.hit img{height:96px;display:block}
 .tape{width:96px;padding:0;border:0}.tape canvas{width:88px}
 </style>
 <section id="tray">
 <div id="tabs" role="tablist"><button role="tab" data-t="pics">Pictures</button><button role="tab" data-t="find">Find pictures</button><button role="tab" data-t="words">Words</button><button role="tab" data-t="tape">Tape</button><button role="tab" data-t="paper">Board</button></div>
 <div class="pan" id="p-pics"><div class="row"><button class="hot" id="add">Add pictures</button><div class="row" id="thumbs" style="padding:0;overflow:visible"></div><p class="note" id="hint">You can also paste or drop pictures here.</p></div></div>
-<div class="pan" id="p-find" hidden><div class="row"><input type="text" id="q" class="fill" placeholder="Search a picture or a vibe" aria-label="Search pictures"><button class="hot" id="sgo" hidden>Search</button><a class="go hot" id="l0" target="_blank" rel="noopener">Pinterest</a><a class="go" id="l1" target="_blank" rel="noopener">Unsplash</a><a class="go" id="l2" target="_blank" rel="noopener">Google Images</a></div>
-<div class="row" id="found" hidden></div><div class="row" id="vibes"></div><p class="note" id="fnote">Opens in a new tab. On a computer: right-click a picture, Copy image, then paste here. On a phone: save it, then Add pictures.</p></div>
+<div class="pan" id="p-find" hidden><div class="row"><input type="text" id="q" class="fill" placeholder="Search a picture or a vibe" aria-label="Search pictures"><button class="hot" id="sgo" hidden>Search</button></div>
+<div class="row" id="found" hidden></div><div class="row" id="vibes"></div><p class="note" id="fnote" role="status" hidden></p><p class="note" id="more">Or look on <a id="l0" target="_blank" rel="noopener">Pinterest</a>, <a id="l2" target="_blank" rel="noopener">Google Images</a> or <a id="l1" target="_blank" rel="noopener">Unsplash</a>, then copy a picture and paste it here. On a phone, save it and use Add pictures.</p></div>
 <div class="pan" id="p-words" hidden><div class="row"><input type="text" id="wt" class="fill" placeholder="Type a word or phrase" aria-label="Words" maxlength="90"><button class="hot" id="wadd">Add words</button></div><div class="row" id="fonts"></div><div class="row" id="cols"></div></div>
 <div class="pan" id="p-tape" hidden><div class="row" id="tapes"></div></div>
 <div class="pan" id="p-paper" hidden><div class="row" id="sizes"></div><div class="row" id="papers"></div></div>
@@ -96,14 +96,15 @@ dialog[open]{display:flex;flex-direction:column}
 .bar{background:var(--bar);display:flex;flex-wrap:wrap;gap:8px;padding:10px 20px;align-items:center}
 .bar .sp{flex:1}
 #cw,#pw{grid-template:minmax(0,1fr)/minmax(0,1fr);flex:1;min-height:0;display:grid;place-items:center;padding:16px;overflow:hidden}
-#cv{touch-action:none;box-shadow:0 24px 60px -12px #0005;cursor:crosshair}
+#cw{touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}#how{flex:1 1 260px;min-height:2.9em;display:flex;align-items:center}
+#cv{box-shadow:0 24px 60px -12px #0005}
 #pimg{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 24px 60px -12px #0005;-webkit-touch-callout:default}
 label.ck{display:inline-flex;gap:8px;align-items:center;min-height:44px;font-weight:500;font-size:14px}label.ck input{width:22px;height:22px;accent-color:var(--hot)}
 </style>
 <dialog id="cut" aria-label="Cut out a picture">
 <div class="bar"><div class="row" id="tools"></div><p class="note" id="how"></p></div>
 <div id="cw"><canvas id="cv"></canvas></div>
-<div class="bar"><button id="cx">Cancel</button><button id="cr">Start over</button><label class="ck"><input type="checkbox" id="edge" checked>White paper edge</label><span class="sp"></span><button id="whole">Use whole picture</button><button id="snip" class="hot" disabled>Cut it out</button></div>
+<div class="bar"><button id="cx">Cancel</button><button id="cz" disabled>Undo</button><button id="cr">Start over</button><label class="ck"><input type="checkbox" id="edge" checked>White paper edge</label><span class="sp"></span><button id="whole">Use whole picture</button><button id="snip" class="hot" disabled>Cut it out</button></div>
 </dialog>
 <dialog id="done" aria-label="Save your board">
 <div class="bar"><button id="dx">Back to board</button><span class="sp"></span><button id="jpg" class="hot">Save as JPEG</button><button id="pdf">Save as PDF</button><button id="share" hidden>Share to gallery</button></div>
@@ -140,7 +141,7 @@ async function pump(){
     catch(e){if(++fails>3||(e&&e.code==='quota_exceeded')){bad='Could not save. Your next change will retry';break}await new Promise(r=>setTimeout(r,900*fails+Math.random()*400))}}
   busy=false;stat()}
 function save(id){const p=S.get(id);if(!p)return queue(path(id),null);
-  if(p.kind==='cut'){const a=assetOf.get(p.img);if(!a)return;queue(path(id),{...p,asset:a})}else queue(path(id),{...p})}
+  if(p.kind==='cut'){const a=assetOf.get(p.img);if(!a)return;const f=assetOf.get(p.from);queue(path(id),{...p,asset:a,...(f&&{fromAsset:f})})}else queue(path(id),{...p})}
 function commit(){const ch=[];
   for(const id of new Set([...S.keys(),...base.keys()])){const n=S.has(id)?JSON.stringify(S.get(id)):null,o=base.get(id)??null;if(n!==o){ch.push([id,o,n]);n===null?base.delete(id):base.set(id,n)}}
   if(ch.length){past.push(ch);if(past.length>150)past.shift();future=[];ch.forEach(c=>save(c[0]))}render()}
@@ -155,7 +156,7 @@ const assetsP=use('assets');
 async function upload(key,blob){blobs.set(key,blob);upl++;stat();
   try{const a=await assetsP;if(!a){if(db)bad='New pictures cannot be saved in this view';return}
     let r;try{r=await a.upload(blob)}catch(e){await new Promise(r=>setTimeout(r,1500));r=await a.upload(blob)}
-    assetOf.set(key,r.id);for(const [id,p] of S)if(p.img===key)save(id);for(const [id,t] of T)if(t.img===key)queue('photos/'+id,{...t,asset:r.id})}
+    assetOf.set(key,r.id);for(const [id,p] of S)if(p.img===key||p.from===key)save(id);for(const [id,t] of T)if(t.img===key)queue('photos/'+id,{...t,asset:r.id})}
   catch(e){bad='A picture could not be saved';toast('That picture is on your board but could not be saved. Try adding it again.')}
   finally{upl--;stat()}}
 
@@ -187,7 +188,7 @@ function render(){
     n.style.zIndex=p.z;place(n,p);const k=keyOf(p);
     if(n.dataset.k!==k){n.dataset.k=k;art(p).p.then(c=>{if(n.dataset.k!==k)return;n.firstChild.src=c.src;const q=S.get(id);if(q&&Math.abs(q.a-c.w/c.h)>.01){q.a=c.w/c.h;if(base.has(id))base.set(id,JSON.stringify(q));render()}}).catch(()=>{delete n.dataset.k})}
     n.firstChild.style.transform=p.flip?'scaleX(-1)':''}
-  const p=S.get(sel);$('sel').hidden=$('edit').hidden=!p;if(p)place($('sel'),p);
+  const p=S.get(sel);$('sel').hidden=$('edit').hidden=!p;$('recut').hidden=p?.kind!=='cut';if(p)place($('sel'),p);
   $('empty').hidden=S.size>1;$('undo').disabled=!past.length;$('redo').disabled=!future.length;
   marks()}
 new ResizeObserver(fit).observe($('stage'));
@@ -217,11 +218,12 @@ $('stage').addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;pt
   place(nodes.get(sel),p);place($('sel'),p)});
 const up=e=>{if(!ptr.delete(e.pointerId))return;if(ptr.size&&S.get(sel))return grab('move');g=null;active=null;commit()};
 $('stage').addEventListener('pointerup',up);$('stage').addEventListener('pointercancel',up);
-function act(k){const p=S.get(sel);if(!p)return;
+function act(k){const p=S.get(sel);if(!p)return;if(k==='cut')return void recut();
   if(k==='front')p.z=top();if(k==='back')p.z=Math.min(0,...pcs().map(e=>e[1].z))-1;if(k==='flip')p.flip=!p.flip;
   if(k==='copy'){const [,W,H]=dims();return void put({...p,x:Math.min(W,p.x+50),y:Math.min(H,p.y+50),z:top()})}
   if(k==='del'){S.delete(sel);sel=null}commit()}
 $('edit').onclick=e=>act(e.target.dataset.e);
+$('stage').addEventListener('dblclick',e=>{if(!e.target.closest('button'))act('cut')});
 $('undo').onclick=undo;$('redo').onclick=redo;
 addEventListener('keydown',e=>{if(e.target.matches('input[type=text]')||document.querySelector('dialog[open]'))return;const m=e.metaKey||e.ctrlKey,k=e.key.toLowerCase();
   if(m&&k==='z'){e.preventDefault();return e.shiftKey?redo():undo()}if(m&&k==='y'){e.preventDefault();return redo()}
@@ -252,13 +254,13 @@ $('title').onchange=e=>{B().title=e.target.value.trim();commit()};$('title').onk
 function links(){const q=encodeURIComponent($('q').value.trim()||'dream life aesthetic');$('l0').href='https://www.pinterest.com/search/pins/?q='+q;$('l1').href='https://unsplash.com/s/photos/'+q;$('l2').href='https://www.google.com/search?udm=2&q='+q}
 $('q').oninput=links;$('q').onkeydown=e=>{if(e.key==='Enter')window.studio?find():$('l0').click()};links();
 
-async function find(){const q=$('q').value.trim();if(!q)return $('q').focus();$('fnote').textContent='Looking for '+q+'…';
+async function find(){const q=$('q').value.trim();if(!q)return $('q').focus();$('fnote').hidden=false;$('fnote').textContent='Looking for '+q+'…';
   try{const R=await studio.search(q);$('found').textContent='';$('found').hidden=!R.length;$('found').scrollLeft=0;
     for(const p of R){const b=document.createElement('button'),i=new Image;b.className='hit';i.src=p.thumb;i.alt=p.title;i.onerror=()=>b.remove();b.title=p.title+(p.by?' by '+p.by:'')+' ('+p.license+')';b.append(i);
       b.onclick=async()=>{b.disabled=true;try{const f=await studio.fetch(p);await take([f])}catch(e){toast('That picture would not download. Try another one.')}b.disabled=false};$('found').append(b)}
-    $('fnote').textContent=R.length?'Tap a picture to cut it out. Openly licensed photos from Openverse.':'Nothing found. Try simpler words, or one of the sites above.'}
-  catch(e){$('fnote').textContent='Search is not answering right now. Try again in a minute, or use one of the sites above.'}}
-if(window.studio){$('sgo').hidden=false;$('l0').classList.remove('hot');$('sgo').onclick=find;$('fnote').textContent='Search here, or open a site above, copy a picture, and paste it onto the board.'}
+    $('fnote').textContent=R.length?'Tap a picture to cut it out. Openly licensed photos from Openverse.':'Nothing found. Try simpler words.'}
+  catch(e){const h=Math.round(e.wait/3600),m=Math.ceil(e.wait/60);$('fnote').textContent=e.wait?'The free picture search has reached its limit. It opens again in about '+(h>1?h+' hours':h===1&&m>50?'an hour':m>1?m+' minutes':'a minute')+'.':'Search is not answering right now. Try again in a minute.'}}
+if(window.studio){$('sgo').hidden=false;$('sgo').onclick=find}
 
 /* ---------- adding photos ---------- */
 $('add').onclick=$('add0').onclick=()=>$('file').click();
@@ -273,7 +275,7 @@ const tn=new Map();
 function thumbs(){for(const [id,n] of tn)if(!T.has(id)){n.remove();tn.delete(id)}
   for(const [id,t] of [...T].sort((a,b)=>b[1].ts-a[1].ts)){let d=tn.get(id);
     if(!d){d=document.createElement('div');d.className='th';const b=document.createElement('button'),x=document.createElement('button'),i=new Image;i.alt='Cut out this picture';b.append(i);b.onclick=()=>openCut(id);x.className='x';x.textContent='×';x.setAttribute('aria-label','Remove picture');
-      x.onclick=()=>{if(x.textContent==='×'){x.textContent='Remove?';setTimeout(()=>x.textContent='×',3000);return}const a=assetOf.get(t.img);T.delete(id);queue('photos/'+id,null);thumbs();if(a)assetsP.then(s=>s&&s.delete(a)).catch(()=>{})};
+      x.onclick=()=>{if(x.textContent==='×'){x.textContent='Remove?';setTimeout(()=>x.textContent='×',3000);return}const a=assetOf.get(t.img);T.delete(id);queue('photos/'+id,null);thumbs();if(a&&![...S.values()].some(p=>p.from===t.img))assetsP.then(s=>s&&s.delete(a)).catch(()=>{})};
       d.append(b,x);tn.set(id,d);pic(t.img).then(e=>i.src=e.src).catch(()=>i.alt='Picture unavailable')}
     $('thumbs').append(d)}
   $('hint').hidden=T.size>0}
@@ -283,42 +285,94 @@ addEventListener('dragleave',e=>{if(!e.relatedTarget)$('stage').classList.remove
 addEventListener('drop',e=>{e.preventDefault();$('stage').classList.remove('drop');const f=[...e.dataTransfer.files];f.length?take(f):toast('That site only shared a link. Right-click the picture, Copy image, then paste here.')});
 
 /* ---------- scissors ---------- */
-const TOOLS=[['free','Scissors','Draw around the part you want.'],['dots','Point by point','Tap around the edge, one corner at a time.'],['box','Rectangle','Drag a rectangle.'],['oval','Oval','Drag an oval.'],['heart','Heart','Drag a heart.']];
-let tool='free',ph=null,pts=[],down=null,closed=false;
-mk('tools',TOOLS,(b,v)=>{b.textContent=v[1];b.dataset.v=v[0];b.onclick=()=>{tool=v[0];reset()}});
-try{$('edge').checked=localStorage.vbEdge!=='0'}catch(e){}
+const TOOLS=[['free','Scissors','Draw around the part you want.'],['dots','Point by point','Tap around the edge, one corner at a time. Tap the first dot to finish.'],['box','Rectangle','Drag a rectangle.'],['oval','Oval','Drag an oval.'],['heart','Heart','Drag a heart.']];
+// An outline is closed points in the photo's own pixels, plus the tool that drew it. `src` is the photo's key; `re` is the piece being changed, if any.
+let tool='free',kind='free',ph=null,src='',re=null,pts=[],closed=false,drag=null,hist=[],old=false;
+mk('tools',TOOLS,(b,v)=>{b.textContent=v[1];b.dataset.v=v[0];b.onclick=()=>{tool=v[0];if(!closed&&pts.length){keep();pts=[]}show()}});
+const edgeOn=()=>{try{return localStorage.vbEdge!=='0'}catch(e){return true}};
 $('edge').onchange=()=>{try{localStorage.vbEdge=$('edge').checked?'1':'0'}catch(e){}};
-async function openCut(id){try{ph=await pic(T.get(id).img)}catch(e){return toast('That picture could not be opened.')}$('cut').showModal();reset()}
-function reset(){pts=[];down=null;closed=false;[...$('tools').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===tool));$('how').textContent=TOOLS.find(t=>t[0]===tool)[2];view()}
-function trace(x,p,soft){x.beginPath();if(!p.length)return;
-  if(!soft||p.length<4){p.forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));return}
-  const m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];x.moveTo(...m(p[p.length-1],p[0]));p.forEach((q,i)=>x.quadraticCurveTo(...q,...m(q,p[(i+1)%p.length])))}
+const far=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),keep=was=>{hist.push(was||{pts,closed,kind});if(hist.length>100)hist.shift()};
+const mending=()=>closed&&tool===kind; // picking another tool means drawing a new outline
+function begin(o){pts=o?Array.from({length:o.p.length/2},(_,i)=>[o.p[i*2],o.p[i*2+1]]):[];closed=!!o;if(o)tool=kind=o.k;hist=[];drag=null;$('snip').textContent=re?'Save changes':'Cut it out';$('cut').showModal();show()}
+async function openCut(id){try{ph=await pic(src=T.get(id).img)}catch(e){return toast('That picture could not be opened.')}re=null;old=false;$('edge').checked=edgeOn();begin()}
+// Reopen a piece on its photo with its outline. Pieces cut before outlines were kept can still be trimmed smaller.
+async function recut(){const id=sel,p=S.get(id);if(p?.kind!=='cut')return;let o=p.cut;
+  try{if(!o)throw 0;ph=await pic(src=p.from)}catch(e){o=null;try{ph=await pic(src=p.img)}catch(e){return toast('That picture could not be opened.')}}
+  old=!o;$('edge').checked=!!o?.e;re={id,box:{x:0,y:0,w:ph.naturalWidth,h:ph.naturalHeight}};begin(o);if(o)re.box=extent(pts,o.e)}
+function show(){[...$('tools').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===tool));$('cz').disabled=!hist.length;
+  $('how').textContent=mending()?'Drag the edge to adjust it, or drag the middle to move it.':(old?'You can trim this piece smaller. ':'')+TOOLS.find(t=>t[0]===tool)[2];view()}
+// Straight between points with corners rounded by at most r, so a quick stroke is not cut smaller than it was drawn.
+function trace(x,p,r){x.beginPath();if(!p.length)return;if(!r||p.length<4)return p.forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));
+  const to=(q,t)=>{const k=Math.min(.5,r/(far(q,t)||1));return[q[0]+(t[0]-q[0])*k,q[1]+(t[1]-q[1])*k]};
+  p.forEach((q,i)=>{const a=to(q,p[(i||p.length)-1]);i?x.lineTo(...a):x.moveTo(...a);x.quadraticCurveTo(...q,...to(q,p[(i+1)%p.length]))})}
+const round=k=>k==='free'?Math.max(ph.naturalWidth,ph.naturalHeight)*.006:0;
+// The points shown as dots: every corner, or evenly spaced ones along a drawn curve
+const cornered=()=>kind==='dots'||kind==='box';
+function spacing(){const L=pts.reduce((n,q,i)=>n+far(q,pts[(i+1)%pts.length]),0);return Math.min(46/vs,L/6)}
+function dots(){if(cornered())return pts.map((_,i)=>i);const g=spacing(),r=[0];let n=0;for(let i=1;i<pts.length;i++){n+=far(pts[i],pts[i-1]);if(n>=g){r.push(i);n=0}}if(r.length>3&&far(pts[r.at(-1)],pts[0])<g/2)r.pop();return r}
 let vs=1;
 function view(){if(!ph)return;const w=$('cw'),c=$('cv'),W=ph.naturalWidth,H=ph.naturalHeight,s=Math.min((w.clientWidth-32)/W,(w.clientHeight-32)/H),d=Math.min(2,devicePixelRatio||1);if(s<=0)return;
-  vs=s;c.width=W*s*d;c.height=H*s*d;c.style.width=W*s+'px';c.style.height=H*s+'px';const x=c.getContext('2d');x.scale(s*d,s*d);x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(ph,0,0);
-  if(closed){x.save();trace(x,pts,tool==='free');x.closePath();x.rect(W,0,-W,H);x.fillStyle='#34180fb8';x.fill('evenodd');x.restore()}
-  if(pts.length){trace(x,pts,closed&&tool==='free');if(closed)x.closePath();x.lineWidth=4/s;x.strokeStyle='#fff';x.stroke();x.lineWidth=2/s;x.setLineDash([9/s,6/s]);x.strokeStyle='#a35f2e';x.stroke();x.setLineDash([]);
-    if(tool==='dots')pts.forEach((p,i)=>{x.beginPath();x.arc(...p,(i?6:9)/s,0,7);x.fillStyle=i?'#fff':'#a35f2e';x.fill();x.lineWidth=2/s;x.strokeStyle='#a35f2e';x.stroke()})}
-  $('snip').disabled=pts.length<3||(!closed&&tool!=='dots')}
+  vs=s;c.width=W*s*d;c.height=H*s*d;c.style.width=W*s+'px';c.style.height=H*s+'px';const x=c.getContext('2d'),photo=()=>{x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(ph,0,0)};x.scale(s*d,s*d);photo();
+  if(closed){x.fillStyle='#34180fb8';x.fillRect(0,0,W,H);x.save();trace(x,pts,round(kind));x.closePath();x.clip();photo();x.restore()}
+  if(pts.length){trace(x,pts,closed?round(kind):0);if(closed)x.closePath();x.lineWidth=4/s;x.strokeStyle='#fff';x.stroke();x.lineWidth=2/s;x.setLineDash([9/s,6/s]);x.strokeStyle='#a35f2e';x.stroke();x.setLineDash([]);
+    if(mending()||!closed&&kind==='dots')for(const i of dots()){const first=!closed&&!i;x.beginPath();x.arc(...pts[i],(first?9:6)/s,0,7);x.fillStyle=first?'#a35f2e':'#fff';x.fill();x.lineWidth=2/s;x.strokeStyle='#a35f2e';x.stroke()}}
+  $('snip').disabled=pts.length<3||(!closed&&kind!=='dots')}
 new ResizeObserver(()=>$('cut').open&&view()).observe($('cw'));
-const cp=e=>{const r=$('cv').getBoundingClientRect();return[Math.max(0,Math.min(ph.naturalWidth,(e.clientX-r.left)/vs)),Math.max(0,Math.min(ph.naturalHeight,(e.clientY-r.top)/vs))]};
+const hold=(x,y)=>[Math.max(0,Math.min(ph.naturalWidth,x)),Math.max(0,Math.min(ph.naturalHeight,y))];
+const cp=e=>{const r=$('cv').getBoundingClientRect();return hold((e.clientX-r.left)/vs,(e.clientY-r.top)/vs)};
 function shape(a,b){const cx=(a[0]+b[0])/2,cy=(a[1]+b[1])/2,rx=Math.abs(a[0]-b[0])/2,ry=Math.abs(a[1]-b[1])/2;
   if(tool==='box')return[[cx-rx,cy-ry],[cx+rx,cy-ry],[cx+rx,cy+ry],[cx-rx,cy+ry]];
   return Array.from({length:90},(_,i)=>{const t=i/90*2*Math.PI;return tool==='oval'?[cx+rx*Math.cos(t),cy+ry*Math.sin(t)]:[cx+rx*Math.sin(t)**3,cy-ry*((13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t)+2.5)/14.5)]})}
-$('cv').onpointerdown=e=>{e.preventDefault();const p=cp(e);
-  if(tool==='dots'){if(closed){pts=[];closed=false}if(pts.length>2&&Math.hypot(p[0]-pts[0][0],p[1]-pts[0][1])<16/vs)closed=true;else pts.push(p);return view()}
-  $('cv').setPointerCapture(e.pointerId);down=p;closed=false;pts=tool==='free'?[p]:[];view()};
-$('cv').onpointermove=e=>{if(!down)return;
-  if(tool==='free'){for(const q of (e.getCoalescedEvents?.().length?e.getCoalescedEvents():[e])){const p=cp(q),l=pts[pts.length-1];if(Math.hypot(p[0]-l[0],p[1]-l[1])>3/vs)pts.push(p)}}else pts=shape(down,cp(e));view()};
-$('cv').onpointerup=$('cv').onpointercancel=()=>{if(!down)return;down=null;const X=pts.map(p=>p[0]),Y=pts.map(p=>p[1]);closed=pts.length>2&&Math.max(...X)-Math.min(...X)>12/vs&&Math.max(...Y)-Math.min(...Y)>12/vs;if(!closed)pts=[];view()};
-async function snip(p,soft){if(!$('cut').open)return;$('cut').close();const e=$('edge').checked,X=p.map(q=>q[0]),Y=p.map(q=>q[1]),x0=Math.min(...X),y0=Math.min(...Y),w=Math.max(...X)-x0,h=Math.max(...Y)-y0,m=e?Math.max(w,h)*.016:0,s=Math.min(1.5,1200/Math.max(w,h));
-  const c=document.createElement('canvas');c.width=Math.ceil((w+m*2)*s);c.height=Math.ceil((h+m*2)*s);const x=c.getContext('2d');x.scale(s,s);x.translate(m-x0,m-y0);trace(x,p,soft);x.closePath();
-  if(e){x.fillStyle=x.strokeStyle='#fff';x.lineWidth=m*2;x.lineJoin='round';x.stroke();x.fill()}x.clip();x.drawImage(ph,0,0);
-  const b=await toBlob(c,'image/webp',.92),img=uid(),a=c.width/c.height,L=Math.min(dims()[1],dims()[2])*.48;blobs.set(img,b);
-  put({kind:'cut',img,a,w:a>1?L:L*a});upload(img,b)}
-$('snip').onclick=()=>snip(pts,tool==='free');
-$('whole').onclick=()=>{const W=ph.naturalWidth,H=ph.naturalHeight;snip([[0,0],[W,0],[W,H],[0,H]],false)};
-$('cr').onclick=reset;$('cx').onclick=()=>$('cut').close();
+const inside=p=>pts.reduce((n,a,i)=>{const b=pts[(i+1)%pts.length];return(a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0]?!n:n},false);
+// A hand-drawn loop rarely ends exactly where it began: drop whatever ran past the meeting point.
+function tidy(p){const L=[0];for(let i=1;i<p.length;i++)L.push(L[i-1]+far(p[i],p[i-1]));const all=L.at(-1),area=q=>Math.abs(q.reduce((n,a,i)=>{const b=q[(i+1)%q.length];return n+a[0]*b[1]-b[0]*a[1]},0));let best=null,most=0;
+  for(let i=0;i<p.length-1&&L[i]<all*.25;i++)for(let j=p.length-2;j>i+1&&L[j+1]>all*.75;j--){
+    const a=p[i],b=p[j],u=[p[i+1][0]-a[0],p[i+1][1]-a[1]],v=[p[j+1][0]-b[0],p[j+1][1]-b[1]],d=u[0]*v[1]-u[1]*v[0];if(!d)continue;
+    const t=((b[0]-a[0])*v[1]-(b[1]-a[1])*v[0])/d,k=((b[0]-a[0])*u[1]-(b[1]-a[1])*u[0])/d;if(t<0||t>1||k<0||k>1)continue;
+    const q=[[a[0]+u[0]*t,a[1]+u[1]*t],...p.slice(i+1,j+1)],m=area(q);if(m>most){most=m;best=q}}
+  let k=p.length-1;for(let j=k;j>0&&L[j]>all*.75;j--)if(far(p[j],p[0])<far(p[k],p[0]))k=j;
+  const near=far(p[k],p[0])<24/vs?p.slice(0,k+1):p;return best&&most>=area(near)*.9?best:near}
+// What a press on the edge takes hold of: a dot, or the line between two (which adds a corner there)
+function grip(p,reach){let i=-1,m=reach;for(const d of dots())if(far(pts[d],p)<m){m=far(pts[d],p);i=d}
+  if(i<0){m=reach*.8;let at=null;pts.forEach((a,j)=>{const b=pts[(j+1)%pts.length],l=far(a,b)**2||1,t=Math.max(0,Math.min(1,((p[0]-a[0])*(b[0]-a[0])+(p[1]-a[1])*(b[1]-a[1]))/l)),q=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];if(far(q,p)<m){m=far(q,p);at=[j+1,q]}});
+    if(!at)return null;i=at[0];return{i,add:at[1]}}
+  return{i}}
+// How far each point follows the one being dragged: corners move alone, a curve bends smoothly around it
+function follow(i){if(cornered())return[[i,1]];const R=spacing()*1.5,n=pts.length,r=[[i,1]];
+  for(const d of[1,-1])for(let k=1,l=0;k<n/2;k++){const a=(i+d*k+n*k)%n;l+=far(pts[a],pts[(a-d+n)%n]);if(l>=R)break;r.push([a,.5+.5*Math.cos(Math.PI*l/R)])}return r}
+$('cw').onpointerdown=e=>{if(drag||e.button||!ph)return;e.preventDefault(); // one finger draws; a second finger or a palm is ignored
+  const p=cp(e),reach=(e.pointerType==='mouse'?13:24)/vs,was={pts,closed,kind};let d={m:'draw'};
+  if(mending()){const g=grip(p,reach);if(g){if(g.add)pts=[...pts.slice(0,g.i),g.add,...pts.slice(g.i)];d={m:'edge',set:follow(g.i)}}else if(inside(p))d={m:'move'};else if(tool==='dots')return}
+  else if(tool==='dots'){if(closed){pts=[];closed=false}kind='dots';const i=pts.findIndex(q=>far(q,p)<reach);
+    if(!i&&pts.length>2){keep(was);closed=true;return show()}
+    if(i<0)pts=[...pts,p];d={m:'edge',set:[[i<0?pts.length-1:i,1]],made:i<0}}
+  if(d.m==='draw'){kind=tool;closed=false;pts=tool==='free'?[p]:[]}
+  drag={...d,id:e.pointerId,at:p,was,from:pts};try{$('cw').setPointerCapture(e.pointerId)}catch(_){}view()};
+$('cw').onpointermove=e=>{if(!drag){if(ph&&e.pointerType==='mouse'){const p=cp(e);$('cw').style.cursor=!mending()?'crosshair':grip(p,13/vs)?'grab':inside(p)?'move':tool==='dots'?'default':'crosshair'}return}
+  if(e.pointerId!==drag.id)return;const p=cp(e),dx=p[0]-drag.at[0],dy=p[1]-drag.at[1],f=drag.from;if(dx||dy)drag.made=true;
+  if(drag.m==='edge'){pts=[...f];for(const [i,k] of drag.set)pts[i]=hold(f[i][0]+dx*k,f[i][1]+dy*k)}
+  else if(drag.m==='move'){const b=extent(f),x=Math.max(-b.x,Math.min(ph.naturalWidth-b.x-b.w,dx)),y=Math.max(-b.y,Math.min(ph.naturalHeight-b.y-b.h,dy));pts=f.map(q=>[q[0]+x,q[1]+y])}
+  else if(tool==='free'){for(const q of (e.getCoalescedEvents?.().length?e.getCoalescedEvents():[e])){const p=cp(q);if(far(p,pts[pts.length-1])>3/vs)pts.push(p)}}else pts=shape(drag.at,p);view()};
+const undraw=o=>{({pts,closed,kind}=o)};
+$('cw').onpointerup=$('cw').onpointercancel=e=>{if(!drag||e.pointerId!==drag.id)return;const {m,was,made}=drag;drag=null;
+  if(m==='draw'){const b=pts.length>2&&extent(pts);if(e.type==='pointerup'&&b&&b.w>12/vs&&b.h>12/vs){keep(was);closed=true;if(kind==='free')pts=tidy(pts)}else undraw(was)} // a stray tap leaves the outline alone
+  else if(made&&e.type==='pointerup')keep(was);else undraw(was);show()};
+const unsnip=()=>{if(hist.length&&!drag){undraw(hist.pop());if(!closed&&pts.length||closed)tool=kind;show()}};
+$('cut').onkeydown=e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'){e.preventDefault();unsnip()}};
+// The part of the photo an outline takes up, with its white edge
+function extent(p,e){const X=p.map(q=>q[0]),Y=p.map(q=>q[1]),x=Math.min(...X),y=Math.min(...Y),w=Math.max(...X)-x,h=Math.max(...Y)-y,m=e?Math.max(w,h)*.016:0;return{x:x-m,y:y-m,w:w+m*2,h:h+m*2,m}}
+async function snip(p,k){if(!$('cut').open)return;$('cut').close();const e=$('edge').checked,was=re,from=src,o=extent(p,e),s=Math.min(1.5,1200/Math.max(o.w,o.h));
+  const c=document.createElement('canvas');c.width=Math.ceil(o.w*s);c.height=Math.ceil(o.h*s);const x=c.getContext('2d');x.scale(s,s);x.translate(-o.x,-o.y);trace(x,p,round(k));x.closePath();
+  if(e){x.fillStyle=x.strokeStyle='#fff';x.lineWidth=o.m*2;x.lineJoin='round';x.stroke();x.fill()}x.clip();x.drawImage(ph,0,0);
+  const b=await toBlob(c,'image/webp',.92),img=uid(),a=c.width/c.height,[,W,H]=dims(),L=Math.min(W,H)*.48,cut={k,e,p:p.flat().map(v=>Math.round(v*10)/10)};blobs.set(img,b);
+  if(!was)put({kind:'cut',img,a,w:a>1?L:L*a,from,cut});
+  else{const q=S.get(was.id);if(!q)return; // same size, and the photo stays where it was on the board
+    const z=q.w/was.box.w,dx=(o.x+o.w/2-was.box.x-was.box.w/2)*z*(q.flip?-1:1),dy=(o.y+o.h/2-was.box.y-was.box.h/2)*z,t=q.r*Math.PI/180,C=Math.cos(t),N=Math.sin(t);
+    Object.assign(q,{img,a,w:Math.max(40,o.w*z),from,cut,x:Math.max(0,Math.min(W,q.x+dx*C-dy*N)),y:Math.max(0,Math.min(H,q.y+dx*N+dy*C))});sel=was.id;commit()}
+  upload(img,b)}
+$('snip').onclick=()=>snip(pts,kind);
+$('whole').onclick=()=>{const W=ph.naturalWidth,H=ph.naturalHeight;snip([[0,0],[W,0],[W,H],[0,H]],'box')};
+$('cr').onclick=()=>{if(pts.length)keep();pts=[];closed=false;show()};$('cz').onclick=unsnip;$('cx').onclick=()=>$('cut').close();
 
 /* ---------- finished photo ---------- */
 let jpg=null,out=null;const dlP=use('downloads');
@@ -357,7 +411,7 @@ use('db').then(d=>{if(!d){mem=true;return stat()}db=d;
   const slow=setTimeout(()=>{$('stat').textContent='Still loading your board…'},10000),dead=()=>{clearTimeout(slow);bad='Saved board could not load. Reopen the page';stat()};
   const ok=s=>{if(!s.metadata.fromCache){clearTimeout(slow);stat()}};
   db.collection('pieces').onSnapshot(s=>{ok(s);const seen=new Set;
-    for(const q of s.docs){const id=q.id;seen.add(id);known.add(id);if(dirty.has(path(id))||id===active)continue;const {asset,...p}=q.data();if(asset)assetOf.set(p.img,asset);if(base.get(id)!==undefined&&base.get(id)!==JSON.stringify(S.get(id)))continue;S.set(id,p);base.set(id,JSON.stringify(p))}
+    for(const q of s.docs){const id=q.id;seen.add(id);known.add(id);if(dirty.has(path(id))||id===active)continue;const {asset,fromAsset,...p}=q.data();if(asset)assetOf.set(p.img,asset);if(fromAsset)assetOf.set(p.from,fromAsset);if(base.get(id)!==undefined&&base.get(id)!==JSON.stringify(S.get(id)))continue;S.set(id,p);base.set(id,JSON.stringify(p))}
     if(!s.metadata.fromCache)for(const id of [...S.keys()])if(id!=='board'&&known.has(id)&&!seen.has(id)&&!dirty.has(path(id))){S.delete(id);base.delete(id);if(sel===id)sel=null}
     if(!g)render()},dead);
   db.doc('meta/board').onSnapshot(q=>{if(!q.exists||dirty.has('meta/board'))return;const p={...B(),...q.data()};S.set('board',p);base.set('board',JSON.stringify(p));render()},dead);

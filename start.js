@@ -1,8 +1,10 @@
 // Starts the website. Kept apart from server.js so tests can load the app without starting it.
 import { app } from './server.js';
 import { postgres, memory } from './store.js';
+import { openverse } from './openverse.js';
 
-const { DATABASE_URL, ADMIN_KEY, PORT = 10000, NODE_ENV } = process.env;
+try { process.loadEnvFile(); } catch { /* no .env file: settings come from the host */ }
+const { DATABASE_URL, ADMIN_KEY, OPENVERSE_ID, OPENVERSE_SECRET, PORT = 10000, NODE_ENV } = process.env;
 if (!ADMIN_KEY) console.warn('ADMIN_KEY is not set, so the owner has no way to remove a board.');
 
 async function connect() {
@@ -23,4 +25,5 @@ async function connect() {
 }
 
 const store = await connect();
-app(store, ADMIN_KEY).listen(PORT, '0.0.0.0', () => console.log('Listening on ' + PORT));
+const search = OPENVERSE_ID && OPENVERSE_SECRET ? openverse(OPENVERSE_ID, OPENVERSE_SECRET) : null;
+app(store, ADMIN_KEY, search).listen(PORT, '0.0.0.0', () => console.log('Listening on ' + PORT));

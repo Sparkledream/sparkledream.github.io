@@ -73,9 +73,20 @@ if (!window.claude && window.top === window.self) {
     },
     blob: id => run('blobs', 'readonly', s => s.get(id)).catch(() => undefined),
     async search(q) {
-      const r = await fetch('https://api.openverse.org/v1/images/?page_size=20&mature=false&q=' + encodeURIComponent(q));
+      // searches are limited, so a repeated one is answered from this tab's memory
+      const key = 'vbFind:' + q.toLowerCase();
+      try { const kept = sessionStorage.getItem(key); if (kept) return JSON.parse(kept); } catch (e) { /* private mode */ }
+      // the site's own key first; without one, or if it is stuck, this browser asks Openverse itself
+      let r = await fetch('/api/search?q=' + encodeURIComponent(q)).catch(() => null);
+      if (!r?.ok) r = await fetch('https://api.openverse.org/v1/images/?page_size=20&mature=false&q=' + encodeURIComponent(q));
+      if (r.status === 429) {
+        const wait = +(await r.text()).match(/available in (\d+) second/)?.[1] || 86400;
+        throw Object.assign(new Error('search limit'), { wait });
+      }
       if (!r.ok) throw new Error('search ' + r.status);
-      return (await r.json()).results.map(p => ({ title: p.title || 'Untitled', by: p.creator || '', license: ('CC ' + p.license + ' ' + (p.license_version || '')).trim(), url: p.url, thumb: p.thumbnail }));
+      const found = (await r.json()).results.map(p => ({ title: p.title || 'Untitled', by: p.creator || '', license: ('CC ' + p.license + ' ' + (p.license_version || '')).trim(), url: p.url, thumb: p.thumbnail }));
+      try { sessionStorage.setItem(key, JSON.stringify(found)); } catch (e) { /* full or private mode */ }
+      return found;
     },
     async fetch(p) {
       for (const u of [p.url, p.thumb]) {

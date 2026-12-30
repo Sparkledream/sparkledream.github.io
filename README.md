@@ -17,10 +17,12 @@ curl -X DELETE -H "Authorization: Bearer $ADMIN_KEY" https://<your site>/api/boa
 | --- | --- |
 | `start.js` | starts the website and connects to the database |
 | `server.js` | pages, sharing, reports and rate limits |
+| `openverse.js` | picture search through [Openverse](https://openverse.org), with the site's own key |
+| `setup-search.js` | gets that key |
 | `store.js` | keeps shared boards and their pictures in Postgres |
 | `public/studio.html` | the whole board maker |
 | `public/draw.js` | draws words, tape and whole boards, for both the board maker and the home page |
-| `public/site.js` | saves boards in the browser, downloads, search through [Openverse](https://openverse.org), sharing |
+| `public/site.js` | saves boards in the browser, downloads, search, sharing |
 | `scene/` | the Blender scripts that made the cathedral backdrop |
 
 ## Run it
@@ -40,5 +42,8 @@ Then open http://localhost:10000. Without `DATABASE_URL`, shared boards are kept
 | --- | --- |
 | `DATABASE_URL` | Postgres connection string. Required in production |
 | `ADMIN_KEY` | the owner key, for removing any board. Keep it private |
+| `OPENVERSE_ID`, `OPENVERSE_SECRET` | the free picture search key. Without it each visitor gets about 10 searches a day |
+
+To get the search key, run `OPENVERSE_EMAIL=you@example.com node setup-search.js` and click the link in the email. It saves the key in `.env`, which git ignores. On Render, add both values in the Environment tab.
 
 `render.yaml` sets both up on Render. Render's free Postgres databases expire after 30 days, so move to a paid one before inviting people.

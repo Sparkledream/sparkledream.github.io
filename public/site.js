@@ -19,7 +19,7 @@ if (!window.claude && window.top === window.self) {
   };
   // Which board this page is about: /studio?b=<id>, /studio?new for a fresh one, or plain /studio for the last one opened.
   // The first board is '' and has no prefix, because it was saved before there could be several.
-  // GitHub Pages only serves files, so there the gallery is on Cloudflare (gallery/worker.js) and picture search goes straight to Openverse
+  // GitHub Pages only serves files, so there the gallery is on Cloudflare (gallery/worker.js). Picture search asks Openverse, and Pixabay through that gallery once the free Openverse searches are used up
   const AT = location.hostname.endsWith('.github.io') ? 'https://gallery.vision-board-gallery.workers.dev' : '';
   const PAGE = /\/studio(\.html)?$/.test(location.pathname), ask = new URLSearchParams(location.search), keep = f => { try { return f(); } catch (e) { return null; } };
   const now = ask.has('new') ? Date.now().toString(36) + Math.random().toString(36).slice(2, 8) : ask.has('b') ? ask.get('b').replace(/[^a-z0-9]/g, '') : keep(() => localStorage.vbBoard) || '';
@@ -117,15 +117,17 @@ if (!window.claude && window.top === window.self) {
       window.BroadcastChannel && new BroadcastChannel('vision-board').postMessage(id);
     },
     blob: id => run('blobs', 'readonly', s => s.get(id)).catch(() => undefined),
-    // One page of results: { shots, next, mood }. Give `next` back to get the page after it; it is null at the end.
+    // One page of results: { shots, next, mood }. `source` says where to look: 'stocksnap' and '' are parts of Openverse, 'pixabay' is Pixabay.
+    // Give `next` back to get the page after it; it is null at the end.
     // A mood ("soft life") is looked up by its tags. Anything else is looked for among the polished photos first, then everywhere.
     async search(q, { exact = false, next = null } = {}) {
       const mood = exact ? null : moodOf(q), at = next || { source: 'stocksnap', page: 1 };
       const what = mood?.tags ? { tags: mood.tags } : { q: mood?.words || bare(q) || q.toLowerCase() };
-      const page = async (source, n) => {
-        const d = await this.ask({ ...what, ...(source && { source }), page: n });
-        return { shots: sift(d.results, mood), next: n < Math.min(12, d.pages) ? { source, page: n + 1 } : source && !mood ? { source: '', page: 1 } : null };
+      const look = async (source, n) => {
+        const d = await this.ask({ ...(source === 'pixabay' && mood ? { q: plainly(mood) } : what), ...(source && { source }), page: n });
+        return { shots: sift(d.results, mood), next: n < Math.min(12, d.pages) ? { source, page: n + 1 } : source === 'stocksnap' && !mood ? { source: '', page: 1 } : null };
       };
+      const page = (source, n) => look(source, n).catch(e => { if (!AT || source === 'pixabay') throw e; return look('pixabay', 1).catch(() => { throw e; }); });
       const got = await page(at.source, at.page);
       if (!next && got.shots.length < 12 && got.next && !got.next.source) { // too few polished ones: add what the whole library has
         const all = await page('', 1).catch(e => { if (!got.shots.length) throw e; return { shots: [], next: null }; });
@@ -136,23 +138,34 @@ if (!window.claude && window.top === window.self) {
     async ask(params) {
       // searches are limited to a few a day, so this browser remembers the answers for three days
       const query = String(new URLSearchParams(params)), key = 'vbFind:' + query, DAY = 86400e3;
-      const old = keep(() => JSON.parse(localStorage.getItem(key))); if (old && Date.now() - old.at < 3 * DAY) return old.d;
-      // the site's own key first; without one, or if it is stuck, this browser asks Openverse itself
-      let r = AT ? null : await fetch('/api/search?' + query).catch(() => null);
-      if (!r?.ok) r = await fetch('https://api.openverse.org/v1/images/?page_size=20&mature=false&' + query);
-      if (r.status === 429) {
-        const wait = +(await r.text()).match(/available in (\d+) second/)?.[1] || 86400;
-        throw Object.assign(new Error('search limit'), { wait });
-      }
-      if (!r.ok) throw new Error('search ' + r.status);
-      const got = await r.json(), licence = p => p.license === 'cc0' ? 'CC0' : p.license === 'pdm' ? 'public domain' : ('CC ' + p.license.toUpperCase() + ' ' + (p.license_version || '')).trim();
-      const d = { pages: got.pages || got.page_count || 1, results: got.results.map(p => ({ title: p.title || 'Untitled', by: p.creator || '', license: licence(p), url: p.source === 'stocksnap' ? '' : p.url, thumb: p.thumbnail, a: p.width / p.height || 1.5, tags: (p.tags || []).map(t => t.name) })) };
+      const old = keep(() => JSON.parse(localStorage.getItem(key))); if (old && Date.now() < (old.d.until || old.at + 3 * DAY)) return old.d; // Pixabay's picture links stop working after a day
+      const d = await (params.source === 'pixabay' ? this.pixabay(query) : this.openverse(query));
       keep(() => {
         const mine = Object.keys(localStorage).filter(k => k.startsWith('vbFind:')).map(k => [k, keep(() => JSON.parse(localStorage.getItem(k)).at) || 0]).sort((a, b) => b[1] - a[1]);
         for (const [k, t] of mine.filter(([, t], i) => i >= 40 || Date.now() - t > 3 * DAY)) localStorage.removeItem(k);
         localStorage.setItem(key, JSON.stringify({ at: Date.now(), d }));
       });
       return d;
+    },
+    async pixabay(query) {
+      const r = await fetch(AT + '/api/search?' + query);
+      if (!r.ok) throw new Error('search ' + r.status);
+      return r.json();
+    },
+    async openverse(query) {
+      const full = wait => Object.assign(new Error('search limit'), { wait }), left = (keep(() => +localStorage.vbRest) - Date.now()) / 1000;
+      if (AT && left > 0) throw full(left); // it said when to come back
+      // the site's own key first; without one, or if it is stuck, this browser asks Openverse itself
+      let r = AT ? null : await fetch('/api/search?' + query).catch(() => null);
+      if (!r?.ok) r = await fetch('https://api.openverse.org/v1/images/?page_size=20&mature=false&' + query);
+      if (r.status === 429) {
+        const wait = +(await r.text()).match(/available in (\d+) second/)?.[1] || 86400;
+        keep(() => { localStorage.vbRest = Date.now() + wait * 1000; });
+        throw full(wait);
+      }
+      if (!r.ok) throw new Error('search ' + r.status);
+      const got = await r.json(), licence = p => p.license === 'cc0' ? 'CC0' : p.license === 'pdm' ? 'public domain' : ('CC ' + p.license.toUpperCase() + ' ' + (p.license_version || '')).trim();
+      return { pages: got.pages || got.page_count || 1, results: got.results.map(p => ({ title: p.title || 'Untitled', by: p.creator || '', license: licence(p), url: p.source === 'stocksnap' ? '' : p.url, thumb: p.thumbnail, a: p.width / p.height || 1.5, tags: (p.tags || []).map(t => t.name) })) };
     },
     async fetch(p) {
       // some photo sites do not let other pages copy their files; the library's own copy is always shareable

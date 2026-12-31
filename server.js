@@ -6,7 +6,8 @@ import { boardFrom, clean, after } from './rules.js';
 const FILES = {
   '/': ['index.html', 'text/html; charset=utf-8'], '/studio': ['studio.html', 'text/html; charset=utf-8'], '/boards': ['boards.html', 'text/html; charset=utf-8'],
   '/site.js': ['site.js', 'text/javascript; charset=utf-8'], '/moods.js': ['moods.js', 'text/javascript; charset=utf-8'], '/draw.js': ['draw.js', 'text/javascript; charset=utf-8'], '/light.js': ['light.js', 'text/javascript; charset=utf-8'], '/scraps.js': ['scraps.js', 'text/javascript; charset=utf-8'], '/magazine.js': ['magazine.js', 'text/javascript; charset=utf-8'],
-  '/room.jpg': ['room.jpg', 'image/jpeg'], '/tall.jpg': ['tall.jpg', 'image/jpeg'], '/paper.jpg': ['paper.jpg', 'image/jpeg']
+  '/room.jpg': ['room.jpg', 'image/jpeg'], '/tall.jpg': ['tall.jpg', 'image/jpeg'], '/paper.jpg': ['paper.jpg', 'image/jpeg'],
+  '/card.jpg': ['card.jpg', 'image/jpeg'], '/icon.png': ['icon.png', 'image/png']
 };
 const HEADERS = {
   'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'X-Frame-Options': 'DENY',

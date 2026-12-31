@@ -1,10 +1,10 @@
 // The gallery for the site on GitHub Pages, which can only serve files.
 // Runs on Cloudflare's free plan: a Worker, a small database (DB) and a picture store (PICS). It answers at the same paths as server.js.
-// Picture search is not here: Openverse turns away requests that come from Cloudflare, even with the site's own key.
+// It also searches Pixabay, for when someone has used up their free Openverse searches. Openverse itself turns away requests that come from Cloudflare.
 import { Buffer } from 'node:buffer';
 import { boardFrom, after } from '../rules.js';
 
-const HOUR = 3600e3, PAGE = 24;
+const HOUR = 3600e3, DAY = 24 * HOUR, PAGE = 24;
 const sha = async s => Buffer.from(await crypto.subtle.digest('SHA-256', Buffer.from(String(s)))).toString('hex');
 const random = n => Buffer.from(crypto.getRandomValues(new Uint8Array(n))).toString('base64url');
 // one home or phone: a whole IPv4 address, or the first half of an IPv6 one
@@ -32,6 +32,28 @@ export default {
         const { results } = await env.DB.prepare('SELECT id,title,name,w,h,created FROM boards WHERE reports<3 AND (created,id)<(?,?) ORDER BY created DESC, id DESC LIMIT ?').bind(a.created, a.id, PAGE + 1).all();
         const page = results.slice(0, PAGE), last = page.at(-1);
         return send(200, { boards: page, next: results.length > PAGE ? last.created + '_' + last.id : null });
+      }
+      if (req.method === 'GET' && p === '/api/search') {
+        if (!known) return send(403, { error: 'Only the vision board site can search here.' });
+        const q = (url.searchParams.get('q') || '').toLowerCase().replace(/\s+/g, ' ').trim().slice(0, 100).trim(), page = Math.min(12, Math.max(1, Math.floor(+url.searchParams.get('page')) || 1)), key = page + ' ' + q;
+        if (!q) return send(400, { error: 'What should it look for?' });
+        // Pixabay asks for answers to be kept for a day, which is also how long its picture links work
+        const old = await one('SELECT d FROM searches WHERE k=? AND until>?', key, Date.now());
+        if (old) return send(200, JSON.parse(old.d));
+        if (await limited('search', 60)) return send(429, { error: 'That is a lot of searches. Try again in an hour.' });
+        const look = () => fetch((env.PIXABAY || 'https://pixabay.com/api/') + '?' + new URLSearchParams({ key: env.PIXABAY_KEY, q, page, per_page: 24, image_type: 'photo', safesearch: 'true' }), { headers: { 'User-Agent': 'picture-search/1.0' } });
+        // everyone on Cloudflare shares its addresses, so Pixabay sometimes says "busy, come back in a few seconds"
+        let r = await look();
+        for (let n = 0; r.status === 429 && n < 2; n++) { await new Promise(ok => setTimeout(ok, Math.min(10, +r.headers.get('Retry-After') || 5) * 1000 + 300)); r = await look(); }
+        if (!r.ok) { console.error('Pixabay:', r.status); return send(503, { error: 'Search is not answering right now.' }); }
+        const got = await r.json(), until = Date.now() + DAY;
+        const d = { from: 'Pixabay', until, pages: Math.ceil(got.totalHits / 24), results: got.hits.filter(h => !h.isAiGenerated).map(h => {
+          const tags = h.tags.split(',').map(t => t.trim().replaceAll('-', ' '));
+          return { title: tags.slice(0, 3).join(', '), by: h.user, license: 'Pixabay', url: h.largeImageURL, thumb: h.webformatURL.replace('_640.', '_340.'), a: h.webformatWidth / h.webformatHeight, tags: [...new Set([...tags, ...tags.map(t => t.replaceAll(' ', ''))])] };
+        }) };
+        await run('INSERT OR REPLACE INTO searches VALUES (?,?,?)', key, JSON.stringify(d), until);
+        ctx.waitUntil(run('DELETE FROM searches WHERE until<?', Date.now()));
+        return send(200, d);
       }
       const [, kind, id, report] = p.match(/^\/(api\/boards|board|thumb)\/([\w-]{8,40})(?:\/(report))?$/) || [];
       if (req.method === 'GET' && id && !report && kind !== 'api/boards') {

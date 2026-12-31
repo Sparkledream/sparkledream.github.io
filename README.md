@@ -6,11 +6,12 @@ Cut pictures out with scissors and arrange them on a board. Plain HTML, CSS and 
 
 The same code is kept in two places, so push to both: [Sparkledream/sparkledream.github.io](https://github.com/Sparkledream/sparkledream.github.io) publishes the address above, and [kayceecones/vision-board-studio](https://github.com/kayceecones/vision-board-studio) publishes the first address, https://kayceecones.github.io/vision-board-studio/. Boards are saved in the browser under the address they were made at, so the first address stays up for anyone with boards there.
 
-GitHub Pages only serves files, so the gallery behind it runs on Cloudflare's free plan (`gallery/`): a Worker, a small database and a picture store. The free plan never charges. When a daily limit is reached, sharing stops until the next day. Picture search on that site goes straight from the browser to Openverse, about 10 searches a day for each internet connection.
+GitHub Pages only serves files, so the gallery behind it runs on Cloudflare's free plan (`gallery/`): a Worker, a small database and a picture store. The free plan never charges. When a daily limit is reached, sharing stops until the next day. Picture search on that site goes straight from the browser to Openverse, about 10 searches a day for each internet connection. After that the Worker searches Pixabay instead and keeps each answer for a day.
 
 The same app also runs as one Node server with its own gallery and search key, on this computer or on Render. `site.js` tells the two apart by the address.
 
-- `/` is the gallery: your own saved boards, if this browser has any, above a wall of boards people have shared
+- `/` is the front page, with the gallery of boards people have shared
+- `/boards` is My boards: the ones saved in this browser
 - `/studio` is the board maker. Boards stay in the visitor's own browser until they choose to share one
 
 Boards appear in the gallery as soon as they are shared. Three reports from different people take a board down, and whoever shared a board can remove it from the same browser.
@@ -32,7 +33,7 @@ curl -X DELETE -H "Authorization: Bearer $ADMIN_KEY" https://<your site>/api/boa
 | File | What it does |
 | --- | --- |
 | `start.js` | starts the website and connects to the database |
-| `gallery/worker.js` | the gallery on Cloudflare: sharing, reports and rate limits |
+| `gallery/worker.js` | the gallery on Cloudflare: sharing, reports, rate limits and the Pixabay search |
 | `gallery/schema.sql` | its database |
 | `gallery/wrangler.jsonc` | its settings |
 | `rules.js` | what a shared board must look like, for both galleries |
@@ -49,6 +50,7 @@ curl -X DELETE -H "Authorization: Bearer $ADMIN_KEY" https://<your site>/api/boa
 | `public/light.js` | lights the room by the visitor's own clock: dawn, daylight, golden hour, candlelight, moonlight. Add `?light=candle` to an address to see one early |
 | `public/site.js` | saves boards in the browser, downloads, search, sharing |
 | `public/moods.js` | picture search by mood: other words for each mood, the photo tags it looks for, and what is left out |
+| `public/card.jpg`, `public/icon.png` | the picture shown when the link is sent to someone, and the icon in browser tabs and on phone home screens |
 | `scene/` | the Blender scripts that made the cathedral backdrop. `room.jpg` and `tall.jpg` are those pictures, blurred and toned down so the board is what you look at |
 
 ## Run it
@@ -72,6 +74,8 @@ Then open http://localhost:10000. Without `DATABASE_URL`, shared boards are kept
 | `ADMIN_KEY` | the owner key, for removing any board. Keep it private |
 | `OPENVERSE_ID`, `OPENVERSE_SECRET` | the free picture search key. Without it each visitor gets about 10 searches a day |
 
-To get the search key, run `OPENVERSE_EMAIL=you@example.com node setup-search.js` and click the link in the email. It saves the key in `.env`, which git ignores. On Render, add both values in the Environment tab.
+The Worker has one secret, `PIXABAY_KEY`, the free key shown on https://pixabay.com/api/docs/ to anyone signed in. To set it, copy the key and run `pbpaste | npx wrangler secret put PIXABAY_KEY` in `gallery/`.
+
+To get the Openverse key, run `OPENVERSE_EMAIL=you@example.com node setup-search.js` and click the link in the email. It saves the key in `.env`, which git ignores. On Render, add both values in the Environment tab.
 
 `render.yaml` sets both up on Render. Render's free Postgres databases expire after 30 days, so move to a paid one before inviting people.

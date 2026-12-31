@@ -1,6 +1,7 @@
 // The gallery's rules, on this computer with an empty database: node --test gallery/worker.test.js
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
 import { spawn, execFileSync } from 'node:child_process';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -11,7 +12,10 @@ const jpg = (w, h, extra = 20) => Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 
 test('gallery on Cloudflare', async t => {
   const dir = await mkdtemp(tmpdir() + '/gallery-'), env = { ...process.env, WRANGLER_SEND_METRICS: 'false', CI: '1' };
   execFileSync(tool, ['d1', 'execute', 'gallery', '--local', '--persist-to', dir, '--file', 'schema.sql', '-y'], { cwd: here, env, stdio: 'pipe' });
-  const dev = spawn(tool, ['dev', '--port', port, '--ip', '127.0.0.1', '--persist-to', dir], { cwd: here, env, stdio: 'pipe' });
+  // stands in for Pixabay: busy at first, then two photos
+  const asked = [], pixabay = createServer((q, r) => { asked.push(new URL(q.url, base).searchParams); if (asked.length === 1) return r.writeHead(429, { 'Retry-After': '1' }).end(); const photo = { tags: 'living-room, sofa', user: 'ann', webformatURL: 'https://pixabay.com/get/a_640.jpg', largeImageURL: 'https://pixabay.com/get/a_1280.jpg', webformatWidth: 640, webformatHeight: 320 }; r.end(JSON.stringify({ totalHits: 50, hits: [photo, { ...photo, isAiGenerated: true }] })); }).listen(8797, '127.0.0.1');
+  t.after(() => pixabay.close());
+  const dev = spawn(tool, ['dev', '--var', 'PIXABAY:http://127.0.0.1:8797/', '--var', 'PIXABAY_KEY:test', '--port', port, '--ip', '127.0.0.1', '--persist-to', dir], { cwd: here, env, stdio: 'pipe' });
   let said = ''; dev.stdout.on('data', d => said += d); dev.stderr.on('data', d => said += d);
   t.after(async () => { dev.kill('SIGTERM'); await new Promise(r => dev.on('exit', r)); await rm(dir, { recursive: true, force: true }); });
   for (let i = 0; ; i++) { if (await fetch(base + '/healthz').then(r => r.ok, () => false)) break; if (i > 120) throw new Error('did not start\n' + said); await new Promise(r => setTimeout(r, 250)); }
@@ -41,6 +45,13 @@ test('gallery on Cloudflare', async t => {
   assert.equal((await call('/board/' + id)).status, 404, 'its picture comes down too');
   assert.equal((await drop(id, token)).status, 200);
   const other = await (await post(good, '5.5.5.5')).json(); assert.equal((await feed()).length, 1); assert.equal((await drop(other.id, other.token)).status, 200); assert.equal((await feed()).length, 0); assert.equal((await call('/thumb/' + other.id)).status, 404);
+
+  const look = (q, headers) => call('/api/search?q=' + encodeURIComponent(q), { headers }), found = await json(look(' Living  Room or sofa'));
+  assert.equal(asked.length, 2, 'waits and asks again when Pixabay is busy'); assert.equal(asked[1].get('q'), 'living room or sofa'); assert.equal(asked[1].get('safesearch'), 'true');
+  assert.deepEqual([found.from, found.pages, found.results.length], ['Pixabay', 3, 1]);
+  assert.deepEqual(found.results[0], { title: 'living room, sofa', by: 'ann', license: 'Pixabay', url: 'https://pixabay.com/get/a_1280.jpg', thumb: 'https://pixabay.com/get/a_340.jpg', a: 2, tags: ['living room', 'sofa', 'livingroom'] });
+  assert.deepEqual(await json(look('living room or sofa')), found); assert.equal(asked.length, 2, 'the answer is kept for a day');
+  assert.equal((await look('sofa', { Origin: 'https://elsewhere.example' })).status, 403); assert.equal((await look(' ')).status, 400);
 
   for (let i = 0; i < 30; i++) assert.equal((await post({ ...good, title: 'B' + i }, '9.9.9.' + i)).status, 201);
   const one = await json(call('/api/boards')), two = await json(call('/api/boards?after=' + one.next));

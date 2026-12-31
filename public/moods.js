@@ -45,6 +45,10 @@ const bare=s=>s.toLowerCase().replace(/[^\p{L}\p{N} ]+/gu,' ').replace(/\b(my|a|
 const moodWords=new Map(MOODS.flatMap(m=>[m.name,...m.also.split(', ')].map(w=>[bare(w)||w,m])));
 const moodOf=q=>moodWords.get(bare(q))||null;
 
+// The same mood for Pixabay, which wants plain words and at most 100 letters: "living room or sofa or couch"
+const TWO=/(living|leather|holding|palm|road|milky|ferris|ice|beach|disco|sports)(?=(room|jacket|hands|trees|trip|way|wheel|cream|ball|car)\b)/g;
+const plainly=m=>m.words||m.tags.replace(TWO,'$1 ').split('|').reduce((a,t)=>a.length+t.length>95?a:a+' or '+t);
+
 // The library's own filter misses these, and families use this site
 const UNFIT=/\b(sexy?|sensual|erotic\w*|lingerie|underwear|nudes?|nudity|naked|topless|thong|butt|intimate|guns?|rifle|pistol|cigarettes?|smoking)\b/i;
 const DESK=/\b(laptops?|computers?|macbook\w*|business\w*|corporate|finance|marketing|newspapers?|charts?|office)\b/i;
@@ -56,4 +60,4 @@ const sift=(list,mood)=>{list=list.filter(p=>!UNFIT.test(said(p)));if(!mood)retu
   for(const p of rest){const k=T?T.filter(t=>p.tags?.includes(t)).sort((a,b)=>piles.get(a).length-piles.get(b).length)[0]||'':p.by;piles.has(k)||piles.set(k,[]);piles.get(k).push(p)} // no tags: take turns between photographers
   const out=[];while(out.length<rest.length)for(const p of piles.values())if(p.length)out.push(p.shift());
   return [...out,...desks.slice(0,Math.max(0,12-out.length))]};
-if(typeof module==='object')module.exports={MOODS,moodOf,sift};
+if(typeof module==='object')module.exports={MOODS,moodOf,sift,plainly};

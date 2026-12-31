@@ -2,7 +2,9 @@
 
 Cut pictures out with scissors and arrange them on a board. Plain HTML, CSS and JavaScript: no build step.
 
-**Live at https://kayceecones.github.io/vision-board-studio/**, which is the `public` folder on GitHub Pages. It is free, never sleeps and needs no database. Every push to `main` updates it (`.github/workflows/pages.yml`).
+**Live at https://sparkledream.github.io**, which is the `public` folder on GitHub Pages. It is free, never sleeps and needs no database. Every push to `main` updates it (`.github/workflows/pages.yml`).
+
+The same code is kept in two places, so push to both: [Sparkledream/sparkledream.github.io](https://github.com/Sparkledream/sparkledream.github.io) publishes the address above, and [kayceecones/vision-board-studio](https://github.com/kayceecones/vision-board-studio) publishes the first address, https://kayceecones.github.io/vision-board-studio/. Boards are saved in the browser under the address they were made at, so the first address stays up for anyone with boards there.
 
 There is no gallery there, because GitHub Pages only serves files. The gallery and the site's own search key need the server below, which can run on Render. `site.js` tells the two apart by the address.
 

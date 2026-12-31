@@ -2,6 +2,10 @@
 
 Cut pictures out with scissors and arrange them on a board. Plain HTML, CSS and JavaScript: no build step.
 
+**Live at https://kayceecones.github.io/vision-board-studio/**, which is the `public` folder on GitHub Pages. It is free, never sleeps and needs no database. Every push to `main` updates it (`.github/workflows/pages.yml`).
+
+There is no gallery there, because GitHub Pages only serves files. The gallery and the site's own search key need the server below, which can run on Render. `site.js` tells the two apart by the address.
+
 - `/` is the gallery: your own saved boards, if this browser has any, above a wall of boards people have shared
 - `/studio` is the board maker. Boards stay in the visitor's own browser until they choose to share one
 

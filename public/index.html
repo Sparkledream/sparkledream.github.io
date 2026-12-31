@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Vision board studio</title>
-<meta name="description" content="Make a vision board from a pile of magazines, posters and photographs. Your boards are saved in your own browser, and you can share the ones you want to.">
+<meta name="description" content="Make a vision board from a pile of magazines, posters and photographs. Your boards are saved in your own browser.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Bagel+Fat+One&family=Tenor+Sans&family=Cormorant+Garamond:wght@500;600&family=UnifrakturMaguntia&family=Syne:wght@600;800&family=Instrument+Sans:wdth,wght@75..100,400..600&family=Abril+Fatface&family=Anton&family=Caprasimo&family=Permanent+Marker&family=Playfair+Display:ital,wght@1,600&family=Reenie+Beanie&family=Special+Elite&family=Shrikhand&family=Bowlby+One&display=swap">
 <style>
@@ -38,18 +38,18 @@ dialog[open]{display:flex;flex-direction:column}
 #pic{flex:1;min-height:0;padding:16px;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center}#pic img{max-width:100%;max-height:100%;box-shadow:0 24px 60px #000}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.card button,.see{scale:1!important}}
 </style></head><body>
-<header class="wait"><div id="lead"><h1>Make a vision board from a pile of magazines</h1><a class="go hot" id="make" href="/studio?new">Make a board</a></div><div id="strewn" aria-hidden="true"></div></header>
+<header class="wait"><div id="lead"><h1>Make a vision board from a pile of magazines</h1><a class="go hot" id="make" href="studio?new">Make a board</a></div><div id="strewn" aria-hidden="true"></div></header>
 <main><section id="own" aria-label="Your boards" hidden><div id="mine"></div><p></p></section>
 <h2 id="wallname">Gallery</h2>
 <p id="none" role="status">Opening the gallery…</p><div id="wall"></div><div id="more"><button hidden>Show more</button></div></main>
-<dialog id="big" aria-label="Vision board"><div class="bar"><button id="shut">Close</button><p id="who"></p><a class="go hot" id="work" href="/studio" hidden>Edit board</a><button id="flag">Report</button><button id="toss" hidden>Delete board</button><button id="gone" hidden>Remove my board</button></div><div id="pic"><img alt=""></div></dialog>
+<dialog id="big" aria-label="Vision board"><div class="bar"><button id="shut">Close</button><p id="who"></p><a class="go hot" id="work" href="studio" hidden>Edit board</a><button id="flag">Report</button><button id="toss" hidden>Delete board</button><button id="gone" hidden>Remove my board</button></div><div id="pic"><img alt=""></div></dialog>
 <script src="light.js"></script>
 <script src="site.js"></script>
 <script src="draw.js"></script>
 <script src="scraps.js"></script>
 <script src="magazine.js"></script>
 <script>{
-const $=i=>document.getElementById(i),all=[],wall=$('wall'),more=$('more').firstChild;let next=null,busy=false,cur=null;
+const $=i=>document.getElementById(i),all=[],wall=$('wall'),more=$('more').firstChild;let next=null,busy=false,cur=null;const WALL=window.studio?.server!==false; // is there a gallery here?
 const mine=()=>{try{return JSON.parse(localStorage.vbMine||'{}')}catch(e){return{}}};
 function lay(){const W=wall.clientWidth,g=W<520?14:26,n=Math.max(2,Math.min(5,Math.round(W/300))),w=(W-g*(n-1))/n,H=Array(n).fill(0);
   for(const {b,el} of all){const c=H.indexOf(Math.min(...H)),h=w*b.h/b.w;el.style.cssText=`left:${c*(w+g)}px;top:${H[c]}px;width:${w}px`;el.firstChild.style.height=h+'px';H[c]+=h+34+g}
@@ -60,7 +60,7 @@ async function load(){if(busy)return;busy=true;more.disabled=true;
   try{const r=await fetch('/api/boards'+(next?'?after='+next:''));if(!r.ok)throw 0;const d=await r.json();d.boards.forEach(add);next=d.next;lay();more.hidden=!next;more.textContent='Show more';$('none').hidden=all.length>0;if(!all.length)$('none').textContent='No one has shared a board yet. When you share one, it appears here.'}
   catch(e){$('none').hidden=all.length>0;$('none').textContent='The gallery could not be loaded.';more.hidden=false;more.textContent='Try again'}
   busy=false;more.disabled=false}
-function show(b){cur=b;const i=$('pic').firstChild;i.src=b.src||'/board/'+b.id;$('work').hidden=$('toss').hidden=!b.src;$('work').href='/studio?b='+(b.own??'');$('toss').textContent='Delete board';$('flag').hidden=!!b.src;i.alt=b.title;$('who').textContent=b.title+(b.name?' by '+b.name:'');$('gone').hidden=!mine()[b.id];$('gone').textContent='Remove my board';$('flag').disabled=false;$('flag').textContent='Report';$('big').showModal()}
+function show(b){cur=b;const i=$('pic').firstChild;i.src=b.src||'/board/'+b.id;$('work').hidden=$('toss').hidden=!b.src;$('work').href='studio?b='+(b.own??'');$('toss').textContent='Delete board';$('flag').hidden=!!b.src;i.alt=b.title;$('who').textContent=b.title+(b.name?' by '+b.name:'');$('gone').hidden=!mine()[b.id];$('gone').textContent='Remove my board';$('flag').disabled=false;$('flag').textContent='Report';$('big').showModal()}
 $('shut').onclick=()=>$('big').close();$('pic').onclick=e=>{if(e.target===$('pic'))$('big').close()};
 $('flag').onclick=async()=>{$('flag').disabled=true;try{const r=await fetch(`/api/boards/${cur.id}/report`,{method:'POST'});if(!r.ok)throw 0;$('flag').textContent='Reported. Thank you'}catch(e){$('flag').disabled=false;$('flag').textContent='Try again'}};
 $('gone').onclick=async()=>{const g=$('gone');if(g.textContent!=='Remove for good?'){g.textContent='Remove for good?';return}
@@ -71,9 +71,9 @@ let drawn='';const cards=new Map(),nameOf=b=>b.title||(b.id?'Untitled board':'My
 const art=async p=>p.kind==='word'?drawWord(p):p.kind==='tape'?drawTape(p.tape):p.kind==='scrap'?drawScrap(p):loadImg(URL.createObjectURL(await studio.blob(p.asset)));
 const photo=async(b,long)=>{const {c,miss}=await paint(b,b.pieces,art,long);return{miss,src:URL.createObjectURL(await toBlob(c,'image/jpeg',.9))}};
 async function own(){const list=await window.studio?.boards().catch(()=>null)||[],now=JSON.stringify(list)+Object.keys(mine()).length;if(now===drawn)return;drawn=now;const had=list.length>0,H=document.querySelector('header');$('own').hidden=!had;H.className=had?'back':'';H.querySelector('h1').textContent=had?'Your boards':'Make a vision board from a pile of magazines';$('make').textContent=had?'New board':'Make a board';if(!had)strew();
-  $('own').querySelector('p').textContent=Object.keys(mine()).length?'Saved in this browser only. The gallery has copies of the boards you shared, and later changes do not reach them.':'Saved in this browser only. Nobody else can see them unless you share them.';
+  $('own').querySelector('p').textContent=Object.keys(mine()).length?'Saved in this browser only. The gallery has copies of the boards you shared, and later changes do not reach them.':(WALL?'Saved in this browser only. Nobody else can see them unless you share them.':'Saved in this browser only. To share a board, save it as a photo and send it.');
   for(const [id,c] of cards)if(!list.some(b=>b.id===id)){c.el.remove();cards.delete(id)}
-  for(const b of list){let c=cards.get(b.id);if(!c){const el=document.createElement('figure'),k=document.createElement('button'),h=document.createElement('h3'),a=document.createElement('a');el.className='own';k.className='see';k.append(new Image);k.firstChild.alt='';a.className='go';a.textContent='Edit';a.setAttribute('aria-label','Edit '+nameOf(b));a.href='/studio?b='+b.id;el.append(k,h,a);cards.set(b.id,c={el,k,h})}
+  for(const b of list){let c=cards.get(b.id);if(!c){const el=document.createElement('figure'),k=document.createElement('button'),h=document.createElement('h3'),a=document.createElement('a');el.className='own';k.className='see';k.append(new Image);k.firstChild.alt='';a.className='go';a.textContent='Edit';a.setAttribute('aria-label','Edit '+nameOf(b));a.href='studio?b='+b.id;el.append(k,h,a);cards.set(b.id,c={el,k,h})}
     c.h.textContent=nameOf(b);c.k.setAttribute('aria-label','See '+nameOf(b));c.k.onclick=async()=>{const {src}=await photo(b,2000);show({title:nameOf(b),src,own:b.id})};$('mine').append(c.el)}
   for(const b of list){const c=cards.get(b.id),as=JSON.stringify(b);if(!c||c.as===as)continue;const {src,miss}=await photo(b,900);if(now!==drawn)return URL.revokeObjectURL(src);c.as=as;URL.revokeObjectURL(c.k.firstChild.src);c.k.firstChild.src=src;c.k.title=miss?'Some of its pictures ('+miss+') could not be opened.':''}}
 $('toss').onclick=async()=>{const t=$('toss');if(t.textContent!=='Delete for good?'){t.textContent='Delete for good?';return}try{await studio.remove(cur.own);$('big').close();own()}catch(e){t.textContent='Could not delete. Try again'}};
@@ -84,5 +84,5 @@ const FEW=[ // look, words or picture, cut, then where: across, down, width, tur
 let strewn=false;function strew(){if(strewn)return;strewn=true;for(const [look,text,shape,x,y,w,r] of FEW)drawScrap({look,text,shape}).then(c=>{const i=new Image;i.alt='';i.src=c.toDataURL();i.style.cssText=`left:${x}%;top:${y}%;width:${w}%;rotate:${r}deg;z-index:${FEW.findIndex(f=>f[2]===shape)}`;$('strewn').append(i)}).catch(()=>{})}
 own();addEventListener('pageshow',e=>{if(e.persisted)own()});addEventListener('focus',own);
 more.onclick=load;const seen=new IntersectionObserver(e=>{if(e[0].isIntersecting&&next)load()},{rootMargin:'600px'});seen.observe($('more'));
-const ro=new ResizeObserver(lay);ro.observe(document.body);load();
+const ro=new ResizeObserver(lay);ro.observe(document.body);if(WALL)load();else $('wallname').hidden=$('none').hidden=true;
 }</script></body></html>

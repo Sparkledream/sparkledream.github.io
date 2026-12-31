@@ -35,7 +35,7 @@ header,#tray{transition:transform .38s cubic-bezier(.32,.72,0,1),visibility 0s}
 @media(max-width:560px){#heap .bar{flex-wrap:wrap;gap:6px 10px}#hn{flex:1 0 100%;order:-1;margin:0;text-align:center}header{flex-wrap:wrap;padding:6px 10px;gap:0}#title{flex:1 1 70px;padding:0 4px}#home{width:44px;padding:0}#home svg{margin:0;width:19px;height:19px}#home span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#finish{margin-left:6px}#stat:not(.bad){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#stat.bad{order:9;flex:1 0 100%;padding:4px;margin:0}}
 </style>
 <header>
-<a class="go bare" id="home" href="/" hidden><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3.500 5.500 9l5.500 5.500"/></svg><span>My boards</span></a>
+<a class="go bare" id="home" href="./" hidden><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3.500 5.500 9l5.500 5.500"/></svg><span>My boards</span></a>
 <input type="text" id="title" aria-label="Board name" placeholder="My 2027" maxlength="60">
 <span id="stat" role="status">Opening…</span>
 <button id="undo" class="ic" title="Undo" disabled><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3 2.500 6.500 6 10M2.500 6.500H11a4.250 4.250 0 0 1 0 8.500H7"/></svg><span>Undo</span></button><button id="redo" class="ic" title="Redo" disabled><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 3.500 3.500L12 10M15.500 6.500H7a4.250 4.250 0 0 0 0 8.500h4"/></svg><span>Redo</span></button>
@@ -474,7 +474,7 @@ $('toss').onclick=()=>{$('floor').scrollTop=0;ground();mix()};$('hx').onclick=()
 let rsT;addEventListener('resize',()=>{if(!$('heap').open)return;clearTimeout(rsT);rsT=setTimeout(()=>{$('heapin').textContent='';ground();high=0;for(const o of pile){o.n=null;fling(o)}},200)});
 $('again').onclick=async()=>{const id=sel,o=S.get(id);if(o?.kind!=='scrap')return;const n={...o,shape:roll(o.look,o.text)};try{const was=(await art(o).p).el,c=(await art(n).p).el,p=S.get(id);if(!p||p.shape!==o.shape)return;p.shape=n.shape;p.a=c.width/c.height;p.w*=p.look==='art'?Math.sqrt(p.a/o.a):c.width/was.width;commit()}catch(e){toast('That did not work. Try again.')}};
 $('mix').onclick=mix;$('dig0').onclick=()=>{tab('scraps');$('dig').click()};
-$('wadd').onclick=async()=>{if(ed){sel=null;return render()}const text=$('wt').value.trim();if(!text)return $('wt').focus();const o={kind:'word',text,font:wf,col:wc},c=await art(o).p;put({...o,a:c.w/c.h,w:Math.min(dims()[1]*.7,c.w*.8)});$('wt').value=''};
+$('wadd').onclick=async()=>{if(ed){sel=null;return render()}const text=$('wt').value.trim();if(!text)return $('wt').focus();$('wt').value='';const o={kind:'word',text,font:wf,col:wc},c=await art(o).p;put({...o,a:c.w/c.h,w:Math.min(dims()[1]*.7,c.w*.8)})};
 $('wt').onkeydown=e=>{if(e.key==='Enter'){if(ed)e.target.blur();$('wadd').click()}};
 $('title').onchange=e=>{B().title=e.target.value.trim();commit()};$('title').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
 function links(){const q=encodeURIComponent($('q').value.trim()||'vision board ideas');$('l0').href='https://www.pinterest.com/search/pins/?q='+q;$('l1').href='https://unsplash.com/s/photos/'+q;$('l2').href='https://www.google.com/search?udm=2&q='+q}
@@ -648,7 +648,7 @@ let sent=null;
 if(window.studio){$('home').hidden=$('fresh').hidden=false;if(studio.id)$('title').placeholder='Untitled board';
   // finish saving before leaving, so the last change is not lost
   const leave=async to=>{commit();for(let n=0;n<60&&!bad&&(dirty.size||upl);n++)await new Promise(r=>setTimeout(r,50));location.href=to};
-  $('home').onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();leave('/')};$('fresh').onclick=()=>leave('/studio?new');
+  $('home').onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();leave('./')};$('fresh').onclick=()=>leave('studio?new');
   studio.gallery().then(ok=>$('share').hidden=!ok);
   $('share').onclick=()=>{$('pt').value=B().title;const up=sent===jpg;$('ps').hidden=!up;$('ps').textContent=up?'This board is already up in the gallery.':'';$('pgo').hidden=up;$('pgo').disabled=false;$('px').textContent=up?'Done':'Cancel';$('pub').showModal()};$('px').onclick=()=>$('pub').close();
   $('pf').onsubmit=async e=>{e.preventDefault();if(sent===jpg)return;$('pgo').disabled=true;$('ps').hidden=false;$('ps').textContent='Sending your board…';

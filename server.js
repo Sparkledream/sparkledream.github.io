@@ -38,7 +38,7 @@ export function app(store, adminKey, search) {
     try {
       const m = p.match(/^\/(api\/boards|board|thumb)\/([\w-]{8,40})(?:\/(report))?$/), id = m?.[2];
       const scrap = p.match(/^\/(scraps\/(?:small\/)?[a-z]+\.jpg)$/), file = FILES[p] || (scrap && [scrap[1], 'image/jpeg']);
-      if (req.method === 'GET' && file) {
+      if ((req.method === 'GET' || req.method === 'HEAD') && file) {
         const [f, type] = file;
         const data = await readFile(new URL('./public/' + f, import.meta.url)).catch(e => { if (scrap && e.code === 'ENOENT') return null; throw e; });
         if (!data) return send(404, { error: 'Not found.' });

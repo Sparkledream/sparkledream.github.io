@@ -104,7 +104,7 @@ header,#tray{transition:transform .38s cubic-bezier(.32,.72,0,1),visibility 0s}
 <div id="board"><div id="paper"><div id="pieces"></div></div><div id="sel" hidden><i id="hr" title="Turn"></i><i id="hs" title="Resize"></i></div></div>
 <div id="empty">
 <h1>What do you want more of this year?</h1><div><button class="hot" id="dig0">Open the magazine pile</button><button id="add0">Upload pictures</button></div></div>
-<div id="edit" hidden><button data-e="cut" id="recut">Edit cut</button><button data-e="front">Front</button><button data-e="back">Back</button><button data-e="flip">Flip</button><button data-e="copy">Copy</button><button data-e="del">Delete</button></div>
+<div id="edit" hidden><button data-e="cut" id="recut">Edit cut</button><button data-e="words" class="ph" id="rewrite">Words</button><button data-e="shape" class="ph" id="reshape">Shape</button><button data-e="front">Front</button><button data-e="back">Back</button><button data-e="flip">Flip</button><button data-e="copy">Copy</button><button data-e="del">Delete</button></div>
 <div id="room" hidden></div>
 <button id="show" hidden>Show tools</button>
 <div id="toast" role="status" hidden></div>
@@ -134,7 +134,7 @@ header,#tray{transition:transform .38s cubic-bezier(.32,.72,0,1),visibility 0s}
 #peek.on{opacity:1;visibility:visible;transition-delay:0s}#peek.now{transition:none}#peek img{display:block;width:100%;height:100%;object-fit:cover}#peek.torn{background:none;box-shadow:none;overflow:visible;filter:drop-shadow(0 3px 6px #0007) drop-shadow(0 20px 36px #0009)}
 </style>
 <section id="tray">
-<div id="tabs" role="tablist"><button role="tab" data-t="pics">Upload</button><button role="tab" data-t="find">Find pictures</button><button role="tab" data-t="scraps">Magazine pile</button><button role="tab" data-t="words">Words</button><button role="tab" data-t="paper">Board</button></div>
+<div id="tabs" role="tablist"><button role="tab" data-t="pics" aria-label="Upload" data-s="Upload"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 14.500V4M7 7.500 11 3.500l4 4M3.500 14v3.500a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1V14"/></svg><span>Upload</span></button><button role="tab" data-t="find" aria-label="Find pictures" data-s="Find"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.500 15.500a6 6 0 1 0 0-12 6 6 0 0 0 0 12ZM14 14l4.500 4.500"/></svg><span>Find pictures</span></button><button role="tab" data-t="scraps" aria-label="Magazine pile" data-s="Pile"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.500 9.500-5 6 9.500-10 5.500ZM6.500 7l5.500 9M15.500 17.500l3.500 1"/></svg><span>Magazine pile</span></button><button role="tab" data-t="words" aria-label="Words" data-s="Words"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.500V4.500h14v2M11 4.500v13M8.500 17.500h5"/></svg><span>Words</span></button><button role="tab" data-t="paper" aria-label="Board" data-s="Board"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.500h12v15H5zM8 7h3v4H8zM13 13.500h1.500"/></svg><span>Board</span></button></div>
 <div class="pan" id="p-pics"><div class="do"><div class="row"><button class="hot" id="add">Upload pictures</button></div><p class="note" id="hint">You can also paste a picture, or drop one anywhere on this page.</p></div><div class="on"><div class="row" id="thumbs"></div></div></div>
 <div class="pan" id="p-find" hidden><div class="do"><div class="row"><input type="text" id="q" class="fill" placeholder="A thing, a place or a mood" aria-label="Search pictures" maxlength="80"><button class="hot" id="sgo" hidden>Search</button></div><p class="note" id="more"><a id="l3" target="_blank" rel="noopener">Openverse</a><a id="l0" target="_blank" rel="noopener">Pinterest</a><a id="l2" target="_blank" rel="noopener">Google Images</a><a id="l1" target="_blank" rel="noopener">Unsplash</a></p></div>
 <div class="on"><p class="note" id="fnote" hidden><span role="status"></span> <a id="fpix" href="https://pixabay.com/" target="_blank" rel="noopener" hidden>Photos from Pixabay</a> <button id="fexact" hidden></button> <button id="fpile" hidden>Open the magazine pile</button> <button id="fback">Back to moods</button></p><div class="row" id="found" hidden></div><div class="row" id="vibes"></div></div></div>
@@ -165,7 +165,7 @@ label.ck{display:inline-flex;gap:8px;align-items:center;min-height:44px;font-wei
 @media(prefers-reduced-motion:reduce){.bit,.bit.gone{transition:opacity .15s}.bit.toss{transform:translate(var(--x),var(--y)) rotate(var(--r))}}
 </style>
 <dialog id="heap" aria-label="Magazine pile">
-<div class="bar" id="hb"><div id="hw" role="status"><h2 id="hh"></h2><p id="hn"></p></div><button id="toss">Shuffle</button><button id="hx">Create board</button></div>
+<div class="bar" id="hb"><div id="hw" role="status"><h2 id="hh"></h2><p id="hn"></p></div><div id="hgo"><button id="toss">Shuffle</button><button id="hx">Create board</button></div></div>
 <div id="floor"><div id="heapin"></div></div>
 </dialog>
 <dialog id="cut" aria-label="Cut out a picture">
@@ -185,6 +185,49 @@ label.ck{display:inline-flex;gap:8px;align-items:center;min-height:44px;font-wei
 #sv{position:relative}#ways{position:absolute;z-index:5;top:calc(100% + 8px);right:0;width:264px;padding:6px;background:var(--bar);border:1px solid var(--rule);border-radius:10px;box-shadow:0 24px 60px #000b}
 #ways button:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);gap:5px;width:100%;height:auto;min-height:60px;padding:11px 12px;border:0;background:none;color:var(--mute);font-size:14px;line-height:1.2;text-align:left;justify-items:start;align-content:center;white-space:normal}#ways b{font-weight:500;font-size:16px;color:var(--ink)}#ways button:hover,#ways button:focus-visible{background:#ffffff14}
 @media(max-width:560px){#done .bar{position:relative}#sv{position:static}#ways{top:calc(100% + 6px);right:16px}}
+</style>
+<style>
+/* ---------- on a phone: the board gets the screen, the tools wait along the bottom ---------- */
+html{touch-action:manipulation;-webkit-tap-highlight-color:#0000}.hit,.bit,.th,.pc,#wall,#stage{-webkit-touch-callout:none}#tabs svg,.ph{display:none}#hgo{display:contents}
+@media(hover:none){button:not(.hot):not(:disabled):hover,.go:not(.hot):hover{background:none}.hot:not(:disabled):hover{background:var(--act);border-color:var(--act)}button:not(:disabled):active,.go:active{opacity:.55;transition:none}.bit:active,.hit:active,.th button:active{opacity:1}}
+@media(max-width:700px),(pointer:coarse) and (max-height:500px){
+header{flex-wrap:nowrap;padding:4px 10px 4px 2px;gap:0;border-bottom:1px solid #eeede714}#title{flex:1 1 60px;font-size:18px;padding:0 4px;height:44px}#home{width:44px;padding:0}#home svg{margin:0;width:20px;height:20px}#home span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#full,.eg,#keyb,#hint,#p-paper .note{display:none!important}
+#finish{min-height:38px;padding:0 18px;margin:0 0 0 6px;font-size:15px;border-radius:19px}
+#stat:not(.bad){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#stat.bad{position:absolute;left:0;right:0;top:100%;margin:0;padding:8px 14px;background:var(--bar);white-space:normal}
+/* the tabs */
+#tray{display:flex;flex-direction:column;padding:0;border-top:1px solid #eeede714;transition:none}.f1:not(.over) #tray{transform:none}.f1 .pan{display:none!important}
+#tabs{order:9;display:grid;grid-template-columns:repeat(5,1fr);gap:0;padding:0;overflow:visible;flex:none}
+#tabs button{flex-direction:column;gap:4px;min-height:56px;padding:4px 0 2px;color:var(--mute);border-radius:0;touch-action:manipulation}#tabs svg{display:block;width:23px;height:23px}#tabs span{display:none}#tabs button::after{content:attr(data-s);font-size:11.500px;line-height:1;font-weight:500}
+#tabs [aria-selected=true]{box-shadow:none;color:var(--ink)}.f1 #tabs [aria-selected=true]{color:var(--mute)}
+#tabs [data-t=scraps]{order:-3}#tabs [data-t=find]{order:-2}#tabs [data-t=pics]{order:-1}
+/* the drawer over them */
+.pan{min-height:0;padding:14px 14px 10px;gap:10px;justify-content:flex-start;animation:rise .3s cubic-bezier(.32,.72,0,1)}@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+.do,.on{gap:10px}.row{scrollbar-width:none}.row::-webkit-scrollbar{display:none}.on .row{margin:0 -14px;padding:3px 14px}
+#p-find #more{gap:0 18px;order:2}#more a{padding:6px 0!important}#p-find{display:flex}#p-find[hidden]{display:none}#p-find .do{display:contents}#p-find .do .row{order:0}#p-find .on{order:1}#p-find:has(#fnote:not([hidden])) #more{display:none}
+#q,#wt,#sw{height:46px;padding:0 14px;background:#ffffff12;border:0;border-radius:10px}#sgo,#wadd,#add{min-height:46px;border-radius:10px;font-size:15px}
+#vibes{gap:8px}#vibes button{min-height:42px;padding:0 15px;border:1px solid var(--rule);border-radius:21px;font-size:15px}#vibes button:active{background:var(--tint)}
+#found .hit,#found .hit img{height:118px}#found .hit{border-radius:4px}#found{gap:6px}
+#sizes button,#sizes button[aria-pressed=true]{min-height:44px;font-size:15px}#sizes{overflow-x:auto}
+/* the tools for the chosen piece, between the board and the tabs */
+.ph{display:inline-flex}#edit{border-radius:12px;padding:2px 4px;max-width:calc(100% - 12px)}#edit button{min-height:44px;font-size:14px;padding:0 9px}body:not(.f1) #edit{visibility:hidden}
+#toast{top:calc(var(--top,0px) + 12px);bottom:auto;text-align:center}
+/* a new board */
+#empty{justify-content:center;align-items:center;text-align:center;gap:26px;padding:24px}#empty h1{font-size:clamp(30px,13.500cqw,60px);line-height:1;max-width:7em}#empty div{flex-direction:column;align-items:stretch;gap:10px;width:min(100%,260px)}#empty button{min-height:54px;font-size:17px;border-radius:10px}#empty #add0{min-height:48px}
+/* the pile: what to do at the top, the two buttons under the thumb */
+#heap[open]{display:flex}#hb{display:contents}#hw{flex:none;order:0;position:relative;z-index:1;padding:14px 16px 13px;background:var(--bar);box-shadow:0 8px 24px #0006}#hh{font-size:30px}#hn{font-size:16px;margin-top:6px;text-wrap:balance}#floor{order:1}#hgo{order:2;display:grid;grid-template-columns:1fr 1.6fr;gap:10px;padding:10px 14px;background:var(--bar);position:relative;z-index:1;box-shadow:0 -8px 24px #0006}#hb #hgo button{min-height:52px;border-radius:10px;font-size:17px;padding:0}
+/* the scissors */
+#cut[open]{display:grid;grid-template:auto minmax(0,1fr) auto auto auto/auto 1fr auto;background:var(--bar)}#cut .bar{display:contents}#cut .sp{display:none}
+#cx{grid-area:1/1;margin:8px 0 8px 6px;border-color:#0000;padding:0 10px}#cut .ck{grid-area:1/2;justify-self:center;gap:7px;white-space:nowrap}#snip{grid-area:1/3;margin:8px 10px 8px 0;border-radius:22px;padding:0 16px}
+#cw{grid-area:2/1/3/-1;background:var(--mat);padding:12px}#how{grid-area:3/1/4/-1;min-height:0;padding:12px 14px 4px;justify-content:center;text-align:center;font-size:14px;color:var(--ink);text-wrap:balance}
+#tools{grid-area:4/1/5/-1;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:0;padding:6px 10px}#tools button{padding:0;font-size:0;border-color:#0000;color:var(--mute);border-radius:10px}#tools button::after{content:attr(data-s);font-size:14px}#tools [aria-pressed=true]{outline:0;background:var(--tint);color:var(--ink)}
+#cz,#cr,#whole{border-color:#0000;margin:0 4px 8px;padding:0 10px}#cz{grid-area:5/1;margin-left:6px}#cr{grid-area:5/2;justify-self:center}#whole{grid-area:5/3;margin-right:6px}
+@media(max-width:389px){#cut .ck{font-size:13px;gap:5px}#cx{padding:0 6px}#snip{padding:0 13px}}
+/* the finished board */
+#done[open]{display:grid;grid-template:auto minmax(0,1fr) auto auto/1fr 1fr;background:var(--bar)}#done .bar{display:contents}#done .sp{display:none}#dx{grid-area:1/1;justify-self:start;margin:8px 6px;border-color:#0000}#pw{grid-area:2/1/3/-1;background:var(--mat);padding:16px}#dn{grid-area:3/1/4/-1;padding:12px 16px 2px;text-align:center}
+#share{grid-area:4/1;margin:10px 5px 12px 14px}#sv{grid-area:4/2;position:relative!important;margin:10px 14px 12px 5px}#sv:has(+[hidden]){grid-column:1/-1;margin-left:14px}#save{width:100%}#save,#share{min-height:52px;border-radius:10px;font-size:17px;padding:0}#ways{top:auto;bottom:calc(100% + 8px);right:0}
+.bar{padding:8px 14px}
+}
+@media(pointer:coarse) and (max-height:500px){header{padding:0 10px 0 2px}#tabs button{min-height:44px}#tabs svg{width:19px;height:19px}#hw{display:none}#empty{gap:12px;padding:10px}#empty h1{font-size:22px;max-width:none}#empty div{flex-direction:row;width:auto}#empty button,#empty #add0{min-height:44px;font-size:14px}#how{padding:4px}}
 </style>
 <dialog id="pub" aria-label="Share to gallery"><form id="pf"><h2>Share to the gallery</h2><p>Anyone will be able to see this board. It appears right away, and you can remove it later from this browser.</p>
 <label>Board name<input type="text" id="pt" maxlength="60"></label>
@@ -221,7 +264,7 @@ function save(id){const p=S.get(id);if(!p)return queue(path(id),null);
   if(p.kind==='cut'){const a=assetOf.get(p.img);if(!a){if(lost.delete(p.img))upload(p.img,blobs.get(p.img));return}const f=assetOf.get(p.from);queue(path(id),{...p,asset:a,...(f&&{fromAsset:f})})}else queue(path(id),{...p})}
 function commit(){const ch=[];
   for(const id of new Set([...S.keys(),...base.keys()])){const n=S.has(id)?JSON.stringify(S.get(id)):null,o=base.get(id)??null;if(n!==o){ch.push([id,o,n]);n===null?base.delete(id):base.set(id,n)}}
-  if(ch.length){past.push(ch);if(past.length>150)past.shift();future=[];ch.forEach(c=>save(c[0]))}render()}
+  if(ch.length){past.push(ch);if(past.length>150)past.shift();future=[];ch.forEach(c=>save(c[0]));if(upright){upright=false;save('board')}}render()}
 function travel(from,to,i){const ch=from.pop();if(!ch)return;to.push(ch);
   for(const c of ch){const v=c[i];if(v===null){S.delete(c[0]);base.delete(c[0])}else{S.set(c[0],JSON.parse(v));base.set(c[0],v)}save(c[0])}
   if(!S.has(sel))sel=null;render()}
@@ -235,8 +278,11 @@ if(tabs)tabs.onmessage=e=>{if(e.data===studio.id)stale=true};
 addEventListener('focus',()=>{if(stale&&!unsaved()&&!document.querySelector('dialog[open]'))location.reload()}); // another tab changed this board
 addEventListener('pageshow',e=>{if(e.persisted&&window.studio&&!unsaved())location.reload()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden||g||st)return;clearTimeout(wd);B().title=$('title').value.trim();commit()});
+let picking=false; // the phone's own photo picker is open
+window.studio?.calm(()=>!!db&&!mem&&!unsaved()&&!busy&&!g&&!st&&!picking&&!ed);
 if(window.studio)addEventListener('beforeunload',e=>{if(unsaved())e.preventDefault()});
 
+let upright=false; // a new board on a phone starts upright, and that is saved along with the first piece
 let tt;function toast(m){$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,5000)}
 const use=n=>window.claude&&claude.use?claude.use(n).catch(()=>null):Promise.resolve(null);
 const assetsP=use('assets');
@@ -256,7 +302,7 @@ async function pic(key){let b=blobs.get(key);const a=assetOf.get(key);
 const keyOf=p=>p.kind==='cut'?p.img:p.kind==='word'?'w'+JSON.stringify([p.text,p.font,p.col]):p.kind==='scrap'?'s'+JSON.stringify([p.look,p.text,p.shape||0]):'t'+p.tape;
 function art(p){const k=keyOf(p);let c=cache.get(k);
   if(!c){c={};c.p=(p.kind==='cut'?pic(p.img):p.kind==='word'?drawWord(p):p.kind==='scrap'?drawScrap(p):Promise.resolve(drawTape(p.tape))).then(e=>{
-      c.el=e;c.w=e.naturalWidth||e.width;c.h=e.naturalHeight||e.height;c.src=e.src||e.toDataURL();
+      c.el=e;e.page=null;c.w=e.naturalWidth||e.width;c.h=e.naturalHeight||e.height;c.src=e.src||e.toDataURL();
       try{const m=document.createElement('canvas');m.width=m.height=90;const x=m.getContext('2d');x.drawImage(e,0,0,90,90);c.hit=x.getImageData(0,0,90,90).data}catch(_){}
       return c});c.p.catch(()=>cache.delete(k));cache.set(k,c)}return c}
 
@@ -266,20 +312,27 @@ function place(el,p){const h=p.w/p.a;el.style.cssText+=`;left:${p.x-p.w/2}px;top
 /* ---------- how much of the screen the board takes ---------- */
 // fold: 0 shows all the tools, 1 folds the tray down to its tabs, 2 gives the board the whole window.
 // part: how much of the space left by the tools the board fills, 1 being all of it.
+// A phone has a bar of tabs along the bottom, and a drawer that comes up above it: fold 0 is the drawer open, 1 closed.
+const PH=matchMedia('(max-width:700px),(pointer:coarse) and (max-height:500px)'),STRIP=56;
 const HEAD=document.querySelector('header'),taking={fold:0,part:1};let over=false,bx=0,by=0;
-try{const v=JSON.parse(localStorage.vbView||'{}');if([0,1,2].includes(v.fold)&&v.part>=.2&&v.part<=1)Object.assign(taking,v)}catch(e){}
+function usual(){Object.assign(taking,{fold:PH.matches?1:0,part:1});over=false;if(!PH.matches)try{const v=JSON.parse(localStorage.vbView||'{}');if([0,1,2].includes(v.fold)&&v.part>=.2&&v.part<=1)Object.assign(taking,v)}catch(e){}}
+usual();PH.addEventListener('change',()=>{usual();names();fit()});
+// what things are called where there is less room
+const names=()=>{const p=PH.matches;$('recut').textContent=p?'Cut':'Edit cut';$('finish').textContent=p?'Save':'Save photo'};
 const tabsH=()=>$('tabs').offsetHeight+8;
-function region(f=taking.fold){const s=$('stage'),w=s.clientWidth,h=s.clientHeight,t=f<2?HEAD.offsetHeight:0,b=h-(f<1?$('tray').offsetHeight:f<2?tabsH():0),m=!f&&b-t>430?24:18;return{x0:18,x1:w-18,y0:t+m,y1:b-m,w:w-36,h:b-t-m*2}}
+function region(f=taking.fold){const s=$('stage'),w=s.clientWidth,h=s.clientHeight;
+  if(PH.matches){const t=HEAD.offsetHeight+12,b=h-$('tray').offsetHeight-12-(f&&h>500?STRIP:0);return{x0:12,x1:w-12,y0:t,y1:b,w:w-24,h:Math.max(60,b-t)}} // the strip of tools for a piece has a place of its own under the board
+  const t=f<2?HEAD.offsetHeight:0,b=h-(f<1?$('tray').offsetHeight:f<2?tabsH():0),m=!f&&b-t>430?24:18;return{x0:18,x1:w-18,y0:t+m,y1:b-m,w:w-36,h:b-t-m*2}}
 const scale=(W,H,q=region())=>Math.max(.03,Math.min(q.w/W,q.h/H));
 function bars(f=taking.fold){const c=document.body.classList,s=$('stage').style,tb=tabsH();c.toggle('f1',f===1);c.toggle('f2',f===2);c.toggle('over',over);$('tray').style.setProperty('--tabs',tb+'px');
-  s.setProperty('--top',(f<2||over?HEAD.offsetHeight:0)+'px');s.setProperty('--bot',(!f||over?$('tray').offsetHeight:f<2?tb:0)+'px');$('show').hidden=f<2||over||!!st;$('full').setAttribute('aria-pressed',taking.fold===2);$('full').lastChild.textContent=taking.fold===2?'Exit full screen':'Full screen';$('full').title=$('full').lastChild.textContent;$('full').setAttribute('aria-label',$('full').lastChild.textContent)}
-function open(v){over=v&&taking.fold>0;bars()}
-function look(fold,part){taking.fold=fold;taking.part=part>.985?1:Math.max(.2,part);over=false;try{localStorage.vbView=JSON.stringify(taking)}catch(e){}settle();fit()}
+  s.setProperty('--top',(f<2||over?HEAD.offsetHeight:0)+'px');s.setProperty('--bot',(!f||over||PH.matches?$('tray').offsetHeight:f<2?tb:0)+'px');$('show').hidden=f<2||over||!!st;$('full').setAttribute('aria-pressed',taking.fold===2);$('full').lastChild.textContent=taking.fold===2?'Exit full screen':'Full screen';$('full').title=$('full').lastChild.textContent;$('full').setAttribute('aria-label',$('full').lastChild.textContent)}
+function open(v){if(PH.matches){const f=v?0:1;if(f!==taking.fold){taking.fold=f;settle();fit()}return}over=v&&taking.fold>0;bars()}
+function look(fold,part){if(PH.matches)return;taking.fold=fold;taking.part=part>.985?1:Math.max(.2,part);over=false;try{localStorage.vbView=JSON.stringify(taking)}catch(e){}settle();fit()}
 function hang(W,H,k,x,y){const b=$('board'),s=$('stage');K=k;bx=x;by=y;b.style.width=W+'px';b.style.height=H+'px';b.style.transform=`translate(${x}px,${y}px) scale(${k})`;b.style.setProperty('--ik',1/k);
   $('empty').style.inset=`${y}px ${s.clientWidth-x-W*k}px ${s.clientHeight-y-H*k}px ${x}px`}
 // The turn and resize handles sit just outside the piece, on a side that can be reached
-function handles(p){const w=$('stage').clientWidth,h=$('stage').clientHeight-(taking.fold<1?$('tray').offsetHeight:taking.fold<2?tabsH():0),lid=taking.fold<2?HEAD.offsetHeight:0,el=$('sel'),pw=p.w,ph=p.w/p.a,t=p.r*Math.PI/180,C=Math.cos(t),N=Math.sin(t),ox=bx,oy=by,small=Math.min(22,Math.max(0,(88-Math.min(pw,ph)*K)/2))/K,E=$('edit'),bw=E.offsetWidth||300,bh=E.offsetHeight||40;
-  const at=(x,y)=>[ox+(p.x+x*C-y*N)*K,oy+(p.y+x*N+y*C)*K],half=(Math.abs(N)*pw+Math.abs(C)*ph)/2*K,[mx,my]=at(0,0),roomy=w>=700,gap=12+small*K*2;let ex=w/2-bw/2,ey=lid+10,below=false; // on a phone they stay at the top, out from under the hand
+function handles(p){const w=$('stage').clientWidth,h=$('stage').clientHeight-(taking.fold<1||PH.matches?$('tray').offsetHeight:taking.fold<2?tabsH():0),lid=taking.fold<2?HEAD.offsetHeight:0,el=$('sel'),pw=p.w,ph=p.w/p.a,t=p.r*Math.PI/180,C=Math.cos(t),N=Math.sin(t),ox=bx,oy=by,small=Math.min(22,Math.max(0,(88-Math.min(pw,ph)*K)/2))/K,E=$('edit'),bw=E.offsetWidth||300,bh=E.offsetHeight||40;
+  const at=(x,y)=>[ox+(p.x+x*C-y*N)*K,oy+(p.y+x*N+y*C)*K],half=(Math.abs(N)*pw+Math.abs(C)*ph)/2*K,[mx,my]=at(0,0),roomy=w>=700,gap=12+small*K*2;let ex=w/2-bw/2,ey=PH.matches?(taking.fold?h-bh-6:-999):lid+10,below=false; // on a phone they stay put, just above the tabs
   if(roomy){ex=Math.max(8,Math.min(w-bw-8,mx-bw/2));ey=my-half-bh-gap;if(ey<lid+8){below=true;ey=my+half+gap;if(ey+bh>h-8){below=false;ey=lid+8}}}
   E.style.left=ex+'px';E.style.top=ey+'px';E.style.transform='none';
   const free=([x,y],m)=>x>=m&&y>=lid+m&&x<=w-m&&y<=h-m&&!(x>ex-m&&x<ex+bw+m&&y>ey-m&&y<ey+bh+m);
@@ -296,7 +349,7 @@ function render(){
     n.style.zIndex=p.z;place(n,p);const k=keyOf(p);
     if(n.dataset.k!==k){n.dataset.k=k;art(p).p.then(c=>{if(n.dataset.k!==k)return;n.firstChild.src=c.src;const q=S.get(id);if(q&&Math.abs(q.a-c.w/c.h)>.01){q.a=c.w/c.h;if(base.has(id))base.set(id,JSON.stringify(q));render()}}).catch(()=>{delete n.dataset.k})}
     n.firstChild.style.transform=p.flip?'scaleX(-1)':''}
-  const p=S.get(sel);$('sel').hidden=$('edit').hidden=!p;$('recut').hidden=p?.kind!=='cut'&&p?.look!=='art';if(p){place($('sel'),p);if(!g){$('stage').classList.remove('shaping');handles(p)}}
+  const p=S.get(sel);$('sel').hidden=$('edit').hidden=!p;$('recut').hidden=p?.kind!=='cut'&&p?.kind!=='scrap';$('rewrite').hidden=!p||p.kind!=='word'&&(p.kind!=='scrap'||p.look==='art');$('reshape').hidden=p?.look!=='art';if(p){place($('sel'),p);if(!g){$('stage').classList.remove('shaping');handles(p)}}
   if(ed&&ed!==sel){ed=null;$('wt').value=''}$('wadd').textContent=ed?'Done':'Add words';
   $('empty').hidden=S.size>1;$('undo').disabled=!past.length;$('redo').disabled=!future.length;
   marks()}
@@ -339,7 +392,7 @@ $('stage').addEventListener('pointerdown',e=>{if(st||e.target.closest('button'))
   if(e.target.id==='hr')return grab('turn');if(e.target.id==='hs')return grab('size');
   // the second press of a double click is for the same piece, even if the board has moved under it
   const twice=e.timeStamp-tap.t<450&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<8&&S.has(tap.id);if(S.has(sel))held=sel;
-  sel=twice?tap.id:hit(...pt(e));tap={t:e.timeStamp,x:e.clientX,y:e.clientY,id:sel};lift(null);if(sel)s.style.cursor='grabbing';grab('move');render()});
+  sel=twice?tap.id:hit(...pt(e));tap={t:e.timeStamp,x:e.clientX,y:e.clientY,id:sel,twice};lift(null);if(sel)s.style.cursor='grabbing';grab('move');render()});
 $('stage').addEventListener('pointermove',e=>{if(st)return tug(e);
   if(!ptr.size&&e.pointerType==='mouse'){const id=e.target.closest('#edit,#sel,.eg')?null:hit(...pt(e));$('stage').style.cursor=id?'grab':'';return lift(id)}
   if(!ptr.has(e.pointerId))return;ptr.set(e.pointerId,pt(e));const p=S.get(sel);if(!g||!p)return;
@@ -349,7 +402,9 @@ $('stage').addEventListener('pointermove',e=>{if(st)return tug(e);
   if(g.mode==='size')p.w=lim(o.w*Math.hypot(a[0][0]-o.x,a[0][1]-o.y)/Math.max(1,g.d));
   if(g.mode==='pinch'&&a.length>1){p.w=lim(o.w*Math.hypot(a[1][0]-a[0][0],a[1][1]-a[0][1])/Math.max(1,g.d));p.r=Math.round(o.r+(Math.atan2(a[1][1]-a[0][1],a[1][0]-a[0][0])-g.ang)*180/Math.PI)}
   place(nodes.get(sel),p);place($('sel'),p);if(g.mode==='pinch')handles(p)});
-const up=e=>{if(st)return letGo(e);if(!ptr.delete(e.pointerId))return;if(ptr.size&&S.get(sel))return grab('move');g=null;active=null;setDown();$('stage').style.cursor=e.pointerType==='mouse'&&sel?'grab':'';commit();if(S.get(sel)?.kind==='word')editWord()};
+const up=e=>{if(st)return letGo(e);if(!ptr.delete(e.pointerId))return;if(ptr.size&&S.get(sel))return grab('move');g=null;active=null;setDown();$('stage').style.cursor=e.pointerType==='mouse'&&sel?'grab':'';commit();if(S.get(sel)?.kind==='word')editWord();
+  if(e.type!=='pointerup'||Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>8)return;if(PH.matches&&!sel)open(false);if(tap.twice&&e.pointerType==='touch')setTimeout(double,60)}; // after the tap's own click, so that lands on the board
+let dbl=0;const double=()=>{if(Date.now()-dbl<700)return;dbl=Date.now();words()||act('cut')};
 $('stage').addEventListener('pointerup',up);$('stage').addEventListener('pointercancel',up);
 
 /* ---------- making the board bigger ---------- */
@@ -386,12 +441,12 @@ function full(){if(taking.fold===2)return look(small.fold,small.part);small={...
 function zoom(by){const [,W,H]=dims(),k=K*by,f=[0,1,2].find(f=>k<=scale(W,H,region(f))*1.001)??2;if(by>1&&K>=scale(W,H,region(2))*.995)return toast('That is as big as this shape goes. Drag an edge to stretch it.');look(f,k/scale(W,H,region(f)))}
 $('full').onclick=full;$('show').onclick=()=>open(true);
 
-function act(k){const p=S.get(sel);if(!p)return;if(k==='cut')return void recut();
+function act(k){const p=S.get(sel);if(!p)return;if(k==='cut')return void recut();if(k==='words')return void words();if(k==='shape')return void $('again').click();
   if(k==='front')p.z=top();if(k==='back')p.z=Math.min(0,...pcs().map(e=>e[1].z))-1;if(k==='flip')p.flip=!p.flip;
   if(k==='copy'){const [,W,H]=dims();return void put({...p,x:Math.min(W,p.x+50),y:Math.min(H,p.y+50),z:top()})}
   if(k==='del'){S.delete(sel);sel=null}commit()}
 $('edit').onclick=e=>act(e.target.dataset.e);
-$('stage').addEventListener('dblclick',e=>{if(e.target.closest('button,i'))return;words()||act('cut')});
+$('stage').addEventListener('dblclick',e=>{if(!e.target.closest('button,i'))double()});
 $('undo').onclick=undo;$('redo').onclick=redo;
 const typing=e=>e.target.matches?.('input[type=text]')||!!document.querySelector('dialog[open]');
 addEventListener('keydown',e=>{const m=e.metaKey||e.ctrlKey,k=e.key.toLowerCase(),yes=f=>{e.preventDefault();f()};
@@ -418,6 +473,7 @@ addEventListener('copy',e=>{if(lifted(e))toast('Copied.')});addEventListener('cu
 function pasted(d){let c;try{c=JSON.parse(d);if(!c.p||!(c.p.w>0))return}catch(e){return}const {p}=c,[,W,H]=dims();if(p.kind==='cut'){if(c.asset&&!assetOf.has(p.img))assetOf.set(p.img,c.asset);if(c.from&&!assetOf.has(p.from))assetOf.set(p.from,c.from);if(!assetOf.has(p.img)&&!blobs.has(p.img))return}put({...p,x:Math.min(W,p.x+50),y:Math.min(H,p.y+50),z:top()})}
 {const M=/mac|iphone|ipad/i.test(navigator.platform)?'\u2318 ':'Ctrl ',L=[['Copy, cut, paste',M+'C, X, V'],['Make another',M+'D'],['Delete','Delete'],['Undo, redo',M+'Z, '+M+'Shift Z'],['Bigger or smaller board',M+'+ or \u2212'],['Board back to normal',M+'0'],['Full screen','F'],['Find pictures',M+'F'],['Save photo',M+'S'],['Move a piece','Arrow keys'],['Resize a piece','+ or \u2212'],['Turn a piece','[ or ]'],['Bring to front, send to back',M+'\u2191, \u2193'],['Edit a cut, words or a clipping','Enter'],['Switch tabs','1 to 5'],['This list','?']];
   for(const [a,b] of L){const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=a;d.textContent=b;$('keys').querySelector('dl').append(t,d)}$('keyb').onclick=()=>$('keys').showModal()}
+addEventListener('focusout',()=>{if(PH.matches)setTimeout(()=>{if(!document.activeElement?.matches('input'))scrollTo(0,0)},60)}); // an iPhone can leave the page pushed up after typing, and then taps miss the buttons
 addEventListener('keyup',()=>{if(nudged){nudged=false;commit()}}); // holding a key is one step to undo
 
 /* ---------- tray ---------- */
@@ -426,7 +482,9 @@ function editWord(){const w=S.get(sel);ed=sel;$('wt').value=w.text;wf=w.font;wc=
 // The words of the chosen piece, ready to be typed over
 function words(){const p=S.get(sel),i=p?.kind==='word'?$('wt'):p?.kind==='scrap'&&p.look!=='art'?$('sw'):null;if(!i)return false;i===$('wt')?editWord():(tab('scraps'),marks());open(true);i.focus();i.select();return true}
 let now='';function tab(t){if(now&&now!==t)settle();now=t;if(t==='scraps'&&!$('pile').children.length)mix();for(const b of $('tabs').children){const on=b.dataset.t===t;b.setAttribute('aria-selected',on);$('p-'+b.dataset.t).hidden=!on}marks()}
-$('tabs').onclick=e=>{const t=e.target.dataset.t;if(!t)return;const same=over&&t===now&&taking.fold===1;tab(t);open(!same)};
+$('tabs').onclick=e=>{const t=e.target.closest('[data-t]')?.dataset.t;if(!t)return;
+  if(PH.matches){if(t==='scraps'){tab(t);open(false);return $('dig').click()}if(t==='pics'&&!T.size){tab(t);open(false);return $('file').click()}const shut=!taking.fold&&t===now;tab(t);return open(!shut)}
+  const same=over&&t===now&&taking.fold===1;tab(t);open(!same)};
 const mk=(host,list,f)=>list.forEach((v,i)=>{const b=document.createElement('button');b.type='button';f(b,v,i);$(host).append(b)});
 mk('vibes',VIBES,(b,v)=>{b.textContent=v;b.onclick=()=>{$('q').value=v;links();if(window.studio)find(v)}});
 mk('fonts',FONTS,(b,v,i)=>{b.textContent='Words';b.style.cssText=`${i===9||i===10?'display:none;':''}order:${i>10?-2:i>5?-1:0};font:${v[1]} 20px "${v[0]}"`;b.setAttribute('aria-label',v[0]);b.onclick=()=>{wf=i;word()}});
@@ -456,7 +514,8 @@ function deal(){const seen=new Set,pick=(k,list)=>{let t,id;do{t=next(k,list);id
   return blend([...photos,...papers,...[1,2,3,4].map(()=>art(pick('covers',Object.keys(COVERS)))),art(pick('archive',Object.keys(ARCHIVE).filter(k=>k!=='march'&&(!ARCHIVE[k][4]||k==='mandala')))),art(pick('classics',CLASSICS)),...[1,2,3,4,5].map(()=>({look:'snip',text:pick('snips',PUTS),shape:roll('snip')}))])}
 let pile=[],took=0,turn=0,high=0;
 const forget=o=>{o.b.remove();o.n?.remove();setTimeout(()=>o.url&&URL.revokeObjectURL(o.url),900)};
-const addScrap=async(o,at)=>{try{const {look,text,shape}=o,c=(await art({kind:'scrap',look,text,shape}).p).el;put({kind:'scrap',look,text,shape,a:c.width/c.height,w:Math.min(scrapWidth(o,c),dims()[1]*.7),...at});if(look==='art'&&!told&&!$('heap').open){told=true;toast(`Double-${matchMedia('(pointer:coarse)').matches?'tap':'click'} a picture to cut it yourself.`)}return true}catch(e){toast('That clipping could not be added. Try again.');return false}};
+const tip=()=>PH.matches?'Pinch a picture to resize or turn it.':`Double-${matchMedia('(pointer:coarse)').matches?'tap':'click'} a picture to cut it yourself.`;
+const addScrap=async(o,at)=>{try{const {look,text,shape}=o,c=(await art({kind:'scrap',look,text,shape}).p).el;put({kind:'scrap',look,text,shape,a:c.width/c.height,w:Math.min(scrapWidth(o,c),dims()[1]*.7),...at});if(look==='art'&&!told&&!$('heap').open){told=true;toast(tip())}return true}catch(e){toast('That clipping could not be added. Try again.');return false}};
 async function mix(){const me=++turn;peek(null);pile.forEach(forget);took=0;high=0;heapNote();$('pile').scrollLeft=0;
   pile=deal().map((o,n)=>({...o,n:null,at:n}));const mine=pile;
   for(const o of mine){const b=o.b=document.createElement('button'),i=o.i=new Image;b.className='hit';b.style.setProperty('--lean',(Math.random()*20-10).toFixed(1)+'deg');b.style.setProperty('--dip',(Math.random()*10-5).toFixed(0)+'px');b.title=scrapName(o);b.dataset.look=o.look;b.setAttribute('aria-label','Add '+b.title);i.alt='';b.append(i);$('pile').append(b);
@@ -473,7 +532,7 @@ let fresh=true;function heapNote(){const tap=matchMedia('(pointer:coarse)').matc
 /* ---------- the pile on the floor ---------- */
 // Each piece has its own patch of floor, then lands somewhere near it and usually over a neighbour
 const plot={};
-function ground(){const f=$('floor'),w=f.clientWidth,n=30,phone=w<700,h=Math.max(f.clientHeight,phone?w*4.6:0),cols=Math.max(2,Math.round(Math.sqrt(n*w/h*.8))),rows=Math.ceil(n/cols);$('heapin').style.height=h+'px';Object.assign(plot,{w,h,cols,rows,order:blend([...Array(cols*rows).keys()]),size:Math.sqrt(w*h/n)/300*(phone?1.02:1.16)})}
+function ground(){const f=$('floor'),w=f.clientWidth,n=30,phone=w<700,h=Math.max(f.clientHeight,phone?w*4.1:0),cols=Math.max(2,Math.round(Math.sqrt(n*w/h*.8))),rows=Math.ceil(n/cols);$('heapin').style.height=h+'px';Object.assign(plot,{w,h,cols,rows,order:blend([...Array(cols*rows).keys()]),size:Math.sqrt(w*h/n)/300*(phone?1.06:1.16)})}
 function fling(o){if(o.n||!o.url)return;const {w,h,cols,rows,order,size}=plot,k=order[o.at%order.length],b=o.n=document.createElement('button'),i=new Image,L=Math.sqrt(o.w*o.w/o.a),fair=o.look==='snip'?.86:Math.max(.72,Math.min(1.3,330/L)),W=Math.min(o.w*size*fair,w*.62,h*.62*o.a),H=W/o.a,cx=((k%cols)+.5+(Math.random()-.5)*.8)*w/cols,cy=((k/cols|0)+.5+(Math.random()-.5)*.8)*h/rows;
   Object.assign(o,{x:Math.max(-W*.12,Math.min(w-W*.88,cx-W/2)),y:Math.max(-H*.08,Math.min(h-H*.92,cy-H/2)),W,H,r:(Math.random()-.5)*(o.look==='snip'?40:52)*(H>W*1.5||W>H*1.8?.6:1),z:++high+(o.look==='snip'?40:0)});
   b.className='bit toss';b.setAttribute('aria-label',o.b.getAttribute('aria-label'));i.alt='';i.src=o.url;b.append(i);b.style.cssText=`width:${W}px;height:${H}px;z-index:${o.z};--r:${o.r.toFixed(1)}deg;--grow:${Math.max(1.06,Math.min(1.5,1+60/Math.max(W,H)))};--fx:${w*(.3+Math.random()*.4)-W/2}px;--fy:${-H*1.4+$('floor').scrollTop}px`;lay(o);b.onclick=()=>grabBit(o);$('heapin').append(b);requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.remove('toss')))}
@@ -483,16 +542,17 @@ async function grabBit(o){if(o.busy||!o.n)return;o.busy=true;if(await addScrap(o
 function bitAt(e){const r=$('heapin').getBoundingClientRect(),X=e.clientX-r.left,Y=e.clientY-r.top;return pile.filter(o=>o.n).sort((a,b)=>b.z-a.z).find(o=>{const t=-o.r*Math.PI/180,x=X-o.x-o.W/2,y=Y-o.y-o.H/2,u=(x*Math.cos(t)-y*Math.sin(t))/o.W+.5,v=(x*Math.sin(t)+y*Math.cos(t))/o.H+.5;return u>=0&&v>=0&&u<1&&v<1&&o.hit[((v*48|0)*48+(u*48|0))*4+3]>60})}
 let over1=null,dragging=null;const raise=o=>{if(o===over1)return;over1?.n?.classList.remove('up');over1=o;o?.n?.classList.add('up');$('floor').style.cursor=o?'pointer':''};
 $('floor').addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const g=dragging;if(!g)return raise(bitAt(e));const dx=e.clientX-g.x,dy=e.clientY-g.y;if(!g.far&&Math.hypot(dx,dy)<6)return;if(!g.far){g.far=true;raise(null);g.o.z=++high+60;g.o.n.style.zIndex=g.o.z;g.o.n.classList.add('drag')}g.o.x=g.ox+dx;g.o.y=g.oy+dy;lay(g.o)});
-$('floor').addEventListener('pointerdown',e=>{if(e.button||e.pointerType==='touch')return;const o=bitAt(e);if(!o)return;e.preventDefault();dragging={o,x:e.clientX,y:e.clientY,ox:o.x,oy:o.y};$('floor').setPointerCapture(e.pointerId)});
+let finger=false; // an iPhone says a tap's click came from a mouse, or does not say, so the press before it decides
+$('floor').addEventListener('pointerdown',e=>{finger=e.pointerType==='touch';if(e.button||finger)return;const o=bitAt(e);if(!o)return;e.preventDefault();dragging={o,x:e.clientX,y:e.clientY,ox:o.x,oy:o.y};$('floor').setPointerCapture(e.pointerId)});
 $('floor').addEventListener('pointerup',e=>{const g=dragging;dragging=null;if(!g)return;g.o.n?.classList.remove('drag');if(!g.far){raise(null);grabBit(g.o)}});
 $('floor').addEventListener('pointercancel',()=>{dragging?.o.n?.classList.remove('drag');dragging=null});$('floor').addEventListener('pointerleave',()=>dragging||raise(null));
-$('floor').addEventListener('click',e=>{if(e.pointerType!=='touch'||e.target.closest('.bit'))return;const o=bitAt(e);if(o)grabBit(o)});
+$('floor').addEventListener('click',e=>{if(!finger||e.target.closest('.bit'))return;const o=bitAt(e);if(o)grabBit(o)});
 $('dig').onclick=()=>{peek(null);took=0;fresh=!pcs().length;$('heap').showModal();$('hx').blur();ground();$('heapin').textContent='';high=0;for(const o of pile)o.n=null;heapNote();[...pile].forEach((o,n)=>setTimeout(()=>{if($('heap').open&&pile.includes(o))fling(o)},n*22))};
 $('toss').onclick=()=>{$('floor').scrollTop=0;ground();mix()};$('hx').onclick=()=>$('heap').close();$('heap').onclose=()=>{raise(null);dragging=null;$('heapin').textContent='';for(const o of pile)o.n=null;if(pile.length<4)mix()};
 let rsT;addEventListener('resize',()=>{if(!$('heap').open)return;clearTimeout(rsT);rsT=setTimeout(()=>{$('heapin').textContent='';ground();high=0;for(const o of pile){o.n=null;fling(o)}},200)});
 $('again').onclick=async()=>{const id=sel,o=S.get(id);if(o?.kind!=='scrap')return;const n={...o,shape:roll(o.look,o.text)};try{const was=(await art(o).p).el,c=(await art(n).p).el,p=S.get(id);if(!p||p.shape!==o.shape)return;p.shape=n.shape;p.a=c.width/c.height;p.w*=p.look==='art'?Math.sqrt(p.a/o.a):c.width/was.width;commit()}catch(e){toast('That did not work. Try again.')}};
 $('mix').onclick=mix;$('dig0').onclick=()=>{tab('scraps');$('dig').click()};
-$('wadd').onclick=async()=>{if(ed){sel=null;return render()}const text=$('wt').value.trim();if(!text)return $('wt').focus();$('wt').value='';const o={kind:'word',text,font:wf,col:wc},c=await art(o).p;put({...o,a:c.w/c.h,w:Math.min(dims()[1]*.7,c.w*.8)})};
+$('wadd').onclick=async()=>{if(ed){sel=null;if(PH.matches)open(false);return render()}const text=$('wt').value.trim();if(!text)return $('wt').focus();$('wt').value='';const o={kind:'word',text,font:wf,col:wc},c=await art(o).p;put({...o,a:c.w/c.h,w:Math.min(dims()[1]*.7,c.w*.8)})};
 $('wt').onkeydown=e=>{if(e.key==='Enter'){if(ed)e.target.blur();$('wadd').click()}};
 $('title').onchange=e=>{B().title=e.target.value.trim();commit()};$('title').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
 function links(){const q=encodeURIComponent($('q').value.trim()||'vision board ideas');$('l0').href='https://www.pinterest.com/search/pins/?q='+q;$('l1').href='https://unsplash.com/s/photos/'+q;$('l3').href='https://openverse.org/search/?q='+q;$('l2').href='https://www.google.com/search?udm=2&q='+q}
@@ -519,7 +579,7 @@ async function turnPage(first){const me=++hunt,row=$('found');more.disabled=true
 function shot(p){const b=document.createElement('button'),i=new Image,by=p.title+(p.by?' by '+p.by:'')+', '+p.license,load=async()=>addPhoto(await studio.fetch(p)),sorry=()=>toast('That picture would not download. Try another one.');
   b.className='hit'+(p.license==='Pixabay'?' pix':'');b.dataset.id=p.thumb;b.title=by;b.setAttribute('aria-label','Add '+by);i.alt='';i.onerror=()=>b.remove();i.src=p.thumb;b.append(i);
   i.ondragstart=()=>{peek(null);tow=()=>load().catch(sorry)};
-  b.onclick=async()=>{b.disabled=true;try{await hangWhole(await load());if(!told){told=true;toast(`Double-${matchMedia('(pointer:coarse)').matches?'tap':'click'} a picture to cut it yourself.`)}}catch(e){sorry()}b.disabled=false};return b}
+  b.onclick=async()=>{b.disabled=true;try{await hangWhole(await load());if(!told){told=true;toast(tip())}}catch(e){sorry()}b.disabled=false};return b}
 $('fexact').onclick=()=>find(looked,true);$('fback').onclick=()=>{$('q').value='';links();moods()};$('fpile').onclick=()=>{tab('scraps');$('dig').click()};
 $('q').addEventListener('input',()=>{if(!$('q').value.trim())moods()});
 if(window.studio){$('sgo').hidden=false;$('sgo').onclick=()=>find($('q').value)}
@@ -537,7 +597,8 @@ $('tray').addEventListener('scroll',()=>peek(null),true);
 
 /* ---------- adding photos ---------- */
 $('add').onclick=$('add0').onclick=()=>$('file').click();
-$('file').onchange=e=>{take([...e.target.files]);e.target.value=''};
+$('file').onclick=()=>{picking=true};$('file').oncancel=()=>{picking=false};
+$('file').onchange=e=>{picking=false;take([...e.target.files]);e.target.value=''};
 async function take(files){const ims=files.filter(f=>/^image\//.test(f.type)||/\.(heic|jpe?g|png|webp)$/i.test(f.name));if(!ims.length)return;let first;
   for(const f of ims){try{const id=await addPhoto(f);first??=id}
     catch(e){toast('I could not open '+(f.name||'that picture')+'. Try a JPEG or PNG.')}}
@@ -564,7 +625,7 @@ addEventListener('drop',e=>{e.preventDefault();$('stage').classList.remove('drop
 const TOOLS=[['free','Scissors','Draw around the part you want.'],['dots','Point by point','Tap around the edge, one corner at a time. Tap the first dot to finish.'],['box','Rectangle','Drag a rectangle.'],['oval','Oval','Drag an oval.'],['heart','Heart','Drag a heart.']];
 // An outline is closed points in the photo's own pixels, plus the tool that drew it. `src` is the photo's key; `re` is the piece being changed, if any.
 let tool='free',kind='free',ph=null,src='',re=null,pts=[],closed=false,drag=null,hist=[],old=false;
-mk('tools',TOOLS,(b,v)=>{b.textContent=v[1];b.dataset.v=v[0];b.onclick=()=>{tool=v[0];if(!closed&&pts.length){keep();pts=[]}show()}});
+mk('tools',TOOLS,(b,v)=>{b.textContent=v[1];b.setAttribute('aria-label',v[1]);b.dataset.s=v[0]==='dots'?'Points':v[1];b.dataset.v=v[0];b.onclick=()=>{tool=v[0];if(!closed&&pts.length){keep();pts=[]}show()}});
 const edgeOn=()=>{try{return localStorage.vbEdge!=='0'}catch(e){return true}};
 $('edge').onchange=()=>{try{localStorage.vbEdge=$('edge').checked?'1':'0'}catch(e){}};
 const far=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),keep=was=>{hist.push(was||{pts,closed,kind});if(hist.length>100)hist.shift()};
@@ -576,7 +637,10 @@ async function openCut(id){try{ph=await pic(src=T.get(id).img)}catch(e){return t
 const whole=new Map();
 async function recutArt(id,p){try{const {cut}=(await art(p).p).el;if(!T.has(whole.get(p.text))){const r=await fetch('scraps/'+p.text+'.jpg');if(!r.ok)throw 0;whole.set(p.text,await addPhoto(await r.blob()))}
   ph=await pic(src=T.get(whole.get(p.text)).img);old=false;$('edge').checked=cut.e;re={id,box:null};begin(cut);re.box=extent(pts,cut.e)}catch(e){toast('That picture could not be opened.')}}
-async function recut(){const id=sel,p=S.get(id);if(p?.look==='art')return recutArt(id,p);if(p?.kind!=='cut')return;let o=p.cut;
+// A clipping opens on the whole page it was torn from. The page is only kept once the piece has been cut again
+async function recutPage(id,p){try{const c=await drawScrap(p),page=c.page||c,b=await toBlob(page,'image/webp',.92);ph=await loadImg(URL.createObjectURL(b));src=uid();old=false;
+  const cut=c.cut||{k:'box',e:false,p:corners(ph).flat()};$('edge').checked=cut.e;re={id,box:c.at||{x:0,y:0,w:page.width,h:page.height},page:b,e:cut.e};begin(cut);pts=pts.map(q=>hold(...q));view()}catch(e){toast('That picture could not be opened.')}}
+async function recut(){const id=sel,p=S.get(id);if(p?.look==='art')return recutArt(id,p);if(p?.kind==='scrap')return recutPage(id,p);if(p?.kind!=='cut')return;let o=p.cut;
   try{if(!o)throw 0;ph=await pic(src=p.from)}catch(e){o=null;try{ph=await pic(src=p.img)}catch(e){return toast('That picture could not be opened.')}}
   old=!o;$('edge').checked=!!o?.e;re={id,box:{x:0,y:0,w:ph.naturalWidth,h:ph.naturalHeight}};begin(o);if(o)re.box=extent(pts,o.e)}
 function show(){[...$('tools').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===tool));$('cz').disabled=!hist.length;
@@ -642,7 +706,7 @@ $('cut').onkeydown=e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'){e.p
 // The part of the photo an outline takes up, with its white edge
 function extent(p,e){const X=p.map(q=>q[0]),Y=p.map(q=>q[1]),x=Math.min(...X),y=Math.min(...Y),w=Math.max(...X)-x,h=Math.max(...Y)-y,m=e?Math.max(w,h)*.016:0;return{x:x-m,y:y-m,w:w+m*2,h:h+m*2,m}}
 const seeThrough=i=>{const c=document.createElement('canvas');c.width=c.height=48;const x=c.getContext('2d');x.drawImage(i,0,0,48,48);const d=x.getImageData(0,0,48,48).data;for(let n=3;n<d.length;n+=4)if(d[n]<200)return true;return false};
-const snip=(p,k)=>{if(!$('cut').open)return;$('cut').close();open(false);return make(ph,src,p,k,$('edge').checked,re)};
+const snip=(p,k)=>{if(!$('cut').open)return;$('cut').close();open(false);if(re?.page){if(p===pts&&!hist.length&&$('edge').checked===re.e)return;upload(src,re.page)}return make(ph,src,p,k,$('edge').checked,re)};
 const corners=i=>[[0,0],[i.naturalWidth,0],[i.naturalWidth,i.naturalHeight],[0,i.naturalHeight]];
 async function hangWhole(id,x,y){const t=T.get(id);try{if(t)await make(await pic(t.img),t.img,corners(await pic(t.img)),'box',edgeOn(),null,x===undefined?null:{x,y})}catch(e){toast('That picture could not be opened.')}}
 async function make(ph,from,p,k,e,was,at){if(e&&k==='box'&&seeThrough(ph))e=false; // a picture that is already cut out gets no white box behind it
@@ -662,12 +726,12 @@ $('cr').onclick=()=>{if(pts.length)keep();pts=[];closed=false;show()};$('cz').on
 /* ---------- finished photo ---------- */
 let jpg=null,out=null;const dlP=use('downloads');
 const dn=$('dn').textContent;
-async function finish(){if(!pcs().length)return toast('Put a picture or some words on the board first.');$('dn').textContent=dn;sel=null;render();$('finish').disabled=true;$('finish').textContent='Making it…';
+async function finish(){if(!pcs().length)return toast('Put a picture or some words on the board first.');$('dn').textContent=dn;sel=null;render();$('finish').disabled=true;$('finish').textContent=PH.matches?'Saving…':'Making it…';
   try{const {c,miss}=await paint(B(),pcs().map(e=>e[1]),p=>art(p).p.then(a=>a.el),3000);
     jpg=await toBlob(c,'image/jpeg',.93);out=[c.width,c.height];URL.revokeObjectURL($('pimg').src);$('pimg').src=URL.createObjectURL(jpg);$('done').showModal();
     if(miss)$('dn').textContent=miss+' picture(s) could not load and are missing. Go back and try again.'}
   catch(e){toast('The photo could not be made. Please try again.')}
-  $('finish').disabled=false;$('finish').textContent='Save photo'}
+  $('finish').disabled=false;names()}
 async function pdf(){const [w,h]=out,s=1190/Math.max(w,h),W=(w*s).toFixed(1),H=(h*s).toFixed(1),en=new TextEncoder,parts=[],off=[];let n=0;const add=v=>{const b=typeof v==='string'?en.encode(v):v;parts.push(b);n+=b.length},obj=(i,v)=>{off[i]=n;add(i+' 0 obj\n'+v)};
   const im=new Uint8Array(await jpg.arrayBuffer()),ct=`q ${W} 0 0 ${H} 0 0 cm /I Do Q`;
   add('%PDF-1.4\n');obj(1,'<</Type/Catalog/Pages 2 0 R>>\nendobj\n');obj(2,'<</Type/Pages/Kids[3 0 R]/Count 1>>\nendobj\n');obj(3,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${W} ${H}]/Resources<</XObject<</I 4 0 R>>>>/Contents 5 0 R>>\nendobj\n`);
@@ -699,15 +763,16 @@ if(window.studio){$('home').hidden=$('fresh').hidden=false;if(studio.id)$('title
 /* ---------- start ---------- */
 // Upload comes last on a computer and first on a phone
 {const big=matchMedia('(min-width:900px)'),lay=()=>{const T=$('tabs'),u=T.querySelector('[data-t=pics]');big.matches?T.append(u):T.prepend(u)};lay();big.addEventListener('change',lay)}
-tab($('tabs').firstChild.dataset.t);render();stat();
+names();tab($('tabs').firstChild.dataset.t);render();stat();
 use('db').then(d=>{if(!d){mem=true;return stat()}db=d;
+  let asked=0;const maybe=()=>{if(++asked<2||!PH.matches||S.size>1||upright||past.length||base.get('board')!==JSON.stringify(B())||found)return;B().size='tall';base.set('board',JSON.stringify(B()));upright=true;render()};let found=false; // once both the pieces and the board have been looked for
   const slow=setTimeout(()=>{$('stat').textContent='Still loading your board…'},10000),dead=()=>{clearTimeout(slow);bad='Saved board could not load. Reopen the page';stat()};
   const ok=s=>{if(!s.metadata.fromCache){clearTimeout(slow);stat()}};
   db.collection('pieces').onSnapshot(s=>{ok(s);const seen=new Set;
     for(const q of s.docs){const id=q.id;seen.add(id);known.add(id);if(dirty.has(path(id))||id===active)continue;const {asset,fromAsset,...p}=q.data();if(asset)assetOf.set(p.img,asset);if(fromAsset)assetOf.set(p.from,fromAsset);if(base.get(id)!==undefined&&base.get(id)!==JSON.stringify(S.get(id)))continue;S.set(id,p);base.set(id,JSON.stringify(p))}
     if(!s.metadata.fromCache)for(const id of [...S.keys()])if(id!=='board'&&known.has(id)&&!seen.has(id)&&!dirty.has(path(id))){S.delete(id);base.delete(id);if(sel===id)sel=null}
-    if(!g)render()},dead);
-  db.doc('meta/board').onSnapshot(q=>{if(!q.exists||dirty.has('meta/board')||st)return;const p={...B(),...q.data()};S.set('board',p);base.set('board',JSON.stringify(p));render()},dead);
+    if(!g)render();maybe()},dead);
+  db.doc('meta/board').onSnapshot(q=>{found=q.exists;maybe();if(!q.exists||dirty.has('meta/board')||st)return;const p={...B(),...q.data()};S.set('board',p);base.set('board',JSON.stringify(p));render()},dead);
   db.collection('photos').onSnapshot(s=>{const seen=new Set;for(const q of s.docs){seen.add(q.id);if(dirty.has('photos/'+q.id))continue;const {asset,...t}=q.data();if(asset)assetOf.set(t.img,asset);T.set(q.id,t)}
     if(!s.metadata.fromCache)for(const [id,t] of T)if(assetOf.has(t.img)&&!seen.has(id)&&!dirty.has('photos/'+id))T.delete(id);thumbs()},dead);
   pump()});

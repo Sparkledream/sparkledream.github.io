@@ -46,8 +46,10 @@ if (!window.claude && window.top === window.self) {
   };
   const assets = {
     async upload(blob) {
-      const id = crypto.randomUUID();
-      await run('blobs', 'readwrite', s => s.put(blob, id));
+      const id = crypto.randomUUID?.() || Date.now().toString(36) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+      // a private window in Safari cannot keep a picture as it is, only its bytes
+      try { await run('blobs', 'readwrite', s => s.put(blob, id)); }
+      catch (e) { if (e?.name === 'QuotaExceededError') throw e; const bytes = await blob.arrayBuffer(); await run('blobs', 'readwrite', s => s.put({ bytes, type: blob.type }, id)); }
       navigator.storage?.persist?.();
       return { id };
     },
@@ -80,7 +82,28 @@ if (!window.claude && window.top === window.self) {
     }
   };
   window.claude = { use: async n => (n === 'db' ? await open().then(() => db, () => null) : n === 'assets' ? await open().then(() => assets, () => null) : n === 'downloads' ? downloads : null) };
+  // A page can stay open for days, and a browser may keep its own copy for a few minutes. So a page looks for a newer one
+  // when it opens and when someone comes back to it after a minute away, and moves to it by itself, unless something is half done.
+  const born = Date.parse(document.lastModified);
+  let ready = () => true, left = 0, used = false;
+  const free = () => !document.querySelector('dialog[open]') && !document.activeElement?.matches('input') && ready();
+  const newer = async opening => {
+    try {
+      const r = await fetch(location.href, { method: 'HEAD', cache: 'no-store' }), at = r.ok && r.headers.get('last-modified');
+      if (!at || !(Date.parse(at) > born + 1000) || keep(() => sessionStorage.vbNew) === at) return;
+      // fetch every part again first, so the new page never runs with old pieces
+      const own = [...document.scripts].map(s => s.src).filter(s => s.startsWith(location.origin));
+      await Promise.all([location.href, ...own].map(async u => { if (!(await fetch(u, { cache: 'reload' })).ok) throw 0; }));
+      if (document.hidden || !free() || (opening && used)) return;
+      if (keep(() => { sessionStorage.vbNew = at; return true; })) location.reload(); // once for each new version, never round and round
+    } catch (e) { /* offline: it looks again next time */ }
+  };
+  addEventListener('pointerdown', () => { used = true; }, { once: true, capture: true });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) left = Date.now(); else if (left && Date.now() - left > 60000) newer(false); });
+  addEventListener('pageshow', e => { newer(!e.persisted); });
   window.studio = {
+    // the page says when it can be swapped for a newer one
+    calm(f) { ready = f; },
     canSend,
     at: AT,
     gallery: async () => fetch(AT + '/healthz').then(r => r.ok, () => false),
@@ -116,7 +139,7 @@ if (!window.claude && window.top === window.self) {
       if (keep(() => localStorage.vbBoard) === id) keep(() => { delete localStorage.vbBoard; });
       window.BroadcastChannel && new BroadcastChannel('vision-board').postMessage(id);
     },
-    blob: id => run('blobs', 'readonly', s => s.get(id)).catch(() => undefined),
+    blob: id => run('blobs', 'readonly', s => s.get(id)).then(b => b && !(b instanceof Blob) ? new Blob([b.bytes], { type: b.type }) : b, () => undefined),
     // One page of results: { shots, next, mood }. `source` says where to look: 'stocksnap' and '' are parts of Openverse, 'pixabay' is Pixabay.
     // Give `next` back to get the page after it; it is null at the end.
     // A mood ("soft life") is looked up by its tags. Anything else is looked for among the polished photos first, then everywhere.

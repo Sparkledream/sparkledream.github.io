@@ -111,7 +111,7 @@ async function drawClip(p){const d=dice(p.shape||1),T=p.text.split(/\s+\/\s+/),k
   // ink on real paper, and the shine of a page that was folded once
   x.globalCompositeOperation='multiply';x.fillStyle=of(['#fff6e4','#fffaf0','#fbeeda','#f6f1ee']);x.fillRect(0,0,W,H);if(g){x.globalAlpha=.55;x.fillStyle=x.createPattern(g,'repeat');x.fillRect(0,0,W,H);x.globalAlpha=1}x.globalCompositeOperation='source-over';
   if(d()<.55){const F=R[0]+R[2]*(.25+d()*.5),G=x.createLinearGradient(F-60,0,F+60,0);G.addColorStop(0,'#0000');G.addColorStop(.49,'#00000026');G.addColorStop(.5,'#ffffff66');G.addColorStop(1,'#fff0');x.fillStyle=G;x.fillRect(F-60,0,120,H)}
-  const [X,Y,w,h]=R.map(v=>v*q),o=document.createElement('canvas');o.width=Math.ceil(w);o.height=Math.ceil(h);o.getContext('2d').drawImage(c,-X,-Y);const [P,mode,rim]=outline(w,h,d,true),F=tear(o,inside(P,w,h),mode,d,rim);F.k=F.width/(wide?1160:900)/q;return F}
+  const [X,Y,w,h]=R.map(v=>v*q),[P,mode,rim]=outline(w,h,d,true),F=tear(c,inside(P,w,h).map(([a,b])=>[a+X,b+Y]),mode,d,rim);F.k=F.width/(wide?1160:900)/q;return F}
 
 // One word or two, cut out of a headline. What stood beside it is still there at the edges
 // How far apart two colours are in brightness, so that a word can always be read off its paper

@@ -19,6 +19,8 @@ jobs:
       url: ${{ steps.site.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+      # each version names its own scripts, so a browser never mixes a new page with scripts it kept from an old one
+      - run: sed -i -E "s/(<script src=\"[a-z]+\.js)\"/\1?v=${GITHUB_SHA::8}\"/" public/*.html && grep -h "<script src" public/*.html
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

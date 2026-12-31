@@ -55,13 +55,14 @@ function ring(W,H,[l,t,r,b],d){const m=5,P=[],corner=(x,y,cx,cy,first)=>{const X
   corner(0,0,l,t,true);dips((a,z)=>[W*a,z*t]);corner(1,0,r,t,false);dips((a,z)=>[W-z*r,H*a]);corner(1,1,r,b,true);dips((a,z)=>[W*(1-a),H-z*b]);corner(0,1,l,b,false);dips((a,z)=>[z*l,H*(1-a)]);return P}
 // Scissors that never quite go straight
 function wavy(P){const n=P.length,out=[];for(let i=0;i<n;i++){const [a,b,c,e]=[P[(i+n-1)%n],P[i],P[(i+1)%n],P[(i+2)%n]];for(let k=0;k<12;k++){const t=k/12,q=j=>.5*(2*b[j]+(c[j]-a[j])*t+(2*a[j]-5*b[j]+4*c[j]-e[j])*t*t+(3*b[j]-a[j]-3*c[j]+e[j])*t*t*t);out.push([q(0),q(1)])}}return out}
-// Cuts the drawing `c` along P. Torn sides are ragged and show the white inside of the paper; `rim` leaves a white border instead
+// Cuts the drawing `c` along P. Torn sides are ragged and show the white inside of the paper; `rim` leaves a white border instead.
+// The piece remembers its `page`, its outline (`cut`) and where it lay (`at`), so it can be cut again by hand
 function tear(c,P,mode,d,rim=0){const out=[],inn=[],n=P.length;
   P.forEach((A,i)=>{const C=P[(i+1)%n],dx=C[0]-A[0],dy=C[1]-A[1],L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,torn=mode==='torn'||mode==='mixed'&&d()<.6,step=mode==='pink'?17:torn?6:L,N=Math.max(1,Math.round(L/step)),f=torn?4+d()*15:0,p=[d()*7,d()*7,d()*7];
     for(let k=0;k<N;k++){const z=L*k/N,e=Math.min(1,k/3,(N-k)/3),off=torn?(Math.sin(z/47+p[0])*5+Math.sin(z/19+p[1])*2.6+(d()-.5)*4.4)*e:mode==='pink'&&k%2?10:0,w=torn?(f*(.55+.45*Math.sin(z/58+p[2]))+1.5+d()*3.4)*e:0,x=A[0]+dx*k/N+nx*off,y=A[1]+dy*k/N+ny*off;out.push([x,y]);inn.push([x+nx*w,y+ny*w])}});
   const X=out.map(q=>q[0]),Y=out.map(q=>q[1]),x0=Math.min(...X)-rim-1,y0=Math.min(...Y)-rim-1,F=document.createElement('canvas');F.width=Math.ceil(Math.max(...X)+rim+1-x0);F.height=Math.ceil(Math.max(...Y)+rim+1-y0);
   const x=F.getContext('2d'),path=L=>{x.beginPath();L.forEach((q,i)=>i?x.lineTo(q[0]-x0,q[1]-y0):x.moveTo(q[0]-x0,q[1]-y0));x.closePath()};x.fillStyle=x.strokeStyle='#fffdf7';path(out);x.fill();if(rim){x.lineWidth=rim*2;x.lineJoin='round';x.stroke()}
-  path(inn);x.save();x.clip();x.drawImage(c,-x0,-y0);x.restore();return F}
+  path(inn);x.save();x.clip();x.drawImage(c,-x0,-y0);x.restore();return Object.assign(F,{page:c,at:{x:x0,y:y0,w:F.width,h:F.height},cut:{k:n>16?'free':'dots',e:rim>0,p:P.flat()}})}
 const jig=(w,h,d)=>{const m=Math.min(w,h)*.8,g=m*.17,x0=g,y0=g,x1=w-g,y1=h-g,P=[],side=(a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),u=[dx/L,dy/L],v=[dy/L,-dx/L],o=d()<.5?1:-1,r=m*.105,at=(s,t)=>P.push([a[0]+u[0]*s+v[0]*t*o,a[1]+u[1]*s+v[1]*t*o]);at(0,0);at(L*.3,-m*.012);for(let i=0;i<=20;i++){const f=-(34+292*i/20)*Math.PI/180;at(L/2+r*Math.sin(f),r*.62-r*Math.cos(f)+r*.32)}at(L*.7,-m*.012)};
   side([x0,y0],[x1,y0]);side([x1,y0],[x1,y1]);side([x1,y1],[x0,y1]);side([x0,y1],[x0,y0]);return P};
 // A piece of a famous picture. `cut` says where it came from, so it can be cut again from the whole picture

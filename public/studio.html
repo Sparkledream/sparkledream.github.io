@@ -114,9 +114,10 @@ header,#tray{transition:transform .38s cubic-bezier(.32,.72,0,1),visibility 0s}
 .sw{width:34px;min-height:34px;padding:0;border-radius:3px;border-color:var(--rule);font-size:13px}@media(pointer:coarse){.sw{width:44px;min-height:44px}}
 .row [aria-pressed=true]{outline:1.5px solid var(--act);outline-offset:2px}
 .row:focus{outline:0}
-.note{font-size:13px;line-height:1.5;color:var(--mute);margin:0}.do .note{text-wrap:pretty}#vibes{flex-wrap:wrap;gap:0 18px}#vibes button{border:0;padding:0;border-radius:0;min-height:34px;font-size:15px;font-weight:400}#vibes button:hover{background:none;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}#found:not([hidden])~#vibes{display:none}
+.note{font-size:13px;line-height:1.5;color:var(--mute);margin:0}.do .note{text-wrap:pretty}#vibes{flex-wrap:wrap;gap:0 18px}#vibes button{border:0;padding:0;border-radius:0;min-height:34px;font-size:15px;font-weight:400}#vibes button:hover{background:none;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 #fonts button{border-color:#0000;padding:0 12px;min-height:44px}@media(min-width:900px){#fonts{flex-wrap:wrap;gap:2px 4px}}@media(max-width:899px){#vibes{flex-wrap:nowrap}#vibes button{min-height:44px}}
 #sizes{gap:4px}#sizes button{border-color:#0000;color:var(--mute);padding:0 12px}#sizes button[aria-pressed=true]{outline:0;background:var(--tint);color:var(--ink)}.note a{color:var(--ink);text-underline-offset:3px}
+.note button{display:inline;border:0;padding:8px 0;margin:-8px 8px -8px 0;min-height:0;border-radius:0;font:inherit;color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.note button:not(:disabled):hover{background:none}#more{display:flex;flex-wrap:wrap;gap:0 16px}#more a{padding:6px 0}@media(pointer:coarse){#more a{padding:12px 0}}#found{transition:opacity .2s}#found.old{opacity:.3}#fmore{margin:0 12px}@media(max-width:899px){#fnote:not([hidden]){order:-1}}
 .hit{height:96px;padding:0;border:0;border-radius:2px;overflow:hidden}.hit img{height:96px;display:block}
 #pile{gap:0;padding:9px 22px 9px 8px;min-height:116px;margin:0;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 46px),#0000)}#pile .hit{border-radius:0;overflow:visible;background:none;transition:translate .2s,rotate .2s;rotate:var(--lean);margin-right:-20px;top:var(--dip);position:relative}#pile .hit:hover,#pile .hit:focus-visible{z-index:1}#pile .hit{display:grid;place-items:center}#pile .hit img{height:auto;width:auto;max-height:96px;max-width:168px;filter:drop-shadow(0 2px 5px #0007)}@media(hover:hover) and (pointer:fine){#pile .hit:hover{translate:0 -4px;rotate:0deg}}
 #peek{position:fixed;left:0;top:0;z-index:5;pointer-events:none;transform-origin:0 0;border-radius:2px;overflow:hidden;background:#e6e5df;box-shadow:0 4px 10px #0006,0 24px 60px #0009;opacity:0;visibility:hidden;transition:transform .32s cubic-bezier(.22,1,.36,1),width .32s cubic-bezier(.22,1,.36,1),height .32s cubic-bezier(.22,1,.36,1),opacity .2s,visibility 0s .32s}
@@ -125,8 +126,8 @@ header,#tray{transition:transform .38s cubic-bezier(.32,.72,0,1),visibility 0s}
 <section id="tray">
 <div id="tabs" role="tablist"><button role="tab" data-t="pics">Upload</button><button role="tab" data-t="find">Find pictures</button><button role="tab" data-t="scraps">Magazine pile</button><button role="tab" data-t="words">Words</button><button role="tab" data-t="paper">Board</button></div>
 <div class="pan" id="p-pics"><div class="do"><div class="row"><button class="hot" id="add">Upload pictures</button></div><p class="note" id="hint">You can also paste a picture, or drop one anywhere on this page.</p></div><div class="on"><div class="row" id="thumbs"></div></div></div>
-<div class="pan" id="p-find" hidden><div class="do"><div class="row"><input type="text" id="q" class="fill" placeholder="Search for a picture" aria-label="Search pictures"><button class="hot" id="sgo" hidden>Search</button></div><p class="note" id="more">Or look on <a id="l0" target="_blank" rel="noopener">Pinterest</a>, <a id="l2" target="_blank" rel="noopener">Google Images</a> or <a id="l1" target="_blank" rel="noopener">Unsplash</a>, then copy a picture and paste it here. On a phone, save it, then use Upload.</p></div>
-<div class="on"><div class="row" id="found" hidden></div><div class="row" id="vibes"></div><p class="note" id="fnote" role="status" hidden></p></div></div>
+<div class="pan" id="p-find" hidden><div class="do"><div class="row"><input type="text" id="q" class="fill" placeholder="A thing, a place or a mood" aria-label="Search pictures" maxlength="80"><button class="hot" id="sgo" hidden>Search</button></div><p class="note" id="more"><a id="l3" target="_blank" rel="noopener">Openverse</a><a id="l0" target="_blank" rel="noopener">Pinterest</a><a id="l2" target="_blank" rel="noopener">Google Images</a><a id="l1" target="_blank" rel="noopener">Unsplash</a></p></div>
+<div class="on"><p class="note" id="fnote" hidden><span role="status"></span> <button id="fexact" hidden></button> <button id="fpile" hidden>Open the magazine pile</button> <button id="fback">Back to moods</button></p><div class="row" id="found" hidden></div><div class="row" id="vibes"></div></div></div>
 <div class="pan" id="p-scraps" hidden><div class="do"><div class="row"><button class="hot" id="dig">Open the pile</button><button id="mix">Shuffle</button><button id="again" hidden>New shape</button></div><p class="note" id="snote">Choose a clipping to put it on your board, or open the pile to dig through it.</p><input type="text" id="sw" aria-label="Words on this clipping" title="Use / to start the next part" maxlength="400" hidden></div><div class="on"><div class="row" id="pile"></div></div></div>
 <div class="pan" id="p-words" hidden><div class="do"><div class="row"><input type="text" id="wt" class="fill" placeholder="Type a word or phrase" aria-label="Words" maxlength="90"><button class="hot" id="wadd">Add words</button></div><div class="row" id="cols"></div></div><div class="on"><div class="row" id="fonts"></div></div></div>
 <div class="pan" id="p-paper" hidden><div class="do"><div class="row" id="sizes"></div><p class="note">Drag any edge of the board to make it bigger.</p></div><div class="on"><div class="row" id="papers"></div><div class="row"><button id="fresh" hidden>New board</button><button id="keyb">Keyboard shortcuts</button></div></div></div>
@@ -177,6 +178,7 @@ label.ck{display:inline-flex;gap:8px;align-items:center;min-height:44px;font-wei
 <p class="note">Leave out anything private, and only use pictures you are happy to share publicly.</p><p id="ps" role="status" hidden></p><div class="row"><button type="submit" class="hot" id="pgo">Share board</button><button type="button" id="px">Cancel</button></div></form></dialog>
 <dialog id="keys" aria-label="Keyboard shortcuts"><form method="dialog"><h2>Shortcuts</h2><dl></dl><div class="row"><button class="hot">Done</button></div></form></dialog>
 <script src="light.js"></script>
+<script src="moods.js"></script>
 <script src="site.js"></script>
 <script src="draw.js"></script>
 <script src="scraps.js"></script>
@@ -184,7 +186,7 @@ label.ck{display:inline-flex;gap:8px;align-items:center;min-height:44px;font-wei
 <script>{
 const $=i=>document.getElementById(i),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const PAPERS=['#ffffff','#f8f0e1','#eadcc3','#d5c4a8','#d9cfc9','#c4c9bd','#5a1a22','#26352c','#2b1a10'],DARK=PAPERS.slice(6).concat('#000000','#1426ff','#d92b1c','#1d2f5e','#2b2b2b');
-const VIBES=['slow mornings','cozy apartment','women founders','ocean light','dinner with friends','dance floor','mountain road trip','reading nook'];
+const VIBES=MOODS.map(m=>m.name).sort(()=>Math.random()-.5).slice(0,8); // a different handful each visit
 
 /* ---------- state, history, saving ---------- */
 const S=new Map([['board',{size:'wide',bg:'#ffffff',title:''}]]),base=new Map([['board',JSON.stringify(S.get('board'))]]);
@@ -413,7 +415,7 @@ function words(){const p=S.get(sel),i=p?.kind==='word'?$('wt'):p?.kind==='scrap'
 let now='';function tab(t){if(now&&now!==t)settle();now=t;if(t==='scraps'&&!$('pile').children.length)mix();for(const b of $('tabs').children){const on=b.dataset.t===t;b.setAttribute('aria-selected',on);$('p-'+b.dataset.t).hidden=!on}marks()}
 $('tabs').onclick=e=>{const t=e.target.dataset.t;if(!t)return;const same=over&&t===now&&taking.fold===1;tab(t);open(!same)};
 const mk=(host,list,f)=>list.forEach((v,i)=>{const b=document.createElement('button');b.type='button';f(b,v,i);$(host).append(b)});
-mk('vibes',VIBES,(b,v)=>{b.textContent=v;b.onclick=()=>{$('q').value=v;links();if(window.studio)find()}});
+mk('vibes',VIBES,(b,v)=>{b.textContent=v;b.onclick=()=>{$('q').value=v;links();if(window.studio)find(v)}});
 mk('fonts',FONTS,(b,v,i)=>{b.textContent='Words';b.style.cssText=`${i===9||i===10?'display:none;':''}order:${i>10?-2:i>5?-1:0};font:${v[1]} 20px "${v[0]}"`;b.setAttribute('aria-label',v[0]);b.onclick=()=>{wf=i;word()}});
 mk('cols',COLS,(b,v,i)=>{b.textContent='Aa';b.className='sw';if(i>1&&i<18&&i!==7&&i!==8)b.style.display='none';b.style.color=v[1];b.style.background=v[0]||(v[1]==='#ffffff'?'#b98':'#eee');if(!v[0])b.style.borderStyle='dashed';b.setAttribute('aria-label',v[0]?'Paper '+v[0]:'No paper');b.onclick=()=>{wc=i;word()}});
 mk('sizes',Object.keys(SIZES),(b,v)=>{b.textContent=SIZES[v][0];b.dataset.v=v;b.onclick=()=>{const [,w,h]=dims(),[,W,H]=SIZES[v],k=B().size==='custom'?Math.min(1,Math.sqrt(W*H/w/h)):1;for(const [,p] of pcs()){p.x*=W/w;p.y*=H/h;p.w=Math.max(40,p.w*k)}B().size=v;delete B().w;delete B().h;commit()}});
@@ -477,16 +479,34 @@ $('mix').onclick=mix;$('dig0').onclick=()=>{tab('scraps');$('dig').click()};
 $('wadd').onclick=async()=>{if(ed){sel=null;return render()}const text=$('wt').value.trim();if(!text)return $('wt').focus();$('wt').value='';const o={kind:'word',text,font:wf,col:wc},c=await art(o).p;put({...o,a:c.w/c.h,w:Math.min(dims()[1]*.7,c.w*.8)})};
 $('wt').onkeydown=e=>{if(e.key==='Enter'){if(ed)e.target.blur();$('wadd').click()}};
 $('title').onchange=e=>{B().title=e.target.value.trim();commit()};$('title').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
-function links(){const q=encodeURIComponent($('q').value.trim()||'vision board ideas');$('l0').href='https://www.pinterest.com/search/pins/?q='+q;$('l1').href='https://unsplash.com/s/photos/'+q;$('l2').href='https://www.google.com/search?udm=2&q='+q}
-$('q').oninput=links;$('q').onkeydown=e=>{if(e.key==='Enter')window.studio?find():$('l0').click()};links();
+function links(){const q=encodeURIComponent($('q').value.trim()||'vision board ideas');$('l0').href='https://www.pinterest.com/search/pins/?q='+q;$('l1').href='https://unsplash.com/s/photos/'+q;$('l3').href='https://openverse.org/search/?q='+q;$('l2').href='https://www.google.com/search?udm=2&q='+q}
+$('q').oninput=links;$('q').onkeydown=e=>{if(e.key==='Enter')window.studio?find($('q').value):$('l0').click()};links();
 
-async function find(){const q=$('q').value.trim();if(!q)return $('q').focus();$('fnote').hidden=false;$('fnote').textContent='Looking for '+q+'…';
-  try{const R=await studio.search(q);$('found').textContent='';$('found').hidden=!R.length;$('found').scrollLeft=0;
-    for(const p of R){const b=document.createElement('button'),i=new Image;b.className='hit';i.ondragstart=()=>{peek(null);tow=async()=>{try{return await addPhoto(await studio.fetch(p))}catch(e){toast('That picture would not download. Try another one.')}}};i.src=p.thumb;i.alt=p.title;i.onerror=()=>b.remove();b.title=p.title+(p.by?' by '+p.by:'')+' ('+p.license+')';b.append(i);
-      b.onclick=async()=>{b.disabled=true;try{const f=await studio.fetch(p);await take([f])}catch(e){toast('That picture would not download. Try another one.')}b.disabled=false};$('found').append(b)}
-    $('fnote').textContent=R.length?'Tap a picture to cut it out. Openly licensed photos from Openverse.':'Nothing found. Try simpler words.'}
-  catch(e){const h=Math.round(e.wait/3600),m=Math.ceil(e.wait/60);$('fnote').textContent=e.wait?'The free picture search has reached its limit. It opens again in about '+(h>1?h+' hours':h===1&&m>50?'an hour':m>1?m+' minutes':'a minute')+'.':'Search is not answering right now. Try again in a minute.'}}
-if(window.studio){$('sgo').hidden=false;$('sgo').onclick=find}
+/* ---------- finding pictures ---------- */
+// Results lie in a row below the board. Click one to put it on the board, or drag it where it should go
+let hunt=0,after=null,looked='',plain=false;
+const cap=t=>t[0].toUpperCase()+t.slice(1),more=document.createElement('button');more.id='fmore';more.textContent='Show more';more.onclick=()=>turnPage(false);
+function say(t,{exact='',pile=false}={}){$('fnote').hidden=false;$('fnote').firstChild.textContent=t;$('fexact').hidden=!exact;$('fexact').textContent=exact;$('fpile').hidden=!pile}
+function moods(){hunt++;peek(null);$('fnote').hidden=$('found').hidden=true;$('found').textContent='';$('vibes').hidden=false}
+async function find(q,exact=false){q=q.trim();if(!q)return $('q').focus();peek(null);$('q').value=q;links();if(matchMedia('(pointer:coarse)').matches)$('q').blur(); // put the phone keyboard away
+  looked=q;plain=exact;after=null;$('vibes').hidden=true;$('found').classList.add('old');say(`Looking for ${q}…`);await turnPage(true)}
+async function turnPage(first){const me=++hunt,row=$('found');more.disabled=true;
+  try{const R=await studio.search(looked,{exact:plain,next:after});if(me!==hunt)return;if(first){row.textContent='';row.scrollLeft=0}more.remove();
+    const seen=new Set([...row.children].map(b=>b.dataset.id));for(const p of R.shots)if(!seen.has(p.thumb))row.append(shot(p));
+    after=R.next;const any=row.children.length;row.hidden=!any;if(any&&after)row.append(more);
+    if(!any)say(`Nothing found for “${looked}”. Try one plain word.`);
+    else if(R.mood)say(`${cap(R.mood.name)}: ${R.mood.say}.`,{exact:'Search the exact words'});
+    else say(`${matchMedia('(pointer:coarse)').matches?'Tap':'Click'} a picture to put it on your board.`)}
+  catch(e){if(me!==hunt)return;if(first){row.textContent='';row.hidden=true}const h=Math.round(e.wait/3600),m=Math.ceil(e.wait/60);if(e.wait)more.remove();
+    say(e.wait?`That is all the free searches for now. New ones open in about ${h>1?h+' hours':h===1&&m>50?'an hour':m>1?m+' minutes':'a minute'}. Searches you already made still work.`:'Search is not answering right now. Try again in a minute.',{pile:!!e.wait})}
+  finally{if(me===hunt){row.classList.remove('old');more.disabled=false}}}
+function shot(p){const b=document.createElement('button'),i=new Image,by=p.title+(p.by?' by '+p.by:'')+', '+p.license,load=async()=>addPhoto(await studio.fetch(p)),sorry=()=>toast('That picture would not download. Try another one.');
+  b.className='hit';b.dataset.id=p.thumb;b.title=by;b.setAttribute('aria-label','Add '+by);i.alt='';i.onerror=()=>b.remove();i.src=p.thumb;b.append(i);
+  i.ondragstart=()=>{peek(null);tow=()=>load().catch(sorry)};
+  b.onclick=async()=>{b.disabled=true;try{await hangWhole(await load());if(!told){told=true;toast(`Double-${matchMedia('(pointer:coarse)').matches?'tap':'click'} a picture to cut it yourself.`)}}catch(e){sorry()}b.disabled=false};return b}
+$('fexact').onclick=()=>find(looked,true);$('fback').onclick=()=>{$('q').value='';links();moods()};$('fpile').onclick=()=>{tab('scraps');$('dig').click()};
+$('q').addEventListener('input',()=>{if(!$('q').value.trim())moods()});
+if(window.studio){$('sgo').hidden=false;$('sgo').onclick=()=>find($('q').value)}
 
 // The same for the small pictures in the tray: one large copy that glides from picture to picture
 let pkT,pkAt=null;

@@ -30,6 +30,7 @@ curl -X DELETE -H "Authorization: Bearer $ADMIN_KEY" https://<your site>/api/boa
 | `public/magazine.js` | the magazine pile: made-up magazine pages laid out around free photographs, old covers and cut-out words. The pile itself (dealing, the floor you dig through) is in `studio.html` |
 | `public/light.js` | lights the room by the visitor's own clock: dawn, daylight, golden hour, candlelight, moonlight. Add `?light=candle` to an address to see one early |
 | `public/site.js` | saves boards in the browser, downloads, search, sharing |
+| `public/moods.js` | picture search by mood: other words for each mood, the photo tags it looks for, and what is left out |
 | `scene/` | the Blender scripts that made the cathedral backdrop. `room.jpg` and `tall.jpg` are those pictures, blurred and toned down so the board is what you look at |
 
 ## Run it

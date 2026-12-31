@@ -4,7 +4,7 @@ import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 
 const FILES = {
   '/': ['index.html', 'text/html; charset=utf-8'], '/studio': ['studio.html', 'text/html; charset=utf-8'],
-  '/site.js': ['site.js', 'text/javascript; charset=utf-8'], '/draw.js': ['draw.js', 'text/javascript; charset=utf-8'], '/light.js': ['light.js', 'text/javascript; charset=utf-8'], '/scraps.js': ['scraps.js', 'text/javascript; charset=utf-8'], '/magazine.js': ['magazine.js', 'text/javascript; charset=utf-8'],
+  '/site.js': ['site.js', 'text/javascript; charset=utf-8'], '/moods.js': ['moods.js', 'text/javascript; charset=utf-8'], '/draw.js': ['draw.js', 'text/javascript; charset=utf-8'], '/light.js': ['light.js', 'text/javascript; charset=utf-8'], '/scraps.js': ['scraps.js', 'text/javascript; charset=utf-8'], '/magazine.js': ['magazine.js', 'text/javascript; charset=utf-8'],
   '/room.jpg': ['room.jpg', 'image/jpeg'], '/tall.jpg': ['tall.jpg', 'image/jpeg'], '/paper.jpg': ['paper.jpg', 'image/jpeg']
 };
 const HEADERS = {
@@ -57,9 +57,9 @@ export function app(store, adminKey, search) {
       }
       if (req.method === 'GET' && p === '/healthz') return send(200, { ok: true });
       if (req.method === 'GET' && p === '/api/search') {
-        const q = clean(url.searchParams.get('q'), 100);
-        if (!search || !q || limited(ip, 'search', 80)) return send(404, { error: 'Search is not available here.' });
-        try { return send(200, { results: await search(q) }); } catch (e) { console.error(e.message); return send(502, { error: 'Search is not answering.' }); }
+        const has = k => url.searchParams.get(k) || '', q = clean(has('q'), 100), tags = /^[a-z|]{1,200}$/.test(has('tags')) ? has('tags') : '';
+        if (!search || !(q || tags) || limited(ip, 'search', 80)) return send(404, { error: 'Search is not available here.' });
+        try { return send(200, await search({ q, tags, source: has('source') === 'stocksnap' ? 'stocksnap' : '', page: Math.max(1, Math.min(12, parseInt(has('page')) || 1)) })); } catch (e) { console.error(e.message); return send(502, { error: 'Search is not answering.' }); }
       }
       if (req.method === 'GET' && p === '/api/boards') {
         // an id can hold underscores itself, so only the first one separates it from the time

@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { app } from './server.js';
 import { memory, postgres } from './store.js';
 import { openverse } from './openverse.js';
@@ -46,10 +47,10 @@ test('paging works when the last board on a page has underscores in its id', asy
 });
 
 test('search uses the site key, remembers results, renews its pass, and never shows the key', async t => {
-  let passes = 0, searches = 0, bad = false;
+  let passes = 0, searches = 0, bad = false, asked;
   const fake = async (u, o) => {
     if (u.includes('/token/')) { passes++; return Response.json({ access_token: 'pass' + passes, expires_in: 3600 }); }
-    searches++; assert.equal(o.headers.Authorization, 'Bearer pass' + passes);
+    searches++; asked = new URL(u).searchParams; assert.equal(o.headers.Authorization, 'Bearer pass' + passes);
     if (bad) { bad = false; return new Response('', { status: 401 }); }
     return u.includes('q=broken') ? new Response('', { status: 429 }) : Response.json({ results: [{ title: 'Sea', creator: 'A', license: 'by', license_version: '2.0', url: 'u', thumbnail: 't', secret: 'x' }] });
   };
@@ -57,6 +58,20 @@ test('search uses the site key, remembers results, renews its pass, and never sh
   const get = (q, on = s) => fetch(`http://127.0.0.1:${on.address().port}/api/search?q=${q}`);
   const text = await (await get('ocean')).text(); assert.equal(JSON.parse(text).results[0].title, 'Sea'); assert.ok(!/secret|pass1/.test(text));
   await get('OCEAN'); assert.equal(searches, 1, 'a repeated search is remembered');
+  await get('ocean&page=2'); assert.equal(searches, 2); assert.equal(asked.get('page'), '2');
+  await get('&tags=candle|bath&source=stocksnap&page=99'); assert.deepEqual([asked.get('tags'), asked.get('source'), asked.get('page'), asked.has('q')], ['candle|bath', 'stocksnap', '12', false]);
+  await get('sea&source=elsewhere&mature=true'); assert.deepEqual([asked.get('source'), asked.getAll('mature')], [null, ['false']], 'nothing else is passed on');
   bad = true; assert.equal((await get('forest')).status, 200); assert.equal(passes, 2, 'a withdrawn pass is renewed once');
   assert.equal((await get('broken')).status, 502); assert.equal((await get('')).status, 404); assert.equal((await get('ocean', off)).status, 404, 'no key: the browser asks for itself');
+});
+
+test('moods are found by other words for them, and unfit pictures are left out', async () => {
+  const m = {}; new Function('module', await readFile(new URL('public/moods.js', import.meta.url), 'utf8'))(m); const { MOODS, moodOf, sift } = m.exports;
+  assert.equal(moodOf('My Soft-Life vibes!').name, 'soft life'); assert.equal(moodOf('road trip').name, 'mountain road trip'); assert.equal(moodOf('small business').name, 'run a business');
+  for (const q of ['rich chocolate cake', 'piano', 'café', '', 'the vibes']) assert.equal(moodOf(q), null, q);
+  const words = MOODS.flatMap(o => [o.name, ...o.also.split(', ')]); assert.equal(new Set(words).size, words.length, 'no word belongs to two moods');
+  for (const o of MOODS) { assert.ok(o.words || /^[a-z|]{1,200}$/.test(o.tags), o.name); assert.ok(o.say); }
+  const p = (title, ...tags) => ({ title, tags, by: title }), travel = moodOf('travel');
+  assert.deepEqual(sift([p('A', 'map'), p('B', 'map'), p('C', 'map', 'lingerie'), p('D', 'paris'), p('E', 'map', 'laptop')], travel).map(x => x.title), ['A', 'D', 'B', 'E'], 'take turns, desks last, unfit gone');
+  assert.equal(sift([p('Desk', 'laptop'), p('Naked man')]).length, 1);
 });

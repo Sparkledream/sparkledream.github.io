@@ -105,28 +105,50 @@ if (!window.claude && window.top === window.self) {
       window.BroadcastChannel && new BroadcastChannel('vision-board').postMessage(id);
     },
     blob: id => run('blobs', 'readonly', s => s.get(id)).catch(() => undefined),
-    async search(q) {
-      // searches are limited, so a repeated one is answered from this tab's memory
-      const key = 'vbFind:' + q.toLowerCase();
-      try { const kept = sessionStorage.getItem(key); if (kept) return JSON.parse(kept); } catch (e) { /* private mode */ }
+    // One page of results: { shots, next, mood }. Give `next` back to get the page after it; it is null at the end.
+    // A mood ("soft life") is looked up by its tags. Anything else is looked for among the polished photos first, then everywhere.
+    async search(q, { exact = false, next = null } = {}) {
+      const mood = exact ? null : moodOf(q), at = next || { source: 'stocksnap', page: 1 };
+      const what = mood?.tags ? { tags: mood.tags } : { q: mood?.words || bare(q) || q.toLowerCase() };
+      const page = async (source, n) => {
+        const d = await this.ask({ ...what, ...(source && { source }), page: n });
+        return { shots: sift(d.results, mood), next: n < Math.min(12, d.pages) ? { source, page: n + 1 } : source && !mood ? { source: '', page: 1 } : null };
+      };
+      const got = await page(at.source, at.page);
+      if (!next && got.shots.length < 12 && got.next && !got.next.source) { // too few polished ones: add what the whole library has
+        const all = await page('', 1).catch(e => { if (!got.shots.length) throw e; return { shots: [], next: null }; });
+        got.shots.push(...all.shots.filter(p => !got.shots.some(o => o.thumb === p.thumb))); got.next = all.next;
+      }
+      return { ...got, mood };
+    },
+    async ask(params) {
+      // searches are limited to a few a day, so this browser remembers the answers for three days
+      const query = String(new URLSearchParams(params)), key = 'vbFind:' + query, DAY = 86400e3;
+      const old = keep(() => JSON.parse(localStorage.getItem(key))); if (old && Date.now() - old.at < 3 * DAY) return old.d;
       // the site's own key first; without one, or if it is stuck, this browser asks Openverse itself
-      let r = SERVER ? await fetch('/api/search?q=' + encodeURIComponent(q)).catch(() => null) : null;
-      if (!r?.ok) r = await fetch('https://api.openverse.org/v1/images/?page_size=20&mature=false&q=' + encodeURIComponent(q));
+      let r = SERVER ? await fetch('/api/search?' + query).catch(() => null) : null;
+      if (!r?.ok) r = await fetch('https://api.openverse.org/v1/images/?page_size=20&mature=false&' + query);
       if (r.status === 429) {
         const wait = +(await r.text()).match(/available in (\d+) second/)?.[1] || 86400;
         throw Object.assign(new Error('search limit'), { wait });
       }
       if (!r.ok) throw new Error('search ' + r.status);
-      const found = (await r.json()).results.map(p => ({ title: p.title || 'Untitled', by: p.creator || '', license: ('CC ' + p.license + ' ' + (p.license_version || '')).trim(), url: p.url, thumb: p.thumbnail }));
-      try { sessionStorage.setItem(key, JSON.stringify(found)); } catch (e) { /* full or private mode */ }
-      return found;
+      const got = await r.json(), licence = p => p.license === 'cc0' ? 'CC0' : p.license === 'pdm' ? 'public domain' : ('CC ' + p.license.toUpperCase() + ' ' + (p.license_version || '')).trim();
+      const d = { pages: got.pages || got.page_count || 1, results: got.results.map(p => ({ title: p.title || 'Untitled', by: p.creator || '', license: licence(p), url: p.source === 'stocksnap' ? '' : p.url, thumb: p.thumbnail, a: p.width / p.height || 1.5, tags: (p.tags || []).map(t => t.name) })) };
+      keep(() => {
+        const mine = Object.keys(localStorage).filter(k => k.startsWith('vbFind:')).map(k => [k, keep(() => JSON.parse(localStorage.getItem(k)).at) || 0]).sort((a, b) => b[1] - a[1]);
+        for (const [k, t] of mine.filter(([, t], i) => i >= 40 || Date.now() - t > 3 * DAY)) localStorage.removeItem(k);
+        localStorage.setItem(key, JSON.stringify({ at: Date.now(), d }));
+      });
+      return d;
     },
     async fetch(p) {
-      for (const u of [p.url, p.thumb]) {
+      // some photo sites do not let other pages copy their files; the library's own copy is always shareable
+      for (const u of [p.url, p.thumb + '?full_size=true', p.thumb].filter(Boolean)) {
         try {
           const r = await fetch(u), b = r.ok && await r.blob();
           if (b && b.type.startsWith('image/')) return new File([b], p.title, { type: b.type });
-        } catch (e) { /* this copy is not shareable: try the smaller one */ }
+        } catch (e) { /* try the next copy */ }
       }
       throw new Error('no copy');
     }

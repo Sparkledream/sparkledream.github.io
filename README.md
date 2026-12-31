@@ -6,14 +6,24 @@ Cut pictures out with scissors and arrange them on a board. Plain HTML, CSS and 
 
 The same code is kept in two places, so push to both: [Sparkledream/sparkledream.github.io](https://github.com/Sparkledream/sparkledream.github.io) publishes the address above, and [kayceecones/vision-board-studio](https://github.com/kayceecones/vision-board-studio) publishes the first address, https://kayceecones.github.io/vision-board-studio/. Boards are saved in the browser under the address they were made at, so the first address stays up for anyone with boards there.
 
-There is no gallery there, because GitHub Pages only serves files. The gallery and the site's own search key need the server below, which can run on Render. `site.js` tells the two apart by the address.
+GitHub Pages only serves files, so the gallery behind it runs on Cloudflare's free plan (`gallery/`): a Worker, a small database and a picture store. The free plan never charges. When a daily limit is reached, sharing stops until the next day. Picture search on that site goes straight from the browser to Openverse, about 10 searches a day for each internet connection.
+
+The same app also runs as one Node server with its own gallery and search key, on this computer or on Render. `site.js` tells the two apart by the address.
 
 - `/` is the gallery: your own saved boards, if this browser has any, above a wall of boards people have shared
 - `/studio` is the board maker. Boards stay in the visitor's own browser until they choose to share one
 
 Boards appear in the gallery as soon as they are shared. Three reports from different people take a board down, and whoever shared a board can remove it from the same browser.
 
-The owner can remove any board with the owner key. The board's id is the last part of its picture's address, `/board/<id>`:
+To remove any board from the gallery on Cloudflare, run this in `gallery/` with the board's id. The id is the last part of its picture's address, `/board/<id>`:
+
+```sh
+npx wrangler d1 execute gallery --remote --command "DELETE FROM boards WHERE id='<id>'"
+npx wrangler kv key delete --binding PICS --remote "board/<id>"
+npx wrangler kv key delete --binding PICS --remote "thumb/<id>"
+```
+
+On the Node server, the owner can remove any board with the owner key. The board's id is the last part of its picture's address, `/board/<id>`:
 
 ```sh
 curl -X DELETE -H "Authorization: Bearer $ADMIN_KEY" https://<your site>/api/boards/<id>
@@ -22,7 +32,11 @@ curl -X DELETE -H "Authorization: Bearer $ADMIN_KEY" https://<your site>/api/boa
 | File | What it does |
 | --- | --- |
 | `start.js` | starts the website and connects to the database |
-| `server.js` | pages, sharing, reports and rate limits |
+| `gallery/worker.js` | the gallery on Cloudflare: sharing, reports and rate limits |
+| `gallery/schema.sql` | its database |
+| `gallery/wrangler.jsonc` | its settings |
+| `rules.js` | what a shared board must look like, for both galleries |
+| `server.js` | the Node server: pages, sharing, reports and rate limits |
 | `openverse.js` | picture search through [Openverse](https://openverse.org), with the site's own key |
 | `setup-search.js` | gets that key |
 | `store.js` | keeps shared boards and their pictures in Postgres |
@@ -46,7 +60,9 @@ ADMIN_KEY=pick-something npm start
 
 Then open http://localhost:10000. Without `DATABASE_URL`, shared boards are kept in memory and vanish on restart.
 
-`npm test` runs the gallery rules. Set `TEST_DATABASE_URL` to an empty Postgres database to run them there too.
+`node --test gallery/worker.test.js` runs the rules of the gallery on Cloudflare, on this computer (first `npm install` in `gallery/`). `npm run deploy` there publishes it.
+
+`node --test server.test.js` runs the gallery rules of the Node server. Set `TEST_DATABASE_URL` to an empty Postgres database to run them there too.
 
 ## Settings
 

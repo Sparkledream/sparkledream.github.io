@@ -1,6 +1,7 @@
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
+import { boardFrom, clean, after } from './rules.js';
 
 const FILES = {
   '/': ['index.html', 'text/html; charset=utf-8'], '/studio': ['studio.html', 'text/html; charset=utf-8'], '/boards': ['boards.html', 'text/html; charset=utf-8'],
@@ -13,19 +14,6 @@ const HEADERS = {
 };
 const sha = s => createHash('sha256').update(String(s)).digest();
 const same = (a, b) => timingSafeEqual(sha(a), sha(b));
-const clean = (s, n) => String(s ?? '').replace(/[\p{C}\s]+/gu, ' ').trim().slice(0, n);
-
-// Width and height from a JPEG's own header; null when the bytes are not a JPEG.
-export function jpegSize(b) {
-  if (b.length < 4 || b[0] !== 0xff || b[1] !== 0xd8) return null;
-  for (let i = 2; i + 9 < b.length;) {
-    if (b[i] !== 0xff) return null;
-    const m = b[i + 1];
-    if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) return { h: b.readUInt16BE(i + 5), w: b.readUInt16BE(i + 7) };
-    i += 2 + b.readUInt16BE(i + 2);
-  }
-  return null;
-}
 
 // `search` finds pictures; leave it out when there is no key and each browser asks Openverse itself
 export function app(store, adminKey, search) {
@@ -40,7 +28,7 @@ export function app(store, adminKey, search) {
   const body = async req => {
     const parts = []; let n = 0;
     for await (const c of req) { if ((n += c.length) > 5e6) throw { code: 413, message: 'That board is too large to share.' }; parts.push(c); }
-    try { return JSON.parse(Buffer.concat(parts)); } catch { throw { code: 400, message: 'That did not arrive in one piece. Try again.' }; }
+    try { return await new Response(Buffer.concat(parts), { headers: { 'Content-Type': req.headers['content-type'] || '' } }).formData(); } catch { throw { code: 400, message: 'That did not arrive in one piece. Try again.' }; }
   };
 
   return http.createServer(async (req, res) => {
@@ -62,9 +50,7 @@ export function app(store, adminKey, search) {
         try { return send(200, await search({ q, tags, source: has('source') === 'stocksnap' ? 'stocksnap' : '', page: Math.max(1, Math.min(12, parseInt(has('page')) || 1)) })); } catch (e) { console.error(e.message); return send(502, { error: 'Search is not answering.' }); }
       }
       if (req.method === 'GET' && p === '/api/boards') {
-        // an id can hold underscores itself, so only the first one separates it from the time
-        const [, created, cid] = (url.searchParams.get('after') || '').match(/^(\d+)_(.+)$/) || [], n = 24;
-        const rows = await store.list(n + 1, cid && Number.isFinite(+created) ? { created: +created, id: cid } : null), page = rows.slice(0, n), last = page.at(-1);
+        const n = 24, rows = await store.list(n + 1, after(url.searchParams.get('after'))), page = rows.slice(0, n), last = page.at(-1);
         return send(200, { boards: page, next: rows.length > n ? last.created + '_' + last.id : null });
       }
       if (req.method === 'GET' && m && !m[3] && m[1] !== 'api/boards') {
@@ -74,9 +60,9 @@ export function app(store, adminKey, search) {
       }
       if (req.method === 'POST' && p === '/api/boards') {
         if (limited(ip, 'post', 6)) return send(429, { error: 'That is a lot of boards at once. Try again in an hour.' });
-        const d = await body(req), img = Buffer.from(String(d.image || ''), 'base64'), thumb = Buffer.from(String(d.thumb || ''), 'base64'), a = jpegSize(img), t = jpegSize(thumb);
-        if (!a || !t || a.w > 2400 || a.h > 2400 || a.w < 100 || a.h < 100 || t.w > 900 || t.h > 2000 || thumb.length > 6e5) return send(400, { error: 'That does not look like a finished board.' });
-        const b = { id: randomBytes(9).toString('base64url'), title: clean(d.title, 60) || 'Untitled', name: clean(d.name, 40), w: a.w, h: a.h, img, thumb, created: Date.now() }, token = randomBytes(18).toString('base64url');
+        const d = await boardFrom(await body(req));
+        if (!d) return send(400, { error: 'That does not look like a finished board.' });
+        const b = { ...d, id: randomBytes(9).toString('base64url'), img: Buffer.from(d.img), thumb: Buffer.from(d.thumb), created: Date.now() }, token = randomBytes(18).toString('base64url');
         await store.add({ ...b, token: sha(token).toString('hex') });
         return send(201, { id: b.id, token });
       }

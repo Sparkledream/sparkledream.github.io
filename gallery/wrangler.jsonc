@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gallery",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-31",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "send_metrics": false,
+  // the sites that may share boards here, the main one first
+  "vars": { "SITES": "https://sparkledream.github.io https://kayceecones.github.io" },
+  "d1_databases": [{ "binding": "DB", "database_name": "gallery", "database_id": "323a87a0-d8a2-456b-a921-4efe768f4cd1" }],
+  "kv_namespaces": [{ "binding": "PICS", "id": "940dc530b08c42c787444368aa8b2aa0" }],
+  // errors only: nothing about visitors is kept in the logs
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } }
+}

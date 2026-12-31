@@ -6,7 +6,8 @@ import { memory, postgres } from './store.js';
 import { openverse } from './openverse.js';
 
 // the smallest header jpegSize accepts: start marker, then a frame saying how big the picture is
-const jpg = (w, h) => Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xc0, 0, 11, 8, h >> 8, h & 255, w >> 8, w & 255, 1, 1, 0x11, 0]), Buffer.alloc(20)]).toString('base64');
+const jpg = (w, h) => Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xc0, 0, 11, 8, h >> 8, h & 255, w >> 8, w & 255, 1, 1, 0x11, 0]), Buffer.alloc(20)]);
+const form = d => { const f = new FormData(); for (const [k, v] of Object.entries(d)) f.append(k, typeof v === 'string' ? v : new Blob([v])); return f; };
 const stores = { memory: async () => memory() };
 if (process.env.TEST_DATABASE_URL) stores.postgres = () => postgres(process.env.TEST_DATABASE_URL);
 
@@ -14,10 +15,10 @@ for (const [kind, make] of Object.entries(stores)) test('gallery rules: ' + kind
   const s = app(await make(), 'secret').listen(0); t.after(() => s.close());
   const base = 'http://127.0.0.1:' + s.address().port, admin = { authorization: 'Bearer secret' };
   const call = (p, o = {}) => fetch(base + p, o), feed = async () => (await (await call('/api/boards')).json()).boards;
-  const post = (d, ip = '1.1.1.1') => call('/api/boards', { method: 'POST', body: JSON.stringify(d), headers: { 'x-forwarded-for': ip } });
+  const post = (d, ip = '1.1.1.1') => call('/api/boards', { method: 'POST', body: form(d), headers: { 'x-forwarded-for': ip } });
   const good = { title: ' My\n2027 ', name: 'K', image: jpg(1400, 900), thumb: jpg(600, 380) };
 
-  assert.equal((await post({ ...good, image: Buffer.from('<svg onload=alert(1)>').toString('base64') })).status, 400);
+  assert.equal((await post({ ...good, image: Buffer.from('<svg onload=alert(1)>') })).status, 400);
   assert.equal((await post({ ...good, image: jpg(9000, 9000) })).status, 400);
   const r = await post(good); assert.equal(r.status, 201); const { id, token } = await r.json();
   const [b] = await feed(); assert.equal(b?.id, id, 'a new board goes straight up'); assert.equal(b.title, 'My 2027'); assert.equal(b.w, 1400); assert.ok(!('token' in b));

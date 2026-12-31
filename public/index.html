@@ -15,7 +15,7 @@ button:hover,.go:hover{border-color:var(--mute)}.hot{background:var(--act);borde
 :focus-visible{outline:2px solid #fff;outline-offset:3px}[hidden]{display:none!important}
 html{overflow-x:hidden;overflow-x:clip}
 /* everything on one middle line: the question, the way in, then the shared boards. Clippings lie around the question */
-header{position:relative;flex:1 0 auto;overflow:clip visible;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;padding:clamp(20px,2.6vw,44px) max(4vw,16px)}header.wait{visibility:hidden}.full header{overflow:clip}
+header{position:relative;flex:1 0 auto;overflow:clip visible;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;padding:clamp(20px,2.6vw,44px) max(4vw,16px)}header.wait{visibility:hidden}
 #lead{position:relative;z-index:1;display:grid;justify-items:center;text-align:center}main{position:relative;z-index:1}
 h1{font-family:'Bodoni Moda','Bodoni 72',Didot,serif;font-weight:500;margin:0;font-size:clamp(52px,min(8.3vw,16.5vh),168px);line-height:1.08;letter-spacing:-.015em;max-width:6.2em;text-wrap:balance}
 #make{margin-top:clamp(28px,5.4vh,60px);font-size:clamp(20px,1.7vw,26px);min-height:clamp(60px,5vw,76px);padding:0 clamp(38px,3.4vw,56px);border-radius:8px}
@@ -50,20 +50,20 @@ dialog[open]{display:flex;flex-direction:column}
 <script src="scraps.js"></script>
 <script src="magazine.js"></script>
 <script>{
-const $=i=>document.getElementById(i),all=[],row=$('wall');let busy=false,cur=null;const WALL=window.studio?.server!==false; // is there a gallery here?
+const $=i=>document.getElementById(i),all=[],row=$('wall');let busy=false,cur=null;const AT=window.studio?.at||''; // where the gallery is
 const mine=()=>{try{return JSON.parse(localStorage.vbMine||'{}')}catch(e){return{}}};
 function add(b){const el=document.createElement('figure'),k=document.createElement('button'),i=new Image,c=document.createElement('figcaption'),t=document.createElement('b');el.className='card';el.dataset.r=b.w/b.h;el.dataset.b=b.id;
-  i.alt='';i.draggable=false;i.src='/thumb/'+b.id;k.append(i);k.setAttribute('aria-label','Open '+b.title+(b.name?' by '+b.name:''));k.onclick=()=>show(b);t.textContent=b.title;c.append(t);if(b.name)c.append(' by '+b.name);el.append(k,c);row.append(el);all.push({b,el})}
+  i.alt='';i.draggable=false;i.src=AT+'/thumb/'+b.id;k.append(i);k.setAttribute('aria-label','Open '+b.title+(b.name?' by '+b.name:''));k.onclick=()=>show(b);t.textContent=b.title;c.append(t);if(b.name)c.append(' by '+b.name);el.append(k,c);row.append(el);all.push({b,el})}
 // the newest boards, up to about a hundred of them
 async function load(){if(busy)return;busy=true;let next=null;
-  try{do{const r=await fetch('/api/boards'+(next?'?after='+next:''));if(!r.ok)throw 0;const d=await r.json();d.boards.forEach(add);next=d.next;fill()}while(next&&all.length<96)}
+  try{do{const r=await fetch(AT+'/api/boards'+(next?'?after='+next:''));if(!r.ok)throw 0;const d=await r.json();d.boards.forEach(add);next=d.next;fill()}while(next&&all.length<96)}
   catch(e){fill(!all.length)}busy=false}
-const fill=(lost=false)=>{$('none').hidden=!lost;row.hidden=!all.length&&(lost||!WALL);document.body.classList.toggle('full',row.hidden&&!lost);glide()};
-function show(b){cur=b;const i=$('pic').firstChild;i.src='/board/'+b.id;i.alt=b.title;$('who').textContent=b.title+(b.name?' by '+b.name:'');$('gone').hidden=!mine()[b.id];$('gone').textContent='Remove my board';$('flag').disabled=false;$('flag').textContent='Report';$('big').showModal()}
+const fill=(lost=false)=>{$('none').hidden=!lost;row.hidden=!all.length&&lost;glide()};
+function show(b){cur=b;const i=$('pic').firstChild;i.src=AT+'/board/'+b.id;i.alt=b.title;$('who').textContent=b.title+(b.name?' by '+b.name:'');$('gone').hidden=!mine()[b.id];$('gone').textContent='Remove my board';$('flag').disabled=false;$('flag').textContent='Report';$('big').showModal()}
 $('shut').onclick=()=>$('big').close();$('pic').onclick=e=>{if(e.target===$('pic'))$('big').close()};
-$('flag').onclick=async()=>{$('flag').disabled=true;try{const r=await fetch(`/api/boards/${cur.id}/report`,{method:'POST'});if(!r.ok)throw 0;$('flag').textContent='Reported. Thank you'}catch(e){$('flag').disabled=false;$('flag').textContent='Try again'}};
+$('flag').onclick=async()=>{$('flag').disabled=true;try{const r=await fetch(AT+`/api/boards/${cur.id}/report`,{method:'POST'});if(!r.ok)throw 0;$('flag').textContent='Reported. Thank you'}catch(e){$('flag').disabled=false;$('flag').textContent='Try again'}};
 $('gone').onclick=async()=>{const g=$('gone');if(g.textContent!=='Remove for good?'){g.textContent='Remove for good?';return}
-  const m=mine(),r=await fetch('/api/boards/'+cur.id,{method:'DELETE',headers:{'x-board-token':m[cur.id]}}).catch(()=>null);if(!r?.ok){g.textContent='Could not remove. Try again';return}
+  const m=mine(),r=await fetch(AT+'/api/boards/'+cur.id,{method:'DELETE',headers:{'x-board-token':m[cur.id]}}).catch(()=>null);if(!r?.ok){g.textContent='Could not remove. Try again';return}
   delete m[cur.id];try{localStorage.vbMine=JSON.stringify(m)}catch(e){}const k=all.findIndex(x=>x.b.id===cur.id);all[k].el.remove();all.splice(k,1);$('big').close();fill()};
 /* boards that fit line up from the left, with the word Gallery after them. Too many for the row drift past, each of them once: pointing at the row, holding it or tabbing into it stops it; a swipe moves it */
 const calm=matchMedia('(prefers-reduced-motion:reduce)'),PACE=28; // pixels a second
@@ -99,7 +99,7 @@ const FEW=[
   ['clip','Swim first, talk later / The summer issue / frame',34599,6,8,76,25],['art','gibbous',23456,-12,79.5,84,17],['clip','The art of showing up overdressed / Our readers write / volvo',81193,-5,91,79,36],
   ['art','vfyellow',23456,9,18,84,16,51,32,18]];
 let strewn=false;function strew(){if(strewn)return;strewn=true;FEW.forEach(([look,text,shape,turn,x,y,w,px,py,pw],n)=>drawScrap({look,text,shape}).then(c=>{const i=new Image;i.alt='';i.src=c.toDataURL();if(!px)i.className='wide';i.style.cssText=`--x:${x};--y:${y};--w:${w};--px:${px};--py:${py};--pw:${pw};rotate:${turn}deg;z-index:${n}`;$('strewn').append(i)}).catch(()=>{}))}
-const first=WALL?load():fill();
+const first=load();
 // the way to the visitor's own boards, once there are any
 async function own(){const had=(await window.studio?.boards().catch(()=>null)||[]).length>0;$('boards').hidden=!had;await Promise.race([first,new Promise(r=>setTimeout(r,900))]);document.querySelector('header').className='';strew()}
 own();addEventListener('pageshow',e=>{if(e.persisted)own()});addEventListener('focus',own);

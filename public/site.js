@@ -19,8 +19,8 @@ if (!window.claude && window.top === window.self) {
   };
   // Which board this page is about: /studio?b=<id>, /studio?new for a fresh one, or plain /studio for the last one opened.
   // The first board is '' and has no prefix, because it was saved before there could be several.
-  // GitHub Pages only serves files: no gallery there, and picture search goes straight to Openverse
-  const SERVER = !location.hostname.endsWith('.github.io');
+  // GitHub Pages only serves files, so there the gallery is on Cloudflare (gallery/worker.js) and picture search goes straight to Openverse
+  const AT = location.hostname.endsWith('.github.io') ? 'https://gallery.vision-board-gallery.workers.dev' : '';
   const PAGE = /\/studio(\.html)?$/.test(location.pathname), ask = new URLSearchParams(location.search), keep = f => { try { return f(); } catch (e) { return null; } };
   const now = ask.has('new') ? Date.now().toString(36) + Math.random().toString(36).slice(2, 8) : ask.has('b') ? ask.get('b').replace(/[^a-z0-9]/g, '') : keep(() => localStorage.vbBoard) || '';
   if (PAGE) { keep(() => { localStorage.vbBoard = now; }); if (ask.has('new')) history.replaceState(null, '', '?b=' + now); }
@@ -80,13 +80,13 @@ if (!window.claude && window.top === window.self) {
     }
   };
   window.claude = { use: async n => (n === 'db' ? await open().then(() => db, () => null) : n === 'assets' ? await open().then(() => assets, () => null) : n === 'downloads' ? downloads : null) };
-  const b64 = async blob => { const u = new Uint8Array(await blob.arrayBuffer()); let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode(...u.subarray(i, i + 8192)); return btoa(s); };
   window.studio = {
     canSend,
-    server: SERVER,
-    gallery: async () => SERVER && fetch('/healthz').then(r => r.ok, () => false),
+    at: AT,
+    gallery: async () => fetch(AT + '/healthz').then(r => r.ok, () => false),
     async share({ title, name, image, thumb }) {
-      const r = await fetch('/api/boards', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ title, name, image: await b64(image), thumb: await b64(thumb) }) })
+      const form = new FormData(); for (const [k, v] of Object.entries({ title, name: name || '', image, thumb })) form.append(k, v);
+      const r = await fetch(AT + '/api/boards', { method: 'POST', body: form })
         .catch(() => { throw new Error('Could not reach the gallery. Check your connection and try again.'); });
       const d = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(d.error || 'That did not send. Try again.');
@@ -138,7 +138,7 @@ if (!window.claude && window.top === window.self) {
       const query = String(new URLSearchParams(params)), key = 'vbFind:' + query, DAY = 86400e3;
       const old = keep(() => JSON.parse(localStorage.getItem(key))); if (old && Date.now() - old.at < 3 * DAY) return old.d;
       // the site's own key first; without one, or if it is stuck, this browser asks Openverse itself
-      let r = SERVER ? await fetch('/api/search?' + query).catch(() => null) : null;
+      let r = AT ? null : await fetch('/api/search?' + query).catch(() => null);
       if (!r?.ok) r = await fetch('https://api.openverse.org/v1/images/?page_size=20&mature=false&' + query);
       if (r.status === 429) {
         const wait = +(await r.text()).match(/available in (\d+) second/)?.[1] || 86400;

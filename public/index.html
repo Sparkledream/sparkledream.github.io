@@ -14,6 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Bagel+Fat+One&family=Tenor+Sans&family=Cormorant+Garamond:wght@500;600&family=UnifrakturMaguntia&family=Syne:wght@600;800&family=Instrument+Sans:wdth,wght@75..100,400..600&family=Abril+Fatface&family=Anton&family=Caprasimo&family=Permanent+Marker&family=Playfair+Display:ital,wght@1,600&family=Reenie+Beanie&family=Special+Elite&family=Shrikhand&family=Bowlby+One&display=swap">
+<script>try{sessionStorage.vbIn=1}catch(e){}</script>
 <style>
 :root{color-scheme:dark;--bar:#1d2321;--ink:#eeede7;--mute:#b3bab5;--act:#eeede7;--on:#1d2321;--rule:#eeede73d}
 *{box-sizing:border-box;min-width:0}
@@ -34,7 +35,11 @@ h1{font-family:'Bodoni Moda','Bodoni 72',Didot,serif;font-weight:500;margin:0;fo
 #strewn{position:absolute;isolation:isolate;z-index:0;inset:0;container-type:size;pointer-events:none}#strewn img{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);translate:-50% -50%;width:calc(var(--w)*.35cqw + var(--w)*.35cqh);filter:drop-shadow(0 1px 1px #0008) drop-shadow(0 10px 16px #0009)}
 /* on a phone, or a tablet held upright, most of them lie above the question */
 @media(min-width:761px) and (min-aspect-ratio:1/1){header{padding-top:calc(clamp(20px,2.6vw,44px) + 5vh)}}
-@media(max-width:760px),(max-aspect-ratio:1/1){header{align-content:end;padding-bottom:18px}h1{font-size:clamp(50px,min(15.500vw,10vh),120px)}#wall{height:calc(clamp(112px,20vh,200px) + var(--name))}#make{min-width:min(62vw,340px);justify-content:center;border-radius:10px}#strewn img{left:calc(var(--px)*1%);top:calc(var(--py)*1%);width:calc(var(--pw)*.5cqw + var(--pw)*.5cqh)}#strewn .wide{display:none}}@media(max-width:760px) and (max-height:600px),(min-width:761px) and (max-aspect-ratio:1/1){#strewn .low{display:none}}
+@media(max-width:760px),(max-aspect-ratio:1/1){header{align-content:end;padding-bottom:18px}h1{font-size:clamp(50px,min(15.500vw,10vh),120px)}#wall{height:calc(clamp(112px,20vh,200px) + var(--name))}#make{min-width:min(62vw,340px);justify-content:center;border-radius:10px}#strewn img{left:calc(var(--px)*1%);top:calc(var(--py)*1%);width:calc(var(--pw)*.5cqw + var(--pw)*.5cqh)}#strewn .wide{display:none}}
+@media(max-width:760px){header{padding-bottom:clamp(20px,6vh,52px)}h1{font-size:clamp(40px,min(13vw,8.4vh),84px);line-height:1.1}#make{margin-top:clamp(22px,3.8vh,34px);min-width:0;min-height:54px;padding:0 34px;font-size:18px}#boards{font-size:16px}
+#strewn img{left:calc(var(--qx)*1%);top:calc(var(--qy)*1%);width:calc(var(--qw)*.5cqw + var(--qw)*.5cqh)}#strewn .more{display:none}}
+/* a phone on its side: the question on one line, a clipping in each corner */
+@media(min-width:501px) and (max-height:500px){header{padding-top:20px;padding-bottom:14px}h1{font-size:clamp(34px,5.6vw,52px);max-width:none}#make{margin-top:18px;min-height:48px;padding:0 30px;font-size:17px}#strewn img:not(.corner){display:none}}
 @media(min-width:761px) and (max-aspect-ratio:1/1){header{padding-bottom:13vh}}
 /* the gallery: a slim row along the bottom of the screen. Boards line up from the left with the word Gallery after them, until there are enough to fill the row */
 #tag{flex:none;margin:0 0 var(--name) 14px;order:1;width:max-content;align-self:center;font:500 clamp(32px,4.6vw,84px)/1 'Bodoni Moda','Bodoni 72',Didot,serif;letter-spacing:-.015em}#tag:first-child:last-child{margin-left:0}
@@ -100,15 +105,15 @@ let pkT,pkAt=null;function peek(i){clearTimeout(pkT);const k=$('peek'),r=(i||pkA
     k.firstChild.src=i.src;k.style.width=w+'px';k.style.height=h+'px';k.style.transform=`translate(${x}px,${y}px) scale(1)`;k.classList.add('on');pkAt=i},pkAt?0:90)}
 row.addEventListener('pointerover',e=>{if(e.pointerType==='mouse'&&!e.buttons)peek(e.target.closest('.card button')?.firstChild)});for(const n of ['pointerleave','pointerdown','wheel'])row.addEventListener(n,()=>peek(null),{passive:true});addEventListener('scroll',()=>peek(null),{passive:true});
 $('big').addEventListener('close',()=>setTimeout(hold));calm.addEventListener('change',glide);
-// The clippings around the title: real ones, always the same, from the bottom up
+// The clippings around the title: real ones, always the same, from the bottom up. Where each lies: on a computer, then on a tablet held upright, then on a phone
 const FEW=[
   ['art','wheel',13579,0,48,-5,20],['poster','Live in the future, then build what’s missing. / Paul Graham',11021,6,36,2,22],['art','starry',66072,-7,20,1,30],
-  ['art','swan',86156,-6,81,1,27],['art','meccano',60321,9,71.5,0,21,99,38,24],
+  ['art','swan',86156,-6,81,1,27],['art','meccano',60321,9,71.5,0,21],
   ['art','peacock',23456,-6,5,55,28],['art','tangerines',11021,8,96,54,27],
-  ['clip','Sleep under something enormous / First person / balloons',88266,-8,8,24,36,14,17,43],['art','vfmoon',31777,5,91,24,37,87,16,42],['art','uncertain',52013,-4,61,5,27,51,9,39],['art','pearl',13579,-8,17.5,51,16,30,37,15],
-  ['clip','Swim first, talk later / The summer issue / frame',34599,6,8,76,25],['art','gibbous',23456,-12,79.5,84,17],['clip','The art of showing up overdressed / Our readers write / volvo',81193,-5,91,79,36,2,42,26],
+  ['clip','Sleep under something enormous / First person / balloons',88266,-8,8,24,36,14,17,43,13,17,31],['art','vfmoon',31777,5,91,24,37,87,16,42,88,24,30],['art','uncertain',52013,-4,61,5,27,51,9,39,57,7,27],['art','pearl',13579,-8,17.5,51,16],
+  ['clip','Swim first, talk later / The summer issue / frame',34599,6,8,76,25],['art','gibbous',23456,-12,79.5,84,17],['clip','The art of showing up overdressed / Our readers write / volvo',81193,-5,91,79,36],
   ['art','vfyellow',23456,9,18,84,16,53,29,19]];
-let strewn=false;function strew(){if(strewn)return;strewn=true;FEW.forEach(([look,text,shape,turn,x,y,w,px,py,pw],n)=>drawScrap({look,text,shape}).then(c=>{const i=new Image;i.alt='';i.src=c.toDataURL();i.className=!px?'wide':py>36?'low':'';i.style.cssText=`--x:${x};--y:${y};--w:${w};--px:${px};--py:${py};--pw:${pw};rotate:${turn}deg;z-index:${n}`;$('strewn').append(i)}).catch(()=>{}))}
+let strewn=false;function strew(){if(strewn)return;strewn=true;FEW.forEach(([look,text,shape,turn,x,y,w,px,py,pw,qx,qy,qw],n)=>drawScrap({look,text,shape}).then(c=>{const i=new Image;i.alt='';i.src=c.toDataURL();i.className=(!px?'wide':!qx?'more':'')+(look==='clip'||text==='vfmoon'?' corner':'');i.style.cssText=`--x:${x};--y:${y};--w:${w};--px:${px};--py:${py};--pw:${pw};--qx:${qx};--qy:${qy};--qw:${qw};rotate:${turn}deg;z-index:${n}`;$('strewn').append(i)}).catch(()=>{}))}
 const first=load();
 // the way to the visitor's own boards, once there are any
 async function own(){const had=(await Promise.race([window.studio?.boards().catch(()=>null),new Promise(r=>setTimeout(r,2500))])||[]).length>0;$('boards').hidden=!had;await Promise.race([first,new Promise(r=>setTimeout(r,900))]);document.querySelector('header').className='';strew()}

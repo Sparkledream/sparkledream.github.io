@@ -53,12 +53,23 @@ if (!window.claude && window.top === window.self) {
     },
     delete: id => run('blobs', 'readwrite', s => s.delete(id))
   };
+  // Where a saved board goes is up to the visitor: a computer asks for the folder and the name when its browser can,
+  // an iPhone or iPad opens its share sheet (Photos, Files, AirDrop), and anything else downloads it.
+  const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1), touch = matchMedia('(pointer:coarse)').matches;
+  const canSend = touch && !apple && !!navigator.canShare?.({ files: [new File(['x'], 'x.jpg', { type: 'image/jpeg' })] });
   const downloads = {
-    async save({ filename, data }) {
+    async save({ filename, data, send }) {
       const file = new File([data], filename, { type: data.type });
-      if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({ files: [file] })) {
-        try { await navigator.share({ files: [file] }); return { status: 'saved' }; }
+      if ((apple || send) && navigator.canShare?.({ files: [file] })) {
+        try { await navigator.share({ files: [file] }); return { status: 'sent' }; }
         catch (e) { if (e.name === 'AbortError') throw { code: 'declined' }; }
+      }
+      if (!touch && window.showSaveFilePicker) {
+        const pdf = data.type === 'application/pdf';
+        let to;
+        try { to = await showSaveFilePicker({ id: 'boards', suggestedName: filename, types: [{ description: pdf ? 'PDF' : 'Photo', accept: pdf ? { 'application/pdf': ['.pdf'] } : { 'image/jpeg': ['.jpg', '.jpeg'] } }] }); }
+        catch (e) { if (e.name === 'AbortError') throw { code: 'declined' }; }
+        if (to) { const w = await to.createWritable(); await w.write(file); await w.close(); return { status: 'saved', name: to.name }; }
       }
       const a = document.createElement('a');
       a.href = URL.createObjectURL(file);
@@ -71,6 +82,7 @@ if (!window.claude && window.top === window.self) {
   window.claude = { use: async n => (n === 'db' ? await open().then(() => db, () => null) : n === 'assets' ? await open().then(() => assets, () => null) : n === 'downloads' ? downloads : null) };
   const b64 = async blob => { const u = new Uint8Array(await blob.arrayBuffer()); let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode(...u.subarray(i, i + 8192)); return btoa(s); };
   window.studio = {
+    canSend,
     server: SERVER,
     gallery: async () => SERVER && fetch('/healthz').then(r => r.ok, () => false),
     async share({ title, name, image, thumb }) {

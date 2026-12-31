@@ -7,82 +7,101 @@
 <style>
 :root{color-scheme:dark;--bar:#1d2321;--ink:#eeede7;--mute:#b3bab5;--act:#eeede7;--on:#1d2321;--rule:#eeede73d}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#1d2321;color:var(--ink);font:16px/1.5 'Instrument Sans',system-ui,sans-serif;min-height:100vh}
+body{margin:0;background:#1d2321;color:var(--ink);font:16px/1.5 'Instrument Sans',system-ui,sans-serif;display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#1d232180,#1d232159 40%,#1d2321b3),url(room.jpg?v=2) center/cover}
 @media(max-aspect-ratio:3/4){body::before{background:linear-gradient(#1d232180,#1d232159 40%,#1d2321b3),url(tall.jpg?v=2) center/cover}}
 button,.go{font:500 15px/1 'Instrument Sans',system-ui,sans-serif;color:var(--ink);background:none;border:1px solid var(--rule);border-radius:6px;min-height:44px;padding:0 16px;cursor:pointer;transition:background .18s,border-color .18s;display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}
 button:hover,.go:hover{border-color:var(--mute)}.hot{background:var(--act);border-color:var(--act);color:var(--on)}.hot:hover{background:#fff;border-color:#fff}
 :focus-visible{outline:2px solid #fff;outline-offset:3px}[hidden]{display:none!important}
-header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px clamp(20px,5vw,80px);align-items:center;padding:clamp(24px,4vw,56px) max(4vw,16px) clamp(32px,5vw,72px)}header.wait{visibility:hidden}#lead{display:grid;gap:clamp(20px,2.6vw,34px);justify-items:start}
-header.back{display:block;padding-bottom:clamp(20px,2.4vw,32px)}.back #lead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}.back h1{font-size:clamp(34px,4vw,52px)}.back #strewn{display:none}
-#strewn{position:relative;aspect-ratio:1.24;pointer-events:none}#strewn img{position:absolute;translate:-50% -50%;filter:drop-shadow(0 1px 1px #0007) drop-shadow(0 12px 18px #0008)}
-@media(max-width:760px){header:not(.back){grid-template-columns:minmax(0,1fr)}#strewn{order:-1;margin:0 4%}}
-h1{font-family:'Instrument Sans',system-ui,sans-serif;font-stretch:80%;font-weight:500;letter-spacing:-.03em;font-size:clamp(42px,6.2vw,92px);line-height:.94;margin:0;max-width:8.5em;text-wrap:balance}
-#own{margin:0 max(4vw,16px) clamp(44px,6vw,80px)}#mine{display:flex;flex-wrap:wrap;gap:28px clamp(18px,2.4vw,34px);align-items:end}
-.own{margin:0;display:grid;gap:14px 12px;grid-template-columns:minmax(0,1fr) auto;align-items:center;max-width:100%}.own .see{grid-column:1/-1}.own h3{font-weight:500;font-size:17px;line-height:1.25;margin:0;overflow-wrap:anywhere}.own .go{min-height:36px;padding:0 13px}@media(pointer:coarse){.own .go{min-height:44px}}
-#wallname{margin:0 max(4vw,16px) 20px}
-#mine .see{padding:0;border:0;border-radius:1px;overflow:hidden;background:#e6e5df;box-shadow:0 2px 4px #0008,0 18px 34px #0009;max-width:100%;transition:scale .32s cubic-bezier(.23,1,.32,1)}.see img{display:block;max-width:100%;max-height:min(46vh,380px)}
-h2{font-family:'Instrument Sans',system-ui,sans-serif;font-stretch:80%;font-weight:500;letter-spacing:-.03em;letter-spacing:-.02em;font-size:clamp(24px,2.6vw,32px);line-height:1.05;margin:0;overflow-wrap:anywhere}#own p{margin:26px 0 0;max-width:44em;font-size:14px;color:var(--mute)}
-#wall{position:relative;margin:0 max(4vw,16px)}
-.card{position:absolute;margin:0;z-index:0;transition:z-index 0s .32s}
-.card button{display:block;width:100%;padding:0;border:0;border-radius:1px;overflow:hidden;background:#e6e5df;box-shadow:0 2px 4px #0008,0 18px 34px #0009;transition:scale .32s cubic-bezier(.23,1,.32,1),box-shadow .32s;transform-origin:50% 100%}
-.card:has(button:focus-visible){z-index:2;transition-delay:0s}.card button:focus-visible{scale:1.14}
-@media(hover:hover) and (pointer:fine){.card:has(button:hover){z-index:2;transition-delay:0s}.card button:hover{scale:1.14;box-shadow:0 4px 8px #0008,0 34px 70px #000c}.see:hover{scale:1.03}}
-.card img{display:block;width:100%;height:100%}
-figcaption{padding:10px 2px 0;font-size:14px;line-height:1.35;color:var(--mute);text-shadow:0 1px 4px #000;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}figcaption b{color:var(--ink);font-weight:600}
-#none{padding:0 max(4vw,16px) 60px;margin:0;color:var(--mute)}
-#more{display:flex;justify-content:center;padding:36px 16px 72px}
+html{overflow-x:hidden;overflow-x:clip}
+/* everything on one middle line: the question, the way in, then the shared boards. Clippings lie around the question */
+header{position:relative;flex:1 0 auto;overflow:clip visible;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;padding:clamp(20px,2.6vw,44px) max(4vw,16px)}header.wait{visibility:hidden}.full header{overflow:clip}
+#lead{position:relative;z-index:1;display:grid;justify-items:center;text-align:center}main{position:relative;z-index:1}
+h1{font-family:'Bodoni Moda','Bodoni 72',Didot,serif;font-weight:500;margin:0;font-size:clamp(52px,min(8.3vw,16.5vh),168px);line-height:1.08;letter-spacing:-.015em;max-width:6.2em;text-wrap:balance}
+#make{margin-top:clamp(28px,5.4vh,60px);font-size:clamp(20px,1.7vw,26px);min-height:clamp(60px,5vw,76px);padding:0 clamp(38px,3.4vw,56px);border-radius:8px}
+#make:hover,#make:active{background:#f9e6a0;border-color:#f9e6a0}
+#boards{margin-top:6px;border:0;font-size:17px;color:var(--ink)}#boards:hover{text-decoration:underline;text-underline-offset:5px}
+#strewn{position:absolute;isolation:isolate;z-index:0;inset:0;container-type:size;pointer-events:none}#strewn img{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);translate:-50% -50%;width:calc(var(--w)*.35cqw + var(--w)*.35cqh);filter:drop-shadow(0 1px 1px #0008) drop-shadow(0 10px 16px #0009)}
+/* on a phone, or a tablet held upright, most of them lie above the question */
+@media(min-width:761px) and (min-aspect-ratio:1/1){header{padding-top:calc(clamp(20px,2.6vw,44px) + 5vh)}}
+@media(max-width:760px),(max-aspect-ratio:1/1){header{align-content:end;padding-bottom:18px}h1{font-size:clamp(50px,min(15vw,9.4vh),120px)}#strewn img{left:calc(var(--px)*1%);top:calc(var(--py)*1%);width:calc(var(--pw)*.5cqw + var(--pw)*.5cqh)}#strewn .wide{display:none}}
+@media(min-width:761px) and (max-aspect-ratio:1/1){header{padding-bottom:13vh}}
+/* the gallery: a slim row along the bottom of the screen. Boards line up from the left with the word Gallery after them, until there are enough to fill the row */
+#tag{flex:none;margin:0 0 var(--name) 14px;order:1;width:max-content;align-self:center;font:500 clamp(32px,4.6vw,84px)/1 'Bodoni Moda','Bodoni 72',Didot,serif;letter-spacing:-.015em}#tag:first-child:last-child{margin-left:0}
+#wall{--name:42px;position:relative;height:calc(clamp(96px,17.5vh,176px) + var(--name));margin-bottom:clamp(4px,1vh,12px);overflow:hidden;overflow:clip visible;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.card{position:absolute;left:0;bottom:0;margin:0}#wall.still{display:flex;gap:28px;align-items:end;overflow:auto hidden;padding:0 max(2vw,16px)}#wall.fits{overflow:visible}.still .card{position:static;flex:none}
+.card button{display:block;min-height:0;padding:0;border:0;border-radius:1px;overflow:hidden;background:#e6e5df;box-shadow:0 1px 3px #0008,0 10px 22px #0008}.card img{display:block;width:100%;height:100%}
+figcaption{font-size:14px;line-height:var(--name);color:var(--mute);text-shadow:0 1px 4px #000;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}figcaption b{color:var(--ink);font-weight:500}
+#peek{position:fixed;left:0;top:0;z-index:5;pointer-events:none;transform-origin:0 0;border-radius:2px;overflow:hidden;background:#e6e5df;box-shadow:0 4px 10px #0006,0 24px 60px #000b;opacity:0;visibility:hidden;transition:transform .32s cubic-bezier(.22,1,.36,1),width .32s cubic-bezier(.22,1,.36,1),height .32s cubic-bezier(.22,1,.36,1),opacity .2s,visibility 0s .32s}#peek.on{opacity:1;visibility:visible;transition-delay:0s}#peek.now{transition:none}#peek img{display:block;width:100%;height:100%;object-fit:cover}
+#none{padding:0 16px 22px;margin:0;text-align:center;color:var(--mute)}#none button{margin-left:12px;color:var(--ink)}
 dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#121615f5;color:var(--ink)}
 dialog[open]{display:flex;flex-direction:column}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;background:var(--bar)}.bar p{margin:0;flex:1 1 180px;overflow-wrap:anywhere}
 #pic{flex:1;min-height:0;padding:16px;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center}#pic img{max-width:100%;max-height:100%;box-shadow:0 24px 60px #000}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}.card button,.see{scale:1!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header class="wait"><div id="lead"><h1>Make a vision board from a pile of magazines</h1><a class="go hot" id="make" href="studio?new">Make a board</a></div><div id="strewn" aria-hidden="true"></div></header>
-<main><section id="own" aria-label="Your boards" hidden><div id="mine"></div><p></p></section>
-<h2 id="wallname">Gallery</h2>
-<p id="none" role="status">Opening the gallery…</p><div id="wall"></div><div id="more"><button hidden>Show more</button></div></main>
-<dialog id="big" aria-label="Vision board"><div class="bar"><button id="shut">Close</button><p id="who"></p><a class="go hot" id="work" href="studio" hidden>Edit board</a><button id="flag">Report</button><button id="toss" hidden>Delete board</button><button id="gone" hidden>Remove my board</button></div><div id="pic"><img alt=""></div></dialog>
+<header class="wait"><div id="lead"><h1>What do you dream of?</h1><a class="go hot" id="make" href="studio?new">Make a Board</a><a class="go" id="boards" href="boards" hidden>My boards</a></div><div id="strewn" aria-hidden="true"></div></header>
+<main aria-label="Shared boards"><p id="none" role="status" hidden>The gallery could not be loaded.<button>Try again</button></p><div id="wall" hidden><h2 id="tag">Gallery</h2></div></main>
+<div id="peek" aria-hidden="true"><img alt=""></div>
+<dialog id="big" aria-label="Vision board"><div class="bar"><button id="shut">Close</button><p id="who"></p><button id="flag">Report</button><button id="gone" hidden>Remove my board</button></div><div id="pic"><img alt=""></div></dialog>
 <script src="light.js"></script>
 <script src="site.js"></script>
 <script src="draw.js"></script>
 <script src="scraps.js"></script>
 <script src="magazine.js"></script>
 <script>{
-const $=i=>document.getElementById(i),all=[],wall=$('wall'),more=$('more').firstChild;let next=null,busy=false,cur=null;const WALL=window.studio?.server!==false; // is there a gallery here?
+const $=i=>document.getElementById(i),all=[],row=$('wall');let busy=false,cur=null;const WALL=window.studio?.server!==false; // is there a gallery here?
 const mine=()=>{try{return JSON.parse(localStorage.vbMine||'{}')}catch(e){return{}}};
-function lay(){const W=wall.clientWidth,g=W<520?14:26,n=Math.max(2,Math.min(5,Math.round(W/300))),w=(W-g*(n-1))/n,H=Array(n).fill(0);
-  for(const {b,el} of all){const c=H.indexOf(Math.min(...H)),h=w*b.h/b.w;el.style.cssText=`left:${c*(w+g)}px;top:${H[c]}px;width:${w}px`;el.firstChild.style.height=h+'px';H[c]+=h+34+g}
-  wall.style.height=Math.max(...H)+'px'}
-function add(b){const el=document.createElement('figure'),k=document.createElement('button'),i=new Image,c=document.createElement('figcaption'),t=document.createElement('b');el.className='card';
-  i.loading='lazy';i.alt=b.title;i.src='/thumb/'+b.id;k.append(i);k.setAttribute('aria-label','Open '+b.title);k.onclick=()=>show(b);t.textContent=b.title;c.append(t);if(b.name)c.append(' by '+b.name);el.append(k,c);wall.append(el);all.push({b,el})}
-async function load(){if(busy)return;busy=true;more.disabled=true;
-  try{const r=await fetch('/api/boards'+(next?'?after='+next:''));if(!r.ok)throw 0;const d=await r.json();d.boards.forEach(add);next=d.next;lay();more.hidden=!next;more.textContent='Show more';$('none').hidden=all.length>0;if(!all.length)$('none').textContent='No one has shared a board yet. When you share one, it appears here.'}
-  catch(e){$('none').hidden=all.length>0;$('none').textContent='The gallery could not be loaded.';more.hidden=false;more.textContent='Try again'}
-  busy=false;more.disabled=false}
-function show(b){cur=b;const i=$('pic').firstChild;i.src=b.src||'/board/'+b.id;$('work').hidden=$('toss').hidden=!b.src;$('work').href='studio?b='+(b.own??'');$('toss').textContent='Delete board';$('flag').hidden=!!b.src;i.alt=b.title;$('who').textContent=b.title+(b.name?' by '+b.name:'');$('gone').hidden=!mine()[b.id];$('gone').textContent='Remove my board';$('flag').disabled=false;$('flag').textContent='Report';$('big').showModal()}
+function add(b){const el=document.createElement('figure'),k=document.createElement('button'),i=new Image,c=document.createElement('figcaption'),t=document.createElement('b');el.className='card';el.dataset.r=b.w/b.h;el.dataset.b=b.id;
+  i.alt='';i.draggable=false;i.src='/thumb/'+b.id;k.append(i);k.setAttribute('aria-label','Open '+b.title+(b.name?' by '+b.name:''));k.onclick=()=>show(b);t.textContent=b.title;c.append(t);if(b.name)c.append(' by '+b.name);el.append(k,c);row.append(el);all.push({b,el})}
+// the newest boards, up to about a hundred of them
+async function load(){if(busy)return;busy=true;let next=null;
+  try{do{const r=await fetch('/api/boards'+(next?'?after='+next:''));if(!r.ok)throw 0;const d=await r.json();d.boards.forEach(add);next=d.next;fill()}while(next&&all.length<96)}
+  catch(e){fill(!all.length)}busy=false}
+const fill=(lost=false)=>{$('none').hidden=!lost;row.hidden=!all.length&&(lost||!WALL);document.body.classList.toggle('full',row.hidden&&!lost);glide()};
+function show(b){cur=b;const i=$('pic').firstChild;i.src='/board/'+b.id;i.alt=b.title;$('who').textContent=b.title+(b.name?' by '+b.name:'');$('gone').hidden=!mine()[b.id];$('gone').textContent='Remove my board';$('flag').disabled=false;$('flag').textContent='Report';$('big').showModal()}
 $('shut').onclick=()=>$('big').close();$('pic').onclick=e=>{if(e.target===$('pic'))$('big').close()};
 $('flag').onclick=async()=>{$('flag').disabled=true;try{const r=await fetch(`/api/boards/${cur.id}/report`,{method:'POST'});if(!r.ok)throw 0;$('flag').textContent='Reported. Thank you'}catch(e){$('flag').disabled=false;$('flag').textContent='Try again'}};
 $('gone').onclick=async()=>{const g=$('gone');if(g.textContent!=='Remove for good?'){g.textContent='Remove for good?';return}
   const m=mine(),r=await fetch('/api/boards/'+cur.id,{method:'DELETE',headers:{'x-board-token':m[cur.id]}}).catch(()=>null);if(!r?.ok){g.textContent='Could not remove. Try again';return}
-  delete m[cur.id];try{localStorage.vbMine=JSON.stringify(m)}catch(e){}const k=all.findIndex(x=>x.b.id===cur.id);all[k].el.remove();all.splice(k,1);$('big').close();lay();drawn='';own()};
-/* the visitor's own boards, drawn from what the studio saved in this browser */
-let drawn='';const cards=new Map(),nameOf=b=>b.title||(b.id?'Untitled board':'My 2027');
-const art=async p=>p.kind==='word'?drawWord(p):p.kind==='tape'?drawTape(p.tape):p.kind==='scrap'?drawScrap(p):loadImg(URL.createObjectURL(await studio.blob(p.asset)));
-const photo=async(b,long)=>{const {c,miss}=await paint(b,b.pieces,art,long);return{miss,src:URL.createObjectURL(await toBlob(c,'image/jpeg',.9))}};
-async function own(){const list=await window.studio?.boards().catch(()=>null)||[],now=JSON.stringify(list)+Object.keys(mine()).length;if(now===drawn)return;drawn=now;const had=list.length>0,H=document.querySelector('header');$('own').hidden=!had;H.className=had?'back':'';H.querySelector('h1').textContent=had?'Your boards':'Make a vision board from a pile of magazines';$('make').textContent=had?'New board':'Make a board';if(!had)strew();
-  $('own').querySelector('p').textContent=Object.keys(mine()).length?'Saved in this browser only. The gallery has copies of the boards you shared, and later changes do not reach them.':(WALL?'Saved in this browser only. Nobody else can see them unless you share them.':'Saved in this browser only. To share a board, save it as a photo and send it.');
-  for(const [id,c] of cards)if(!list.some(b=>b.id===id)){c.el.remove();cards.delete(id)}
-  for(const b of list){let c=cards.get(b.id);if(!c){const el=document.createElement('figure'),k=document.createElement('button'),h=document.createElement('h3'),a=document.createElement('a');el.className='own';k.className='see';k.append(new Image);k.firstChild.alt='';a.className='go';a.textContent='Edit';a.setAttribute('aria-label','Edit '+nameOf(b));a.href='studio?b='+b.id;el.append(k,h,a);cards.set(b.id,c={el,k,h})}
-    c.h.textContent=nameOf(b);c.k.setAttribute('aria-label','See '+nameOf(b));c.k.onclick=async()=>{const {src}=await photo(b,2000);show({title:nameOf(b),src,own:b.id})};$('mine').append(c.el)}
-  for(const b of list){const c=cards.get(b.id),as=JSON.stringify(b);if(!c||c.as===as)continue;const {src,miss}=await photo(b,900);if(now!==drawn)return URL.revokeObjectURL(src);c.as=as;URL.revokeObjectURL(c.k.firstChild.src);c.k.firstChild.src=src;c.k.title=miss?'Some of its pictures ('+miss+') could not be opened.':''}}
-$('toss').onclick=async()=>{const t=$('toss');if(t.textContent!=='Delete for good?'){t.textContent='Delete for good?';return}try{await studio.remove(cur.own);$('big').close();own()}catch(e){t.textContent='Could not delete. Try again'}};
-// For someone new, a few real clippings from the pile, always the same ones
-const FEW=[ // look, words or picture, cut, then where: across, down, width, turn
-  ['art','vfnight',27450,72,34,40,5],['clip','Sleep under something enormous / First person / balloons',88266,23,28,38,-7],['art','vfmoon',21985,50,40,21,9],
-  ['clip','The art of showing up overdressed / Our readers write / volvo',81193,70,77,44,-4],['clip','Swim first, talk later / The summer issue / frame',34599,20,72,29,4],['snip','slowly',18698,40,93,25,-9]];
-let strewn=false;function strew(){if(strewn)return;strewn=true;for(const [look,text,shape,x,y,w,r] of FEW)drawScrap({look,text,shape}).then(c=>{const i=new Image;i.alt='';i.src=c.toDataURL();i.style.cssText=`left:${x}%;top:${y}%;width:${w}%;rotate:${r}deg;z-index:${FEW.findIndex(f=>f[2]===shape)}`;$('strewn').append(i)}).catch(()=>{})}
+  delete m[cur.id];try{localStorage.vbMine=JSON.stringify(m)}catch(e){}const k=all.findIndex(x=>x.b.id===cur.id);all[k].el.remove();all.splice(k,1);$('big').close();fill()};
+/* boards that fit line up from the left, with the word Gallery after them. Too many for the row drift past, each of them once: pointing at the row, holding it or tabbing into it stops it; a swipe moves it */
+const calm=matchMedia('(prefers-reduced-motion:reduce)'),PACE=28; // pixels a second
+let drift=[],laid='',bare=false,over=false,grab=null,swiped=false,coast=0;
+function glide(){const W=row.clientWidth,els=[...row.querySelectorAll('.card')],tag=$('tag');if(!W)return;tag.hidden=false;const word=tag.offsetWidth+14,tall=row.clientHeight-42,key=[W,tall,word,calm.matches,...els.map(e=>e.dataset.b+e.dataset.r)].join();if(key===laid){tag.hidden=bare;return}laid=key;
+  drift.forEach(a=>a.cancel());drift=[];
+  const w=els.map(e=>{const r=+e.dataset.r,h=Math.min(tall,340/r),v=Math.max(120,h*r);e.firstChild.style.cssText=`width:${h*r}px;height:${h}px`;e.style.width=v+'px';return v}),gap=28,big=Math.max(...w)+gap,sum=w.reduce((a,b)=>a+b+gap,0),from=Math.max(16,W*.02),roomy=sum+word<=W-from*2,fits=roomy||els.length===1;bare=!roomy;
+  tag.hidden=bare;row.classList.toggle('fits',fits);row.classList.toggle('still',fits||calm.matches);if(fits||calm.matches)return;
+  const L=Math.max(sum,W+big),spare=(L-sum)/els.length;let x=spare/2||from;
+  els.forEach((e,i)=>{const a=e.animate([{transform:`translateX(${L-big}px)`},{transform:`translateX(${-big}px)`}],{duration:L/PACE*1e3,iterations:Infinity});a.currentTime=(L*1000+L-big-x)/PACE*1e3;drift.push(a);x+=w[i]+gap+spare});hold()}
+const push=dx=>drift.forEach(a=>{a.currentTime-=dx/PACE*1e3}),hold=()=>{const still=over||grab||$('big').open||row.querySelector(':focus-visible');drift.forEach(a=>still?a.pause():a.play())};
+row.onpointerenter=e=>{if(e.pointerType==='mouse'){over=true;hold()}};row.onpointerleave=e=>{if(e.pointerType==='mouse'){over=false;hold()}};
+row.onpointerdown=e=>{if(e.button)return;cancelAnimationFrame(coast);grab={from:e.clientX,x:e.clientX,t:e.timeStamp,v:0};hold()};
+addEventListener('pointermove',e=>{if(!grab||!swiped&&Math.abs(e.clientX-grab.from)<6)return;swiped=true;const dx=e.clientX-grab.x,dt=Math.max(1,e.timeStamp-grab.t);push(dx);grab.v=grab.v*.6+dx/dt*.4;grab.x=e.clientX;grab.t=e.timeStamp});
+const drop=e=>{if(!grab)return;let v=swiped&&e.timeStamp-grab.t<80?grab.v*16:0;grab=null;setTimeout(()=>swiped=false);hold();const on=()=>{if(Math.abs(v)<.4)return;push(v);v*=.95;coast=requestAnimationFrame(on)};on()};addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
+row.addEventListener('click',e=>{if(swiped){e.preventDefault();e.stopPropagation()}},true);
+row.addEventListener('wheel',e=>{if(drift.length&&Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();push(-e.deltaX)}},{passive:false});
+row.addEventListener('focusin',e=>{hold();if(!e.target.matches(':focus-visible'))return;const b=e.target.closest('.card').getBoundingClientRect(),W=row.clientWidth;if(b.left<16)push(16-b.left);else if(b.right>W-16)push(W-16-b.right)});row.addEventListener('focusout',()=>setTimeout(hold));
+// one large copy that glides from board to board, the same as for the photos in the studio
+let pkT,pkAt=null;function peek(i){clearTimeout(pkT);const k=$('peek'),r=(i||pkAt)?.getBoundingClientRect();
+  if(!i){if(!pkAt)return;pkT=setTimeout(()=>{if(r.width)k.style.transform=`translate(${r.left}px,${r.top}px) scale(${r.width/k.offsetWidth})`;k.classList.remove('on');pkAt=null},70);return}
+  if(!i.naturalWidth||!r.width)return;pkT=setTimeout(()=>{const r=i.getBoundingClientRect(),a=i.naturalWidth/i.naturalHeight,h=Math.min(340,innerHeight*.42,Math.min(480,innerWidth*.8)/a),w=h*a,x=Math.max(10,Math.min(innerWidth-w-10,r.left+r.width/2-w/2)),y=Math.max(10,r.bottom-h);
+    if(!pkAt){k.classList.add('now');k.style.width=w+'px';k.style.height=h+'px';k.style.transform=`translate(${r.left}px,${r.top}px) scale(${r.width/w})`;k.offsetWidth;k.classList.remove('now')}
+    k.firstChild.src=i.src;k.style.width=w+'px';k.style.height=h+'px';k.style.transform=`translate(${x}px,${y}px) scale(1)`;k.classList.add('on');pkAt=i},pkAt?0:90)}
+row.addEventListener('pointerover',e=>{if(e.pointerType==='mouse'&&!e.buttons)peek(e.target.closest('.card button')?.firstChild)});for(const n of ['pointerleave','pointerdown','wheel'])row.addEventListener(n,()=>peek(null),{passive:true});addEventListener('scroll',()=>peek(null),{passive:true});
+$('big').addEventListener('close',()=>setTimeout(hold));calm.addEventListener('change',glide);
+// The clippings around the title: real ones, always the same, from the bottom up
+const FEW=[
+  ['art','wheel',13579,0,48,-5,20],['poster','Live in the future, then build what’s missing. / Paul Graham',11021,6,36,2,22],['art','starry',66072,-7,20,1,30],
+  ['art','swan',86156,-6,81,1,27],['art','meccano',60321,9,71.5,0,21],
+  ['art','peacock',23456,-6,5,55,28],['art','tangerines',11021,8,96,54,27],
+  ['clip','Sleep under something enormous / First person / balloons',88266,-8,8,24,36,16,20,42],['art','vfmoon',31777,5,91,24,37,85,19,41],['art','uncertain',52013,-4,61,5,27,51,12,38],['art','pearl',13579,-8,17.5,51,16],
+  ['clip','Swim first, talk later / The summer issue / frame',34599,6,8,76,25],['art','gibbous',23456,-12,79.5,84,17],['clip','The art of showing up overdressed / Our readers write / volvo',81193,-5,91,79,36],
+  ['art','vfyellow',23456,9,18,84,16,51,32,18]];
+let strewn=false;function strew(){if(strewn)return;strewn=true;FEW.forEach(([look,text,shape,turn,x,y,w,px,py,pw],n)=>drawScrap({look,text,shape}).then(c=>{const i=new Image;i.alt='';i.src=c.toDataURL();if(!px)i.className='wide';i.style.cssText=`--x:${x};--y:${y};--w:${w};--px:${px};--py:${py};--pw:${pw};rotate:${turn}deg;z-index:${n}`;$('strewn').append(i)}).catch(()=>{}))}
+const first=WALL?load():fill();
+// the way to the visitor's own boards, once there are any
+async function own(){const had=(await window.studio?.boards().catch(()=>null)||[]).length>0;$('boards').hidden=!had;await Promise.race([first,new Promise(r=>setTimeout(r,900))]);document.querySelector('header').className='';strew()}
 own();addEventListener('pageshow',e=>{if(e.persisted)own()});addEventListener('focus',own);
-more.onclick=load;const seen=new IntersectionObserver(e=>{if(e[0].isIntersecting&&next)load()},{rootMargin:'600px'});seen.observe($('more'));
-const ro=new ResizeObserver(lay);ro.observe(document.body);if(WALL)load();else $('wallname').hidden=$('none').hidden=true;
+$('none').lastChild.onclick=load;new ResizeObserver(glide).observe(document.body);document.fonts?.ready.then(glide);
 }</script></body></html>

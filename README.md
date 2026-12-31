@@ -24,8 +24,10 @@ curl -X DELETE -H "Authorization: Bearer $ADMIN_KEY" https://<your site>/api/boa
 | `openverse.js` | picture search through [Openverse](https://openverse.org), with the site's own key |
 | `setup-search.js` | gets that key |
 | `store.js` | keeps shared boards and their pictures in Postgres |
+| `public/index.html` | the home page: the way in, and the gallery |
+| `public/boards.html` | My boards: everything made in this browser, finished or not |
 | `public/studio.html` | the whole board maker |
-| `public/draw.js` | draws words and whole boards (and tape, for boards made when there was some), for both the board maker and the home page |
+| `public/draw.js` | draws words and whole boards (and tape, for boards made when there was some), for the board maker and My boards |
 | `public/scraps.js` | the papers in the magazine pile: real quotes, portraits, letters, library cards and archive pictures ([sources](SCRAPS.md)), and the tearing and snipping |
 | `public/magazine.js` | the magazine pile: made-up magazine pages laid out around free photographs, old covers and cut-out words. The pile itself (dealing, the floor you dig through) is in `studio.html` |
 | `public/light.js` | lights the room by the visitor's own clock: dawn, daylight, golden hour, candlelight, moonlight. Add `?light=candle` to an address to see one early |

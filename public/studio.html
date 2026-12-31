@@ -32,10 +32,10 @@ header,#tray{transition:transform .38s cubic-bezier(.32,.72,0,1),visibility 0s}
 .f2:not(.over) header,.f2:not(.over) #tray{visibility:hidden;transition-delay:0s,.38s}.f2:not(.over) header{transform:translateY(-102%)}.f2:not(.over) #tray{transform:translateY(102%)}
 #title{font-family:'Instrument Sans',system-ui,sans-serif;font-weight:500;font-size:20px;border:0;padding:0 10px;flex:1;border-radius:6px;text-overflow:ellipsis}#title:hover{background:#ffffff0a}#title:focus{background:#ffffff14}
 #stat{font-size:13px;color:var(--mute);white-space:nowrap;margin-right:10px}
-@media(max-width:560px){#heap .bar{flex-wrap:wrap;gap:6px 10px}#hn{flex:1 0 100%;order:-1;margin:0;text-align:center}header{flex-wrap:wrap;padding:6px 10px;gap:0}#title{flex:1 1 70px;padding:0 4px}#home{width:44px;padding:0}#home svg{margin:0;width:19px;height:19px}#home span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#finish{margin-left:6px}#stat:not(.bad){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#stat.bad{order:9;flex:1 0 100%;padding:4px;margin:0}}
+@media(max-width:560px){header{flex-wrap:wrap;padding:6px 10px;gap:0}#title{flex:1 1 70px;padding:0 4px}#home{width:44px;padding:0}#home svg{margin:0;width:19px;height:19px}#home span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#finish{margin-left:6px}#stat:not(.bad){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#stat.bad{order:9;flex:1 0 100%;padding:4px;margin:0}}
 </style>
 <header>
-<a class="go bare" id="home" href="./" hidden><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3.500 5.500 9l5.500 5.500"/></svg><span>My boards</span></a>
+<a class="go bare" id="home" href="boards" hidden><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3.500 5.500 9l5.500 5.500"/></svg><span>My boards</span></a>
 <input type="text" id="title" aria-label="Board name" placeholder="My 2027" maxlength="60">
 <span id="stat" role="status">Opening…</span>
 <button id="undo" class="ic" title="Undo" disabled><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3 2.500 6.500 6 10M2.500 6.500H11a4.250 4.250 0 0 1 0 8.500H7"/></svg><span>Undo</span></button><button id="redo" class="ic" title="Redo" disabled><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 3.500 3.500L12 10M15.500 6.500H7a4.250 4.250 0 0 0 0 8.500h4"/></svg><span>Redo</span></button>
@@ -149,14 +149,14 @@ label.ck{display:inline-flex;gap:8px;align-items:center;min-height:44px;font-wei
 <style>
 /* the pile, thrown on the floor */
 /* it lies on a cutting mat, ruled like a real one */
-#heap{background:#22302c;overflow:hidden}#floor{flex:1;min-height:0;overflow:hidden auto;position:relative;background:linear-gradient(#dff0e61f 1px,#0000 1px) 0 0/100% 240px local,linear-gradient(90deg,#dff0e61f 1px,#0000 1px) 0 0/240px 100% local,linear-gradient(#dff0e60d 1px,#0000 1px) 0 0/100% 48px local,linear-gradient(90deg,#dff0e60d 1px,#0000 1px) 0 0/48px 100% local,#2a3a35;box-shadow:inset 0 0 140px #0007;user-select:none;-webkit-user-select:none;overscroll-behavior:contain}
+#heap{background:#22302c;overflow:hidden}#hb{flex-wrap:nowrap;gap:10px;padding:18px clamp(16px,2.4vw,34px) 20px;position:relative;z-index:1;box-shadow:0 10px 30px #0006}#hw{flex:1;min-width:0}#hh{font-weight:500;font-size:clamp(28px,3vw,42px);line-height:1;margin:0}#hn{margin:9px 0 0;font-size:clamp(16px,1.25vw,18px);line-height:1.35;color:var(--ink)}#hb button{font-size:17px;min-height:54px;padding:0 24px}@media(max-width:700px){#hb{flex-wrap:wrap;padding:16px}#hw{flex:1 0 100%}#hb button{flex:1;min-height:50px;font-size:16px}#hn{margin-top:7px}}#floor{flex:1;min-height:0;overflow:hidden auto;position:relative;background:linear-gradient(#dff0e61f 1px,#0000 1px) 0 0/100% 240px local,linear-gradient(90deg,#dff0e61f 1px,#0000 1px) 0 0/240px 100% local,linear-gradient(#dff0e60d 1px,#0000 1px) 0 0/100% 48px local,linear-gradient(90deg,#dff0e60d 1px,#0000 1px) 0 0/48px 100% local,#2a3a35;box-shadow:inset 0 0 140px #0007;user-select:none;-webkit-user-select:none;overscroll-behavior:contain}
 #heapin{position:relative;min-height:100%}.bit{position:absolute;left:0;top:0;padding:0;border:0;min-height:0;border-radius:0;background:none;pointer-events:none;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(var(--s,1));transition:transform .28s cubic-bezier(.2,.9,.3,1.1),opacity .25s;will-change:transform}.bit img{display:block;width:100%;height:100%;filter:drop-shadow(0 2px 3px #0008) drop-shadow(0 9px 14px #0006)}
 .bit.toss{opacity:0;transform:translate(var(--fx),var(--fy)) rotate(calc(var(--r)*4)) scale(1.25)}.bit.up{--s:var(--grow,1.12);z-index:9998!important}.bit.drag{transition:none;--s:1.05}.bit.gone{opacity:0;transform:translate(var(--x),calc(var(--y) - 46vh)) rotate(var(--r)) scale(.5);transition:transform .42s cubic-bezier(.5,0,.7,.4),opacity .42s}.bit:focus-visible{outline:3px solid var(--act);outline-offset:4px;z-index:9999!important}
 @media(prefers-reduced-motion:reduce){.bit,.bit.gone{transition:opacity .15s}.bit.toss{transform:translate(var(--x),var(--y)) rotate(var(--r))}}
 </style>
 <dialog id="heap" aria-label="Magazine pile">
+<div class="bar" id="hb"><div id="hw" role="status"><h2 id="hh"></h2><p id="hn"></p></div><button id="toss">Shuffle</button><button id="hx">Create board</button></div>
 <div id="floor"><div id="heapin"></div></div>
-<div class="bar"><button id="hx">Back to board</button><p class="note" id="hn" role="status"></p><span class="sp"></span><button id="toss" class="hot">Shuffle</button></div>
 </dialog>
 <dialog id="cut" aria-label="Cut out a picture">
 <div class="bar"><div class="row" id="tools"></div><p class="note" id="how"></p></div>
@@ -164,7 +164,7 @@ label.ck{display:inline-flex;gap:8px;align-items:center;min-height:44px;font-wei
 <div class="bar"><button id="cx">Cancel</button><button id="cz" disabled>Undo</button><button id="cr">Start over</button><label class="ck"><input type="checkbox" id="edge" checked>White paper edge</label><span class="sp"></span><button id="whole">Use whole picture</button><button id="snip" class="hot" disabled>Cut it out</button></div>
 </dialog>
 <dialog id="done" aria-label="Save your board">
-<div class="bar"><button id="dx">Back to board</button><span class="sp"></span><button id="jpg" class="hot">Save as JPEG</button><button id="pdf">Save as PDF</button><button id="share" hidden>Share to gallery</button></div>
+<div class="bar"><button id="dx">Back to board</button><span class="sp"></span><div id="sv"><button id="save" class="hot" aria-expanded="false" aria-controls="ways">Save</button><div id="ways" hidden><button id="jpg"><b>Photo (JPEG)</b>Best for phones and posting</button><button id="pdf"><b>PDF</b>Best for printing</button><button id="send" hidden><b>Send to an app</b>Messages, email, cloud storage</button></div></div><button id="share" hidden>Share to gallery</button></div>
 <div id="pw"><img id="pimg" alt="Your finished board"></div>
 <div class="bar"><p class="note" id="dn">On a phone, you can also press and hold the picture to save it to Photos.</p></div>
 </dialog>
@@ -172,10 +172,13 @@ label.ck{display:inline-flex;gap:8px;align-items:center;min-height:44px;font-wei
 <style>
 #pub,#keys{margin:auto;width:min(460px,calc(100% - 32px));height:fit-content;max-height:calc(100% - 24px);overflow:auto;background:var(--bar);border-radius:10px;box-shadow:0 30px 80px #000a}
 #pub::backdrop,#keys::backdrop{background:#000a}#pub form,#keys form{display:grid;gap:14px;padding:24px}#keys dl{display:grid;grid-template-columns:1fr auto;gap:9px 20px;margin:0;font-size:15px}#keys dd{margin:0;text-align:right;color:var(--mute)}#pub h2,#keys h2{font-weight:500;font-size:26px;line-height:1.05;margin:0}#pub label{font-size:14px;color:var(--mute);display:grid;gap:2px}#pub p{margin:0;font-size:15px}
+#sv{position:relative}#ways{position:absolute;z-index:5;top:calc(100% + 8px);right:0;width:264px;padding:6px;background:var(--bar);border:1px solid var(--rule);border-radius:10px;box-shadow:0 24px 60px #000b}
+#ways button:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);gap:5px;width:100%;height:auto;min-height:60px;padding:11px 12px;border:0;background:none;color:var(--mute);font-size:14px;line-height:1.2;text-align:left;justify-items:start;align-content:center;white-space:normal}#ways b{font-weight:500;font-size:16px;color:var(--ink)}#ways button:hover,#ways button:focus-visible{background:#ffffff14}
+@media(max-width:560px){#done .bar{position:relative}#sv{position:static}#ways{top:calc(100% + 6px);right:16px}}
 </style>
 <dialog id="pub" aria-label="Share to gallery"><form id="pf"><h2>Share to the gallery</h2><p>Anyone will be able to see this board. It appears right away, and you can remove it later from this browser.</p>
-<label>Board name<input type="text" id="pt" maxlength="60"></label><label>Your first name (optional)<input type="text" id="pn" maxlength="40" autocomplete="off"></label>
-<p class="note">Leave out anything private, and only use pictures you are happy to share publicly.</p><p id="ps" role="status" hidden></p><div class="row"><button type="submit" class="hot" id="pgo">Share board</button><button type="button" id="px">Cancel</button></div></form></dialog>
+<label>Board name<input type="text" id="pt" maxlength="60"></label>
+<p id="ps" role="status" hidden></p><div class="row"><button type="submit" class="hot" id="pgo">Share board</button><button type="button" id="px">Cancel</button></div></form></dialog>
 <dialog id="keys" aria-label="Keyboard shortcuts"><form method="dialog"><h2>Shortcuts</h2><dl></dl><div class="row"><button class="hot">Done</button></div></form></dialog>
 <script src="light.js"></script>
 <script src="moods.js"></script>
@@ -383,7 +386,7 @@ $('undo').onclick=undo;$('redo').onclick=redo;
 const typing=e=>e.target.matches?.('input[type=text]')||!!document.querySelector('dialog[open]');
 addEventListener('keydown',e=>{const m=e.metaKey||e.ctrlKey,k=e.key.toLowerCase(),yes=f=>{e.preventDefault();f()};
   if(st){if(k==='escape')letGo({pointerId:st.id,type:'cancel'});return}
-  if(m&&k==='s'&&!e.shiftKey){if($('done').open)return yes(()=>give('jpg'));if(!document.querySelector('dialog[open]'))return yes(finish)}
+  if(m&&k==='s'&&!e.shiftKey){if($('done').open)return yes(()=>$('pub').open||ways(true));if(!document.querySelector('dialog[open]'))return yes(finish)}
   if(typing(e)||e.altKey)return;
   if(m&&k==='z')return yes(e.shiftKey?redo:undo);if(m&&k==='y')return yes(redo);
   if(m&&(k==='+'||k==='='))return yes(()=>zoom(1.15));if(m&&k==='-')return yes(()=>zoom(1/1.15));if(m&&k==='0')return yes(()=>look(0,1));
@@ -453,7 +456,10 @@ async function mix(){const me=++turn;peek(null);pile.forEach(forget);took=0;high
       e.width=e.height=48;const y=e.getContext('2d',{willReadFrequently:true});y.drawImage(c,0,0,48,48);o.hit=y.getImageData(0,0,48,48).data;o.a=c.width/c.height;o.w=scrapWidth(o,c);const url=URL.createObjectURL(await toBlob(m,'image/png'));if(me!==turn)return URL.revokeObjectURL(url);o.url=o.i.src=url;if($('heap').open)fling(o)}
     catch(e){leave(o)}await new Promise(r=>setTimeout(r,8))}}
 function leave(o){pile=pile.filter(q=>q!==o);if(o.n){o.n.classList.add('gone');const n=o.n;o.n=null;setTimeout(()=>n.remove(),450)}o.b.remove();if(o.url)setTimeout(()=>URL.revokeObjectURL(o.url),900);if(pile.length<4&&!$('heap').open)mix();heapNote()}
-function heapNote(){$('hn').textContent=took?`${took} added to your board.${pile.length?'':' That was the whole pile. Shuffle for a new one.'}`:matchMedia('(pointer:coarse)').matches?'Tap a piece to add it to your board.':'Click a piece to add it to your board. Drag pieces aside to see what is underneath.'}
+// says what to do, then how it is going. The way out is "Create board" until there is a board to go back to
+let fresh=true;function heapNote(){const tap=matchMedia('(pointer:coarse)').matches,x=$('hx');x.textContent=fresh?'Create board':'Back to board';x.classList.toggle('hot',took>0);
+  $('hh').textContent=took?took+(took>1?' pieces':' piece')+' picked':'Pick the pieces you like';
+  $('hn').textContent=!pile.length?'That was the whole pile. Shuffle for a new one.':took?(fresh?'Keep picking, or create your board and arrange them.':'Keep picking, or go back and arrange them.'):(tap?'Tap a piece and it goes on your board.':'Click a piece and it goes on your board. Drag pieces aside to see what is underneath.')}
 /* ---------- the pile on the floor ---------- */
 // Each piece has its own patch of floor, then lands somewhere near it and usually over a neighbour
 const plot={};
@@ -471,7 +477,7 @@ $('floor').addEventListener('pointerdown',e=>{if(e.button||e.pointerType==='touc
 $('floor').addEventListener('pointerup',e=>{const g=dragging;dragging=null;if(!g)return;g.o.n?.classList.remove('drag');if(!g.far){raise(null);grabBit(g.o)}});
 $('floor').addEventListener('pointercancel',()=>{dragging?.o.n?.classList.remove('drag');dragging=null});$('floor').addEventListener('pointerleave',()=>dragging||raise(null));
 $('floor').addEventListener('click',e=>{if(e.pointerType!=='touch'||e.target.closest('.bit'))return;const o=bitAt(e);if(o)grabBit(o)});
-$('dig').onclick=()=>{peek(null);took=0;$('heap').showModal();$('hx').blur();ground();$('heapin').textContent='';high=0;for(const o of pile)o.n=null;heapNote();[...pile].forEach((o,n)=>setTimeout(()=>{if($('heap').open&&pile.includes(o))fling(o)},n*22))};
+$('dig').onclick=()=>{peek(null);took=0;fresh=!pcs().length;$('heap').showModal();$('hx').blur();ground();$('heapin').textContent='';high=0;for(const o of pile)o.n=null;heapNote();[...pile].forEach((o,n)=>setTimeout(()=>{if($('heap').open&&pile.includes(o))fling(o)},n*22))};
 $('toss').onclick=()=>{$('floor').scrollTop=0;ground();mix()};$('hx').onclick=()=>$('heap').close();$('heap').onclose=()=>{raise(null);dragging=null;$('heapin').textContent='';for(const o of pile)o.n=null;if(pile.length<4)mix()};
 let rsT;addEventListener('resize',()=>{if(!$('heap').open)return;clearTimeout(rsT);rsT=setTimeout(()=>{$('heapin').textContent='';ground();high=0;for(const o of pile){o.n=null;fling(o)}},200)});
 $('again').onclick=async()=>{const id=sel,o=S.get(id);if(o?.kind!=='scrap')return;const n={...o,shape:roll(o.look,o.text)};try{const was=(await art(o).p).el,c=(await art(n).p).el,p=S.get(id);if(!p||p.shape!==o.shape)return;p.shape=n.shape;p.a=c.width/c.height;p.w*=p.look==='art'?Math.sqrt(p.a/o.a):c.width/was.width;commit()}catch(e){toast('That did not work. Try again.')}};
@@ -657,23 +663,27 @@ async function pdf(){const [w,h]=out,s=1190/Math.max(w,h),W=(w*s).toFixed(1),H=(
   add('%PDF-1.4\n');obj(1,'<</Type/Catalog/Pages 2 0 R>>\nendobj\n');obj(2,'<</Type/Pages/Kids[3 0 R]/Count 1>>\nendobj\n');obj(3,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${W} ${H}]/Resources<</XObject<</I 4 0 R>>>>/Contents 5 0 R>>\nendobj\n`);
   obj(4,`<</Type/XObject/Subtype/Image/Width ${w}/Height ${h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${im.length}>>\nstream\n`);add(im);add('\nendstream\nendobj\n');obj(5,`<</Length ${ct.length}>>\nstream\n${ct}\nendstream\nendobj\n`);
   const x=n;add('xref\n0 6\n0000000000 65535 f \n'+[1,2,3,4,5].map(i=>String(off[i]).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);return new Blob(parts,{type:'application/pdf'})}
-async function give(ext){const d=await dlP;if(!d){$('dn').textContent='Downloads are not available in this view. Press and hold, or right-click, the picture to save it.';return}
+// Save asks what kind of file; the computer or phone then asks where it should go
+const ways=on=>{if($('ways').hidden===!on)return;$('ways').hidden=!on;$('save').setAttribute('aria-expanded',on);on?$('jpg').focus({focusVisible:false}):$('save').focus({focusVisible:false})};
+async function give(ext,send){ways(false);const d=await dlP;if(!d){$('dn').textContent='Downloads are not available in this view. Press and hold, or right-click, the picture to save it.';return}
   const name=((B().title||$('title').placeholder).replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'Vision board')+'.'+ext;
-  try{await d.save({filename:name,data:ext==='pdf'?await pdf():jpg});$('dn').textContent='Saved '+name}
+  try{const got=await d.save({filename:name,data:ext==='pdf'?await pdf():jpg,send});$('dn').textContent=got?.status==='sent'?dn:'Saved '+(got?.name||name)}
   catch(e){$('dn').textContent=e&&e.code==='declined'?'Not saved. Press the button again whenever you like.':'That did not save. Press and hold, or right-click, the picture instead.'}}
-$('finish').onclick=finish;$('jpg').onclick=()=>give('jpg');$('pdf').onclick=()=>give('pdf');$('dx').onclick=()=>$('done').close();
+$('finish').onclick=finish;$('jpg').onclick=()=>give('jpg');$('pdf').onclick=()=>give('pdf');$('send').onclick=()=>give('jpg',true);$('send').hidden=!window.studio?.canSend;$('dx').onclick=()=>$('done').close();
+$('save').onclick=()=>ways($('ways').hidden);$('done').addEventListener('pointerdown',e=>{if(!$('ways').hidden&&!$('sv').contains(e.target))ways(false)});$('done').addEventListener('close',()=>ways(false));
+$('done').addEventListener('keydown',e=>{if($('ways').hidden)return;const L=[...$('ways').children].filter(b=>!b.hidden),i=L.indexOf(document.activeElement);if(e.key==='Escape')ways(false);else if(e.key==='ArrowDown')L[(i+1)%L.length].focus();else if(e.key==='ArrowUp')L[(i-1+L.length)%L.length].focus();else return;e.preventDefault();e.stopPropagation()});
 
 /* ---------- sharing (website only) ---------- */
 let sent=null;
 if(window.studio){$('home').hidden=$('fresh').hidden=false;if(studio.id)$('title').placeholder='Untitled board';
   // finish saving before leaving, so the last change is not lost
   const leave=async to=>{commit();for(let n=0;n<60&&!bad&&(dirty.size||upl);n++)await new Promise(r=>setTimeout(r,50));location.href=to};
-  $('home').onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();leave('./')};$('fresh').onclick=()=>leave('studio?new');
+  $('home').onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();leave('boards')};$('fresh').onclick=()=>leave('studio?new');
   studio.gallery().then(ok=>$('share').hidden=!ok);
   $('share').onclick=()=>{$('pt').value=B().title;const up=sent===jpg;$('ps').hidden=!up;$('ps').textContent=up?'This board is already up in the gallery.':'';$('pgo').hidden=up;$('pgo').disabled=false;$('px').textContent=up?'Done':'Cancel';$('pub').showModal()};$('px').onclick=()=>$('pub').close();
   $('pf').onsubmit=async e=>{e.preventDefault();if(sent===jpg)return;$('pgo').disabled=true;$('ps').hidden=false;$('ps').textContent='Sending your board…';
     try{const at=async(w,h,q)=>{const i=await loadImg($('pimg').src),k=Math.min(w/i.naturalWidth,h/i.naturalHeight),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(i,0,0,c.width,c.height);return toBlob(c,'image/jpeg',q)};
-      await studio.share({title:$('pt').value,name:$('pn').value,image:await at(1600,1600,.84),thumb:await at(640,1200,.8)});sent=jpg;$('ps').textContent='Shared. Your board is in the gallery.';$('pgo').hidden=true;$('px').textContent='Done'}
+      await studio.share({title:$('pt').value,image:await at(1600,1600,.84),thumb:await at(640,1200,.8)});sent=jpg;$('ps').textContent='Shared. Your board is in the gallery.';$('pgo').hidden=true;$('px').textContent='Done'}
     catch(x){$('ps').textContent=x.message||'That did not send. Try again.';$('pgo').disabled=false}}}
 
 /* ---------- start ---------- */

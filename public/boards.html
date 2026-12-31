@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>My boards</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Bagel+Fat+One&family=Tenor+Sans&family=Cormorant+Garamond:wght@500;600&family=UnifrakturMaguntia&family=Syne:wght@600;800&family=Instrument+Sans:wdth,wght@75..100,400..600&family=Abril+Fatface&family=Anton&family=Caprasimo&family=Permanent+Marker&family=Playfair+Display:ital,wght@1,600&family=Reenie+Beanie&family=Special+Elite&family=Shrikhand&family=Bowlby+One&display=swap">
+<style>
+:root{color-scheme:dark;--bar:#1d2321;--ink:#eeede7;--mute:#b3bab5;--act:#eeede7;--on:#1d2321;--rule:#eeede73d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#1d2321;color:var(--ink);font:16px/1.5 'Instrument Sans',system-ui,sans-serif;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#1d232180,#1d232159 40%,#1d2321b3),url(room.jpg?v=2) center/cover}
+@media(max-aspect-ratio:3/4){body::before{background:linear-gradient(#1d232180,#1d232159 40%,#1d2321b3),url(tall.jpg?v=2) center/cover}}
+button,.go{font:500 15px/1 'Instrument Sans',system-ui,sans-serif;color:var(--ink);background:none;border:1px solid var(--rule);border-radius:6px;min-height:44px;padding:0 16px;cursor:pointer;transition:background .18s,border-color .18s;display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}
+button:hover,.go:hover{border-color:var(--mute)}.hot{background:var(--act);border-color:var(--act);color:var(--on)}.hot:hover{background:#fff;border-color:#fff}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}[hidden]{display:none!important}
+html{overflow-x:hidden;overflow-x:clip}:root{--in:max(4vw,16px)}@media(min-width:761px) and (min-aspect-ratio:1/1){:root{--in:calc(max(4vw,16px) + clamp(28px,6vw,120px))}}
+header{padding:clamp(14px,2vw,26px) var(--in) clamp(28px,3.4vw,52px)}#top{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;margin-top:clamp(8px,1.6vw,24px)}
+h1{font:500 clamp(46px,5.6vw,92px)/1.1 'Bodoni Moda','Bodoni 72',Didot,serif;letter-spacing:-.015em;margin:0}
+#home{border:0;padding:0 8px 0 0;gap:7px}#home:hover{text-decoration:underline;text-underline-offset:4px}#home svg{width:18px;height:18px}#make:hover,#make:active{background:#f9e6a0;border-color:#f9e6a0}#make{font-size:18px;min-height:56px;padding:0 28px;justify-content:center}
+#mine{--h:clamp(150px,min(25vh,26vw),250px);display:flex;flex-wrap:wrap;align-items:end;gap:clamp(22px,2.6vw,38px) clamp(20px,2.2vw,32px);padding:0 var(--in) 80px}
+.own{margin:0;width:max(150px,calc(var(--h)*var(--r)));max-width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:center}
+.see{grid-column:1/-1;display:block;width:min(100%,calc(var(--h)*var(--r)));aspect-ratio:var(--r);min-height:0;padding:0;border:0;border-radius:1px;overflow:hidden;background:#e6e5df;box-shadow:0 1px 3px #0008,0 12px 26px #0008}.see img{display:block;width:100%;height:100%}
+.own h3{font-weight:500;font-size:15px;line-height:44px;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.own .go{border:0;padding:0 2px;color:var(--mute)}.own .go:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+#none{margin:0;padding:0 var(--in);font-size:18px}
+@media(max-width:760px){#make{width:100%;min-height:60px;font-size:20px}#mine{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px}.own,.see{width:100%}}
+#peek{position:fixed;left:0;top:0;z-index:5;pointer-events:none;transform-origin:0 0;border-radius:2px;overflow:hidden;background:#e6e5df;box-shadow:0 4px 10px #0006,0 24px 60px #000b;opacity:0;visibility:hidden;transition:transform .32s cubic-bezier(.22,1,.36,1),width .32s cubic-bezier(.22,1,.36,1),height .32s cubic-bezier(.22,1,.36,1),opacity .2s,visibility 0s .32s}#peek.on{opacity:1;visibility:visible;transition-delay:0s}#peek.now{transition:none}#peek img{display:block;width:100%;height:100%;object-fit:cover}
+dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#121615f5;color:var(--ink)}
+dialog[open]{display:flex;flex-direction:column}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;background:var(--bar)}.bar p{margin:0;flex:1 1 180px;overflow-wrap:anywhere}
+#pic{flex:1;min-height:0;padding:16px;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center}#pic img{max-width:100%;max-height:100%;box-shadow:0 24px 60px #000}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><a class="go" id="home" href="./"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3.500 5.500 9l5.500 5.500"/></svg><span>Home</span></a>
+<div id="top"><h1>My boards</h1><a class="go hot" id="make" href="studio?new">Make a Board</a></div></header>
+<main><p id="none" hidden>Boards you make are kept here.</p><div id="mine"></div></main>
+<div id="peek" aria-hidden="true"><img alt=""></div>
+<dialog id="big" aria-label="Vision board"><div class="bar"><button id="shut">Close</button><p id="who"></p><a class="go hot" id="work" href="studio">Edit board</a><button id="toss">Delete board</button></div><div id="pic"><img alt=""></div></dialog>
+<script src="light.js"></script>
+<script src="site.js"></script>
+<script src="draw.js"></script>
+<script src="scraps.js"></script>
+<script src="magazine.js"></script>
+<script>{
+const $=i=>document.getElementById(i),row=$('mine');let cur='';
+let drawn='';const cards=new Map(),nameOf=b=>b.title||(b.id?'Untitled board':'My 2027');
+const art=async p=>p.kind==='word'?drawWord(p):p.kind==='tape'?drawTape(p.tape):p.kind==='scrap'?drawScrap(p):loadImg(URL.createObjectURL(await studio.blob(p.asset)));
+const photo=async(b,long)=>{const {c,miss}=await paint(b,b.pieces,art,long);return{miss,src:URL.createObjectURL(await toBlob(c,'image/jpeg',.9))}};
+async function see(b){const {src}=await photo(b,2000),i=$('pic').firstChild;cur=b.id;i.src=src;i.alt=$('who').textContent=nameOf(b);$('work').href='studio?b='+b.id;$('toss').textContent='Delete board';$('big').showModal()}
+// drawn from what the studio saved in this browser, the one worked on last first
+async function own(){const list=await window.studio?.boards().catch(()=>null)||[],now=JSON.stringify(list);if(now===drawn)return;drawn=now;$('none').hidden=list.length>0;
+  for(const [id,c] of cards)if(!list.some(b=>b.id===id)){c.el.remove();cards.delete(id)}
+  for(const b of list){let c=cards.get(b.id);if(!c){const el=document.createElement('figure'),k=document.createElement('button'),h=document.createElement('h3'),a=document.createElement('a');el.className='own';k.className='see';k.append(new Image);k.firstChild.alt='';a.className='go';a.textContent='Edit';a.href='studio?b='+b.id;el.append(k,h,a);cards.set(b.id,c={el,k,h,a})}
+    const [,w,h]=sizeOf(b);c.h.textContent=nameOf(b);c.k.setAttribute('aria-label','See '+nameOf(b));c.a.setAttribute('aria-label','Edit '+nameOf(b));c.k.onclick=()=>{peek(null);see(b)};c.el.style.setProperty('--r',w/h);row.append(c.el)}
+  for(const b of list){const c=cards.get(b.id),as=JSON.stringify(b);if(!c||c.as===as)continue;const {src,miss}=await photo(b,900);if(now!==drawn)return URL.revokeObjectURL(src);c.as=as;URL.revokeObjectURL(c.k.firstChild.src);c.k.firstChild.src=src;c.k.title=miss?'Some of its pictures ('+miss+') could not be opened.':''}}
+// one large copy that glides from board to board, the same as for the photos in the studio
+let pkT,pkAt=null;function peek(i){clearTimeout(pkT);const k=$('peek'),r=(i||pkAt)?.getBoundingClientRect();
+  if(!i){if(!pkAt)return;pkT=setTimeout(()=>{if(r.width)k.style.transform=`translate(${r.left}px,${r.top}px) scale(${r.width/k.offsetWidth})`;k.classList.remove('on');pkAt=null},70);return}
+  if(!i.naturalWidth||!r.width)return;pkT=setTimeout(()=>{const r=i.getBoundingClientRect(),a=i.naturalWidth/i.naturalHeight,h=Math.min(440,innerHeight*.56,Math.min(620,innerWidth*.8)/a),w=h*a,x=Math.max(10,Math.min(innerWidth-w-10,r.left+r.width/2-w/2)),y=Math.max(10,r.bottom-h);
+    if(!pkAt){k.classList.add('now');k.style.width=w+'px';k.style.height=h+'px';k.style.transform=`translate(${r.left}px,${r.top}px) scale(${r.width/w})`;k.offsetWidth;k.classList.remove('now')}
+    k.firstChild.src=i.src;k.style.width=w+'px';k.style.height=h+'px';k.style.transform=`translate(${x}px,${y}px) scale(1)`;k.classList.add('on');pkAt=i},pkAt?0:90)}
+row.addEventListener('pointerover',e=>{if(e.pointerType==='mouse'&&!e.buttons)peek(e.target.closest('.see')?.firstChild)});for(const n of ['pointerleave','pointerdown','wheel'])row.addEventListener(n,()=>peek(null),{passive:true});addEventListener('scroll',()=>peek(null),{passive:true});
+$('shut').onclick=()=>$('big').close();$('pic').onclick=e=>{if(e.target===$('pic'))$('big').close()};$('big').onclose=()=>URL.revokeObjectURL($('pic').firstChild.src);
+$('toss').onclick=async()=>{const t=$('toss');if(t.textContent!=='Delete for good?'){t.textContent='Delete for good?';return}try{await studio.remove(cur);$('big').close();own()}catch(e){t.textContent='Could not delete. Try again'}};
+own();addEventListener('pageshow',e=>{if(e.persisted)own()});addEventListener('focus',own);
+}</script></body></html>

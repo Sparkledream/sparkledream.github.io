@@ -4,7 +4,7 @@ import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 
 const FILES = {
   '/': ['index.html', 'text/html; charset=utf-8'], '/studio': ['studio.html', 'text/html; charset=utf-8'],
-  '/site.js': ['site.js', 'text/javascript; charset=utf-8'], '/draw.js': ['draw.js', 'text/javascript; charset=utf-8'],
+  '/site.js': ['site.js', 'text/javascript; charset=utf-8'], '/draw.js': ['draw.js', 'text/javascript; charset=utf-8'], '/light.js': ['light.js', 'text/javascript; charset=utf-8'], '/scraps.js': ['scraps.js', 'text/javascript; charset=utf-8'], '/magazine.js': ['magazine.js', 'text/javascript; charset=utf-8'],
   '/room.jpg': ['room.jpg', 'image/jpeg'], '/tall.jpg': ['tall.jpg', 'image/jpeg'], '/paper.jpg': ['paper.jpg', 'image/jpeg']
 };
 const HEADERS = {
@@ -48,9 +48,12 @@ export function app(store, adminKey, search) {
     const send = (code, data, h = {}) => { res.writeHead(code, { ...HEADERS, 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...h }); res.end(Buffer.isBuffer(data) ? data : JSON.stringify(data)); };
     try {
       const m = p.match(/^\/(api\/boards|board|thumb)\/([\w-]{8,40})(?:\/(report))?$/), id = m?.[2];
-      if (req.method === 'GET' && FILES[p]) {
-        const [f, type] = FILES[p];
-        return send(200, await readFile(new URL('./public/' + f, import.meta.url)), { 'Content-Type': type, 'Cache-Control': type.startsWith('image') ? 'public, max-age=86400' : 'no-cache' });
+      const scrap = p.match(/^\/(scraps\/(?:small\/)?[a-z]+\.jpg)$/), file = FILES[p] || (scrap && [scrap[1], 'image/jpeg']);
+      if (req.method === 'GET' && file) {
+        const [f, type] = file;
+        const data = await readFile(new URL('./public/' + f, import.meta.url)).catch(e => { if (scrap && e.code === 'ENOENT') return null; throw e; });
+        if (!data) return send(404, { error: 'Not found.' });
+        return send(200, data, { 'Content-Type': type, 'Cache-Control': type.startsWith('image') ? 'public, max-age=86400' : 'no-cache' });
       }
       if (req.method === 'GET' && p === '/healthz') return send(200, { ok: true });
       if (req.method === 'GET' && p === '/api/search') {

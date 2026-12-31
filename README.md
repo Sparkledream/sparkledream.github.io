@@ -2,7 +2,7 @@
 
 Cut pictures out with scissors and arrange them on a board. Plain HTML, CSS and JavaScript: no build step.
 
-- `/` is the gallery: your own saved board, if this browser has one, above a wall of boards people have shared
+- `/` is the gallery: your own saved boards, if this browser has any, above a wall of boards people have shared
 - `/studio` is the board maker. Boards stay in the visitor's own browser until they choose to share one
 
 Boards appear in the gallery as soon as they are shared. Three reports from different people take a board down, and whoever shared a board can remove it from the same browser.
@@ -21,9 +21,12 @@ curl -X DELETE -H "Authorization: Bearer $ADMIN_KEY" https://<your site>/api/boa
 | `setup-search.js` | gets that key |
 | `store.js` | keeps shared boards and their pictures in Postgres |
 | `public/studio.html` | the whole board maker |
-| `public/draw.js` | draws words, tape and whole boards, for both the board maker and the home page |
+| `public/draw.js` | draws words and whole boards (and tape, for boards made when there was some), for both the board maker and the home page |
+| `public/scraps.js` | the papers in the magazine pile: real quotes, portraits, letters, library cards and archive pictures ([sources](SCRAPS.md)), and the tearing and snipping |
+| `public/magazine.js` | the magazine pile: made-up magazine pages laid out around free photographs, old covers and cut-out words. The pile itself (dealing, the floor you dig through) is in `studio.html` |
+| `public/light.js` | lights the room by the visitor's own clock: dawn, daylight, golden hour, candlelight, moonlight. Add `?light=candle` to an address to see one early |
 | `public/site.js` | saves boards in the browser, downloads, search, sharing |
-| `scene/` | the Blender scripts that made the cathedral backdrop |
+| `scene/` | the Blender scripts that made the cathedral backdrop. `room.jpg` and `tall.jpg` are those pictures, blurred and toned down so the board is what you look at |
 
 ## Run it
 

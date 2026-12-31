@@ -1,19 +1,22 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Vision board studio</title>
-<meta name="claude:search" content="A vision board and collage maker. Add photos, cut shapes out of them with freehand scissors, then drag, turn, resize and layer the cutouts on a paper board with words and tape. Save the finished board as a JPEG photo or PDF. The board hangs in an old cathedral: a photographic backdrop of dark carved oak, stone and a tall leaded window, with quiet dark controls. Also: mood board, scrapbook, digital collage app.">
+<meta name="claude:search" content="A vision board and collage maker. Add photos, cut shapes out of them with freehand scissors, then drag, turn, resize and layer the cutouts on a paper board with words and torn scraps. Save the finished board as a JPEG photo or PDF. The board hangs in an old cathedral: a photographic backdrop of dark carved oak, stone and a tall leaded window, out of focus, with quiet dark controls. Also: mood board, scrapbook, digital collage app.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Bagel+Fat+One&family=Tenor+Sans&family=Cormorant+Garamond:wght@500;600&family=UnifrakturMaguntia&family=Syne:wght@600;800&family=Instrument+Sans:wght@400;500;600&family=Abril+Fatface&family=Anton&family=Caprasimo&family=Permanent+Marker&family=Playfair+Display:ital,wght@1,600&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Bagel+Fat+One&family=Tenor+Sans&family=Cormorant+Garamond:wght@500;600&family=UnifrakturMaguntia&family=Syne:wght@600;800&family=Instrument+Sans:wdth,wght@75..100,400..600&family=Abril+Fatface&family=Anton&family=Caprasimo&family=Permanent+Marker&family=Playfair+Display:ital,wght@1,600&family=Reenie+Beanie&family=Special+Elite&family=Shrikhand&family=Bowlby+One&display=swap">
 <style>
-:root{color-scheme:dark;--mat:#2a1a10;--bar:#1b110b;--ink:#f4e9d8;--rule:#f4e9d82e;--mute:#c3ad92;--hot:#d9a35f;--act:#ead2a8;--on:#24160d;--tint:#3a281b}
+:root{color-scheme:dark;--mat:#171b1a;--bar:#1d2321;--ink:#eeede7;--rule:#eeede72b;--mute:#a7aea9;--hot:#eeede7;--act:#eeede7;--on:#1d2321;--tint:#2e3633;--head:500 1em/1 'Instrument Sans',system-ui,sans-serif}
+h1,h2,#title{font-stretch:82%;letter-spacing:-.022em}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--mat);color:var(--ink);font:16px/1.45 'Instrument Sans',system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
-button,.go{font:500 14px/1 'Instrument Sans',system-ui,sans-serif;color:var(--ink);background:none;border:1px solid var(--rule);border-radius:22px;min-height:44px;padding:0 16px;transition:background .25s,opacity .25s;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap}
-button:disabled{opacity:.4;cursor:default}
+button,.go{font:500 14px/1 'Instrument Sans',system-ui,sans-serif;color:var(--ink);background:none;border:1px solid var(--rule);border-radius:6px;min-height:40px;padding:0 14px;transition:background .18s,color .18s,border-color .18s,opacity .18s;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap}
+button:disabled{opacity:.35;cursor:default}
 button:not(:disabled):hover,.go:hover{background:var(--tint)}
-.hot,.hot:not(:disabled):hover{background:var(--act);border-color:var(--act);color:var(--on)}
-input[type=text]{font:16px 'Instrument Sans',system-ui,sans-serif;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--rule);border-radius:0;height:44px;padding:0 2px}
+.hot{background:var(--act);border-color:var(--act);color:var(--on)}.hot:not(:disabled):hover{background:#fff;border-color:#fff;color:var(--on)}
+.bare{border-color:#0000;color:var(--mute)}.bare:not(:disabled):hover{color:var(--ink)}
+@media(pointer:coarse){button,.go{min-height:44px}}
+input[type=text]{font:16px 'Instrument Sans',system-ui,sans-serif;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--rule);border-radius:0;height:40px;padding:0 2px;transition:border-color .18s}input[type=text]:hover{border-color:var(--mute)}input[type=text]:focus{outline:0;border-color:var(--ink)}
 input::placeholder{color:var(--mute);opacity:1}
 :focus-visible{outline:2px solid var(--hot);outline-offset:2px}
 [hidden]{display:none!important}
@@ -21,79 +24,120 @@ input::placeholder{color:var(--mute);opacity:1}
 </style></head><body>
 
 <style>
-header{background:var(--bar);display:flex;align-items:center;gap:8px;padding:10px 20px;}
-#title{font:500 29px 'Cormorant Garamond',Garamond,Georgia,serif;border:0;padding:0;flex:1}
-#stat{font-size:13px;color:var(--mute);white-space:nowrap}
-@media(max-width:560px){header{flex-wrap:wrap}#title{flex:1 0 50%}#stat{margin-right:auto}}
+header{background:var(--bar);display:flex;align-items:center;gap:4px;padding:8px 16px;position:relative;z-index:2}
+header,#tray{transition:transform .38s cubic-bezier(.32,.72,0,1),visibility 0s}
+.ic{width:40px;padding:0;border-color:#0000}.ic svg{width:19px;height:19px;flex:none}.ic span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(pointer:coarse){.ic{width:44px}}#home svg{width:16px;height:16px;margin:0 7px 0 -2px}#finish{margin-left:10px}
+/* The bars make way for a big board: first the tray folds down to its tabs, then both leave. `over` brings them back on top of the board */
+.f1:not(.over) #tray{transform:translateY(calc(100% - var(--tabs)))}.f1:not(.over) .pan{visibility:hidden}
+.f2:not(.over) header,.f2:not(.over) #tray{visibility:hidden;transition-delay:0s,.38s}.f2:not(.over) header{transform:translateY(-102%)}.f2:not(.over) #tray{transform:translateY(102%)}
+#title{font-family:'Instrument Sans',system-ui,sans-serif;font-weight:500;font-size:20px;border:0;padding:0 10px;flex:1;border-radius:6px;text-overflow:ellipsis}#title:hover{background:#ffffff0a}#title:focus{background:#ffffff14}
+#stat{font-size:13px;color:var(--mute);white-space:nowrap;margin-right:10px}
+@media(max-width:560px){#heap .bar{flex-wrap:wrap;gap:6px 10px}#hn{flex:1 0 100%;order:-1;margin:0;text-align:center}header{flex-wrap:wrap;padding:6px 10px;gap:0}#title{flex:1 1 70px;padding:0 4px}#home{width:44px;padding:0}#home svg{margin:0;width:19px;height:19px}#home span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#finish{margin-left:6px}#stat:not(.bad){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#stat.bad{order:9;flex:1 0 100%;padding:4px;margin:0}}
 </style>
 <header>
-<a class="go" id="home" href="/" hidden>Gallery</a>
+<a class="go bare" id="home" href="/" hidden><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3.500 5.500 9l5.500 5.500"/></svg><span>My boards</span></a>
 <input type="text" id="title" aria-label="Board name" placeholder="My 2027" maxlength="60">
 <span id="stat" role="status">Opening…</span>
-<button id="undo" disabled>Undo</button><button id="redo" disabled>Redo</button>
+<button id="undo" class="ic" title="Undo" disabled><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3 2.500 6.500 6 10M2.500 6.500H11a4.250 4.250 0 0 1 0 8.500H7"/></svg><span>Undo</span></button><button id="redo" class="ic" title="Redo" disabled><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 3.500 3.500L12 10M15.500 6.500H7a4.250 4.250 0 0 0 0 8.500h4"/></svg><span>Redo</span></button>
+<button id="full" class="ic" title="Full screen" aria-label="Full screen" aria-pressed="false"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2.500h4.500V7M7 15.500H2.500V11M15.500 2.500l-5 5M2.500 15.500l5-5"/></svg><span>Full screen</span></button>
 <button id="finish" class="hot">Save photo</button>
 </header>
 
 <style>
-#stage{flex:1;min-height:0;position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:var(--mat)}
+#stage{position:fixed;inset:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:var(--mat)}
 #wall{object-fit:cover;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #board{position:absolute;transform-origin:0 0}
-#paper{background:url(paper.jpg);background-blend-mode:multiply;isolation:isolate;position:absolute;inset:0;overflow:hidden;border-radius:4px;box-shadow:0 1px 0 #fff6 inset,0 3px 6px #0008,0 28px 60px #000b}
-.pc{position:absolute;pointer-events:none;outline:0;filter:drop-shadow(0 1px 1px #0005) drop-shadow(0 7px 9px #0003)}
+#paper{background:url(paper.jpg);background-blend-mode:multiply;isolation:isolate;position:absolute;inset:0;overflow:hidden;border-radius:1px;box-shadow:0 1px 2px #0006,0 10px 24px #0005,0 40px 80px #0007}
+.pc{position:absolute;pointer-events:none;outline:0;--d:7px;filter:drop-shadow(0 1px 1px #0005) drop-shadow(calc(var(--d)*var(--sn)) calc(var(--d)*var(--cs)) 9px #0003)}
 .pc img{display:block;width:100%;height:100%}
-#sel{position:absolute;outline:calc(2px*var(--ik)) solid #a35f2e;pointer-events:none}
+.pc{transition:scale .22s cubic-bezier(.23,1,.32,1),translate .22s cubic-bezier(.23,1,.32,1),rotate .22s cubic-bezier(.23,1,.32,1),filter .22s}
+.pc.lift,.pc.land{z-index:99999!important}.pc.land{z-index:99998!important}
+.pc.lift{scale:var(--up);translate:var(--dx) var(--dy);rotate:var(--tw);transition-duration:.3s;--d:calc(18px*var(--ik));filter:drop-shadow(0 2px 3px #0005) drop-shadow(calc(var(--d)*var(--sn)) calc(var(--d)*var(--cs)) calc(18px*var(--ik)) #0007)}
+.pc.held{scale:1.05;rotate:var(--sw,0deg);transition:scale .14s ease-out,filter .14s;--d:calc(14px*var(--ik));filter:drop-shadow(0 2px 3px #0004) drop-shadow(calc(var(--d)*var(--sn)) calc(var(--d)*var(--cs)) calc(14px*var(--ik)) #0005)}
+.pc.drop{transition:scale .28s cubic-bezier(.34,1.56,.64,1),rotate .28s cubic-bezier(.34,1.56,.64,1),filter .28s}
+.moving #sel,.moving #edit,.shaping #edit{opacity:0;pointer-events:none}
+#sel{position:absolute;outline:calc(1.25px*var(--ik)) solid #fff;box-shadow:0 0 0 calc(2.250px*var(--ik)) #17201dcc;pointer-events:none}
 #sel i{position:absolute;width:calc(44px*var(--ik));height:calc(44px*var(--ik));margin:calc(-22px*var(--ik));pointer-events:auto;touch-action:none;display:grid;place-items:center}
-#sel i::after{content:"";width:36%;height:36%;box-shadow:0 0 0 calc(1.5px*var(--ik)) #a35f2e;border-radius:50%;background:#fff}
-#hr{left:50%;top:calc(-30px*var(--ik));cursor:grab}
-#hs{left:100%;top:100%;cursor:nwse-resize}#hs::after{border-radius:28%!important}
-#edit{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:flex;gap:2px;background:var(--bar);border-radius:24px;padding:2px;box-shadow:0 6px 22px #34180f30;z-index:3}
-#edit button{border:0;padding:0 11px;font-size:14px}@media(max-width:400px){#edit button{padding:0 8px}}
-#empty{container-type:size;background:#fdfaf4 url(paper.jpg);background-blend-mode:multiply;border-radius:4px;position:absolute;inset:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:22px;padding:clamp(14px,3vw,36px);pointer-events:none;color:#34180f}
-#empty h1{font:500 clamp(25px,7cqw,60px)/1.04 'Cormorant Garamond',Garamond,Georgia,serif;margin:0;max-width:9em;text-wrap:balance}
-#empty button{background:#2f1d11;border-color:#2f1d11;color:#f6ead8;pointer-events:auto}#empty svg{position:absolute;inset:0;width:100%;height:100%}#empty h1,#empty button{position:relative}
-#toast{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:#ead2a8;color:#24160d;padding:12px 18px;border-radius:22px;font-size:15px;width:max-content;max-width:calc(100% - 32px);z-index:4}
-#stage.drop{box-shadow:inset 0 0 0 6px var(--hot)}
+#sel i::after{content:"";width:30%;height:30%;box-shadow:0 0 0 calc(1px*var(--ik)) #17201dcc,0 calc(1px*var(--ik)) calc(4px*var(--ik)) #0006;border-radius:50%;background:#fff}
+#hr{left:var(--hrx,50%);top:var(--hry,0);cursor:grab}
+#hs{left:var(--hsx,100%);top:var(--hsy,100%);cursor:nwse-resize}#hs::after{border-radius:18%!important}
+.eg{position:absolute;touch-action:none;--o:calc(20px*var(--ik));--n:calc(4px*var(--ik));--t:calc(var(--o) + var(--n))}
+@media(pointer:coarse){.eg{--n:calc(14px*var(--ik))}}
+.eg::after{content:"";position:absolute;background:#fff;border-radius:calc(2px*var(--ik));opacity:.28;transition:opacity .25s,scale .35s cubic-bezier(.22,1,.36,1)}
+.eg:hover::after,.eg.on::after{opacity:1;scale:1.25}
+.eg[data-g=l],.eg[data-g=r]{top:0;bottom:0;width:var(--t);cursor:ew-resize}.eg[data-g=t],.eg[data-g=b]{left:0;right:0;height:var(--t);cursor:ns-resize}
+.eg[data-g*=l]{right:calc(100% - var(--n))}.eg[data-g*=r]{left:calc(100% - var(--n))}.eg[data-g*=t]{bottom:calc(100% - var(--n))}.eg[data-g*=b]{top:calc(100% - var(--n))}
+.eg[data-g=l]::after,.eg[data-g=r]::after{width:calc(2px*var(--ik));height:min(calc(36px*var(--ik)),40%);top:50%;translate:0 -50%}.eg[data-g=t]::after,.eg[data-g=b]::after{height:calc(2px*var(--ik));width:min(calc(36px*var(--ik)),40%);left:50%;translate:-50% 0}
+.eg[data-g=l]::after{right:calc(var(--n) + 7px*var(--ik))}.eg[data-g=r]::after{left:calc(var(--n) + 7px*var(--ik))}.eg[data-g=t]::after{bottom:calc(var(--n) + 7px*var(--ik))}.eg[data-g=b]::after{top:calc(var(--n) + 7px*var(--ik))}
+.eg.c{width:calc(40px*var(--ik));height:calc(40px*var(--ik));--n:calc(20px*var(--ik));cursor:nwse-resize}.eg[data-g=tr],.eg[data-g=bl]{cursor:nesw-resize}
+.eg.c::after{width:calc(13px*var(--ik));height:calc(13px*var(--ik));background:none;border-radius:0;border:0 solid #fff;--b:calc(2px*var(--ik));--e:calc(9px*var(--ik))}
+.eg[data-g=tl]::after{border-width:var(--b) 0 0 var(--b);left:var(--e);top:var(--e)}.eg[data-g=tr]::after{border-width:var(--b) var(--b) 0 0;right:var(--e);top:var(--e)}.eg[data-g=bl]::after{border-width:0 0 var(--b) var(--b);left:var(--e);bottom:var(--e)}.eg[data-g=br]::after{border-width:0 var(--b) var(--b) 0;right:var(--e);bottom:var(--e)}
+#board.settle{transition:transform .4s cubic-bezier(.32,.72,0,1)}
+#board.pull #paper{box-shadow:0 0 0 calc(1.5px*var(--ik)) var(--act),0 10px 24px #0005,0 40px 80px #0007}
+@media(pointer:coarse){#keyb{display:none}}
+#pieces{position:absolute;inset:0}#board.pull #pieces{will-change:translate}
+@media(pointer:coarse) and (max-width:700px){.eg[data-g*=l]{display:none}} /* the phone's own swipe-back lives on that side */
+@media(prefers-reduced-motion:reduce){.pc.lift,.pc.held{scale:1!important;translate:none!important;rotate:none!important}}
+#show{position:absolute;left:50%;bottom:34px;translate:-50% 0;z-index:3;background:var(--bar);opacity:.8;box-shadow:0 6px 22px #0008}#show:hover,#show:focus-visible{opacity:1}
+#room{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--bar);color:var(--ink);padding:10px 16px;border-radius:8px;font-weight:500;white-space:nowrap;pointer-events:none;z-index:4;box-shadow:0 8px 30px #0008}
+#edit{position:absolute;top:calc(var(--top,0px) + 10px);left:50%;transform:translateX(-50%);display:flex;background:var(--bar);border-radius:8px;padding:3px;box-shadow:0 1px 2px #0005,0 8px 24px #0006;z-index:3;transition:opacity .15s}
+#edit button{border:0;padding:0 10px;font-size:13px;min-height:34px;border-radius:5px}@media(pointer:coarse){#edit button{min-height:42px;font-size:14px}}@media(max-width:400px){#edit button{padding:0 8px}}
+#empty{container-type:size;background:#fbfaf7 url(paper.jpg);background-blend-mode:multiply;border-radius:1px;position:absolute;inset:0;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:clamp(12px,3.4cqh,30px);padding:clamp(16px,5cqw,60px);pointer-events:none;color:#1d2321}
+#empty h1{font-family:'Instrument Sans',system-ui,sans-serif;font-weight:500;font-size:clamp(25px,8.6cqw,92px);line-height:.96;letter-spacing:-.035em;font-stretch:78%;margin:0;max-width:8em;text-wrap:balance}
+#empty div{display:flex;flex-wrap:wrap;gap:8px}#empty button{pointer-events:auto;color:#1d2321;border-color:#1d232155}#empty button:hover{background:#1d232112}#empty .hot,#empty .hot:hover{background:#1d2321;border-color:#1d2321;color:#fff}
+@container(max-height:200px){#empty h1{font-size:24px}}
+#toast{position:absolute;bottom:calc(var(--bot,0px) + 12px);left:50%;transform:translateX(-50%);background:var(--act);color:var(--on);padding:11px 16px;border-radius:8px;box-shadow:0 8px 24px #0006;font-size:14px;width:max-content;max-width:calc(100% - 32px);z-index:4;pointer-events:none}
+#stage.drop{box-shadow:inset 0 0 0 3px var(--hot)}
 </style>
 <main id="stage" aria-label="Your board">
-<picture><source media="(max-aspect-ratio:3/4)" srcset="tall.jpg"><img id="wall" src="room.jpg" alt=""></picture>
-<div id="board"><div id="paper"></div><div id="sel" hidden><i id="hr" title="Turn"></i><i id="hs" title="Resize"></i></div></div>
+<picture><source media="(max-aspect-ratio:3/4)" srcset="tall.jpg?v=2"><img id="wall" src="room.jpg?v=2" alt=""></picture>
+<div id="board"><div id="paper"><div id="pieces"></div></div><div id="sel" hidden><i id="hr" title="Turn"></i><i id="hs" title="Resize"></i></div></div>
 <div id="empty">
-<h1>What do you want more of this year?</h1><button class="hot" id="add0">Add pictures</button></div>
+<h1>What do you want more of this year?</h1><div><button class="hot" id="dig0">Open the magazine pile</button><button id="add0">Upload pictures</button></div></div>
 <div id="edit" hidden><button data-e="cut" id="recut">Edit cut</button><button data-e="front">Front</button><button data-e="back">Back</button><button data-e="flip">Flip</button><button data-e="copy">Copy</button><button data-e="del">Delete</button></div>
+<div id="room" hidden></div>
+<button id="show" hidden>Show tools</button>
 <div id="toast" role="status" hidden></div>
 </main>
 
 <style>
-#tray{background:var(--bar);padding:4px 20px 14px}
-#tabs{display:flex;gap:4px;overflow-x:auto;padding:3px}
-#tabs button{border:0;color:var(--mute);flex:none;padding:0 15px}
-#tabs [aria-selected=true]{background:var(--tint);color:var(--ink)}
-.pan{min-height:92px;display:flex;flex-direction:column;justify-content:center;gap:8px;padding-top:6px}
-.row{display:flex;gap:8px;align-items:center;overflow-x:auto;padding:3px}.row>*{flex:none}.row>.fill{flex:1 1 150px}
-.th{position:relative;height:80px}.th>button:first-child{height:80px;padding:0;overflow:hidden;border-radius:12px}.th img{height:80px;max-width:150px;object-fit:cover;display:block}
-.th .x{position:absolute;right:0;top:0;min-height:34px;padding:0 9px;border:0;border-radius:0 12px 0 12px;font-size:13px;background:#34180f;color:#fff}
-.sw{width:44px;padding:0;border-color:var(--rule)}
-[aria-pressed=true]{outline:1.5px solid var(--act);outline-offset:2px}
+#tray{background:var(--bar);padding:0 16px 14px;margin-top:auto;position:relative;z-index:2}
+#tabs{display:flex;gap:22px;overflow-x:auto;padding:0 2px;scrollbar-width:none}
+#tabs button{border:0;border-radius:0;color:var(--mute);flex:none;padding:0;min-height:44px;background:none;box-shadow:inset 0 0 0 #fff}
+#tabs button:hover{color:var(--ink)}#tabs [aria-selected=true]{color:var(--ink);box-shadow:inset 0 -1.500px 0 var(--ink)}#tabs button:focus-visible{outline-offset:-4px}
+.pan{display:flex;flex-direction:column;justify-content:center;gap:8px;padding-top:10px;min-height:112px}
+.do,.on{display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0}
+@media(min-width:900px){#tabs{border-bottom:1px solid #eeede71a}.pan{flex-direction:row;justify-content:flex-start;align-items:stretch;gap:28px;height:140px}.do{flex:0 0 340px}#p-words .do{flex-basis:420px}#p-paper .do{flex-basis:auto}.on{flex:1}}
+.row{display:flex;gap:8px;align-items:center;overflow-x:auto;padding:3px;margin:0 -3px;scrollbar-width:thin;scrollbar-color:#eeede733 #0000}.row>*{flex:none}.row>.fill{flex:1 1 150px}
+.th{position:relative;height:80px}.th>button:first-child{height:80px;padding:0;overflow:hidden;border-radius:3px;border:0}.th img{height:80px;max-width:150px;object-fit:cover;display:block}
+.th .x{position:absolute;right:0;top:0;min-height:34px;padding:0 9px;border:0;border-radius:0 3px 0 3px;font-size:13px;background:#1d2321;color:#fff}
+.sw{width:34px;min-height:34px;padding:0;border-radius:3px;border-color:var(--rule);font-size:13px}@media(pointer:coarse){.sw{width:44px;min-height:44px}}
+.row [aria-pressed=true]{outline:1.5px solid var(--act);outline-offset:2px}
 .row:focus{outline:0}
-.note{font-size:14px;color:var(--mute);margin:0}.note a{color:var(--ink);text-underline-offset:3px}
-.hit{height:96px;padding:0;border:0;border-radius:6px;overflow:hidden}.hit img{height:96px;display:block}
-.tape{width:96px;padding:0;border:0}.tape canvas{width:88px}
+.note{font-size:13px;line-height:1.5;color:var(--mute);margin:0}.do .note{text-wrap:pretty}#vibes{flex-wrap:wrap;gap:0 18px}#vibes button{border:0;padding:0;border-radius:0;min-height:34px;font-size:15px;font-weight:400}#vibes button:hover{background:none;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}#found:not([hidden])~#vibes{display:none}
+#fonts button{border-color:#0000;padding:0 12px;min-height:44px}@media(min-width:900px){#fonts{flex-wrap:wrap;gap:2px 4px}}@media(max-width:899px){#vibes{flex-wrap:nowrap}#vibes button{min-height:44px}}
+#sizes{gap:4px}#sizes button{border-color:#0000;color:var(--mute);padding:0 12px}#sizes button[aria-pressed=true]{outline:0;background:var(--tint);color:var(--ink)}.note a{color:var(--ink);text-underline-offset:3px}
+.hit{height:96px;padding:0;border:0;border-radius:2px;overflow:hidden}.hit img{height:96px;display:block}
+#pile{gap:0;padding:9px 22px 9px 8px;min-height:116px;margin:0;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 46px),#0000)}#pile .hit{border-radius:0;overflow:visible;background:none;transition:translate .2s,rotate .2s;rotate:var(--lean);margin-right:-20px;top:var(--dip);position:relative}#pile .hit:hover,#pile .hit:focus-visible{z-index:1}#pile .hit{display:grid;place-items:center}#pile .hit img{height:auto;width:auto;max-height:96px;max-width:168px;filter:drop-shadow(0 2px 5px #0007)}@media(hover:hover) and (pointer:fine){#pile .hit:hover{translate:0 -4px;rotate:0deg}}
+#peek{position:fixed;left:0;top:0;z-index:5;pointer-events:none;transform-origin:0 0;border-radius:2px;overflow:hidden;background:#e6e5df;box-shadow:0 4px 10px #0006,0 24px 60px #0009;opacity:0;visibility:hidden;transition:transform .32s cubic-bezier(.22,1,.36,1),width .32s cubic-bezier(.22,1,.36,1),height .32s cubic-bezier(.22,1,.36,1),opacity .2s,visibility 0s .32s}
+#peek.on{opacity:1;visibility:visible;transition-delay:0s}#peek.now{transition:none}#peek img{display:block;width:100%;height:100%;object-fit:cover}#peek.torn{background:none;box-shadow:none;overflow:visible;filter:drop-shadow(0 3px 6px #0007) drop-shadow(0 20px 36px #0009)}
 </style>
 <section id="tray">
-<div id="tabs" role="tablist"><button role="tab" data-t="pics">Pictures</button><button role="tab" data-t="find">Find pictures</button><button role="tab" data-t="words">Words</button><button role="tab" data-t="tape">Tape</button><button role="tab" data-t="paper">Board</button></div>
-<div class="pan" id="p-pics"><div class="row"><button class="hot" id="add">Add pictures</button><div class="row" id="thumbs" style="padding:0;overflow:visible"></div><p class="note" id="hint">You can also paste or drop pictures here.</p></div></div>
-<div class="pan" id="p-find" hidden><div class="row"><input type="text" id="q" class="fill" placeholder="Search a picture or a vibe" aria-label="Search pictures"><button class="hot" id="sgo" hidden>Search</button></div>
-<div class="row" id="found" hidden></div><div class="row" id="vibes"></div><p class="note" id="fnote" role="status" hidden></p><p class="note" id="more">Or look on <a id="l0" target="_blank" rel="noopener">Pinterest</a>, <a id="l2" target="_blank" rel="noopener">Google Images</a> or <a id="l1" target="_blank" rel="noopener">Unsplash</a>, then copy a picture and paste it here. On a phone, save it and use Add pictures.</p></div>
-<div class="pan" id="p-words" hidden><div class="row"><input type="text" id="wt" class="fill" placeholder="Type a word or phrase" aria-label="Words" maxlength="90"><button class="hot" id="wadd">Add words</button></div><div class="row" id="fonts"></div><div class="row" id="cols"></div></div>
-<div class="pan" id="p-tape" hidden><div class="row" id="tapes"></div></div>
-<div class="pan" id="p-paper" hidden><div class="row" id="sizes"></div><div class="row" id="papers"></div></div>
+<div id="tabs" role="tablist"><button role="tab" data-t="pics">Upload</button><button role="tab" data-t="find">Find pictures</button><button role="tab" data-t="scraps">Magazine pile</button><button role="tab" data-t="words">Words</button><button role="tab" data-t="paper">Board</button></div>
+<div class="pan" id="p-pics"><div class="do"><div class="row"><button class="hot" id="add">Upload pictures</button></div><p class="note" id="hint">You can also paste a picture, or drop one anywhere on this page.</p></div><div class="on"><div class="row" id="thumbs"></div></div></div>
+<div class="pan" id="p-find" hidden><div class="do"><div class="row"><input type="text" id="q" class="fill" placeholder="Search for a picture" aria-label="Search pictures"><button class="hot" id="sgo" hidden>Search</button></div><p class="note" id="more">Or look on <a id="l0" target="_blank" rel="noopener">Pinterest</a>, <a id="l2" target="_blank" rel="noopener">Google Images</a> or <a id="l1" target="_blank" rel="noopener">Unsplash</a>, then copy a picture and paste it here. On a phone, save it, then use Upload.</p></div>
+<div class="on"><div class="row" id="found" hidden></div><div class="row" id="vibes"></div><p class="note" id="fnote" role="status" hidden></p></div></div>
+<div class="pan" id="p-scraps" hidden><div class="do"><div class="row"><button class="hot" id="dig">Open the pile</button><button id="mix">Shuffle</button><button id="again" hidden>New shape</button></div><p class="note" id="snote">Choose a clipping to put it on your board, or open the pile to dig through it.</p><input type="text" id="sw" aria-label="Words on this clipping" title="Use / to start the next part" maxlength="400" hidden></div><div class="on"><div class="row" id="pile"></div></div></div>
+<div class="pan" id="p-words" hidden><div class="do"><div class="row"><input type="text" id="wt" class="fill" placeholder="Type a word or phrase" aria-label="Words" maxlength="90"><button class="hot" id="wadd">Add words</button></div><div class="row" id="cols"></div></div><div class="on"><div class="row" id="fonts"></div></div></div>
+<div class="pan" id="p-paper" hidden><div class="do"><div class="row" id="sizes"></div><p class="note">Drag any edge of the board to make it bigger.</p></div><div class="on"><div class="row" id="papers"></div><div class="row"><button id="fresh" hidden>New board</button><button id="keyb">Keyboard shortcuts</button></div></div></div>
 </section>
 <input type="file" id="file" accept="image/*" multiple hidden>
+<div id="peek" aria-hidden="true"><img alt=""></div>
 
 <style>
 dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--mat);color:var(--ink)}
 dialog[open]{display:flex;flex-direction:column}
-.bar{background:var(--bar);display:flex;flex-wrap:wrap;gap:8px;padding:10px 20px;align-items:center}
+.bar{background:var(--bar);display:flex;flex-wrap:wrap;gap:8px;padding:8px 16px;align-items:center}
 .bar .sp{flex:1}
 #cw,#pw{grid-template:minmax(0,1fr)/minmax(0,1fr);flex:1;min-height:0;display:grid;place-items:center;padding:16px;overflow:hidden}
 #cw{touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}#how{flex:1 1 260px;min-height:2.9em;display:flex;align-items:center}
@@ -101,6 +145,18 @@ dialog[open]{display:flex;flex-direction:column}
 #pimg{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 24px 60px -12px #0005;-webkit-touch-callout:default}
 label.ck{display:inline-flex;gap:8px;align-items:center;min-height:44px;font-weight:500;font-size:14px}label.ck input{width:22px;height:22px;accent-color:var(--hot)}
 </style>
+<style>
+/* the pile, thrown on the floor */
+/* it lies on a cutting mat, ruled like a real one */
+#heap{background:#22302c;overflow:hidden}#floor{flex:1;min-height:0;overflow:hidden auto;position:relative;background:linear-gradient(#dff0e61f 1px,#0000 1px) 0 0/100% 240px local,linear-gradient(90deg,#dff0e61f 1px,#0000 1px) 0 0/240px 100% local,linear-gradient(#dff0e60d 1px,#0000 1px) 0 0/100% 48px local,linear-gradient(90deg,#dff0e60d 1px,#0000 1px) 0 0/48px 100% local,#2a3a35;box-shadow:inset 0 0 140px #0007;user-select:none;-webkit-user-select:none;overscroll-behavior:contain}
+#heapin{position:relative;min-height:100%}.bit{position:absolute;left:0;top:0;padding:0;border:0;min-height:0;border-radius:0;background:none;pointer-events:none;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(var(--s,1));transition:transform .28s cubic-bezier(.2,.9,.3,1.1),opacity .25s;will-change:transform}.bit img{display:block;width:100%;height:100%;filter:drop-shadow(0 2px 3px #0008) drop-shadow(0 9px 14px #0006)}
+.bit.toss{opacity:0;transform:translate(var(--fx),var(--fy)) rotate(calc(var(--r)*4)) scale(1.25)}.bit.up{--s:var(--grow,1.12);z-index:9998!important}.bit.drag{transition:none;--s:1.05}.bit.gone{opacity:0;transform:translate(var(--x),calc(var(--y) - 46vh)) rotate(var(--r)) scale(.5);transition:transform .42s cubic-bezier(.5,0,.7,.4),opacity .42s}.bit:focus-visible{outline:3px solid var(--act);outline-offset:4px;z-index:9999!important}
+@media(prefers-reduced-motion:reduce){.bit,.bit.gone{transition:opacity .15s}.bit.toss{transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+</style>
+<dialog id="heap" aria-label="Magazine pile">
+<div id="floor"><div id="heapin"></div></div>
+<div class="bar"><button id="hx">Back to board</button><p class="note" id="hn" role="status"></p><span class="sp"></span><button id="toss" class="hot">Shuffle</button></div>
+</dialog>
 <dialog id="cut" aria-label="Cut out a picture">
 <div class="bar"><div class="row" id="tools"></div><p class="note" id="how"></p></div>
 <div id="cw"><canvas id="cv"></canvas></div>
@@ -113,14 +169,18 @@ label.ck{display:inline-flex;gap:8px;align-items:center;min-height:44px;font-wei
 </dialog>
 
 <style>
-#pub{margin:auto;width:min(460px,calc(100% - 32px));height:fit-content;max-height:calc(100% - 24px);overflow:auto;background:var(--bar);border-radius:14px;box-shadow:0 30px 80px #000}
-#pub::backdrop{background:#000a}#pub form{display:grid;gap:14px;padding:24px}#pub h2{font:500 32px/1.05 'Cormorant Garamond',Garamond,Georgia,serif;margin:0}#pub label{font-size:14px;color:var(--mute);display:grid;gap:2px}#pub p{margin:0;font-size:15px}
+#pub,#keys{margin:auto;width:min(460px,calc(100% - 32px));height:fit-content;max-height:calc(100% - 24px);overflow:auto;background:var(--bar);border-radius:10px;box-shadow:0 30px 80px #000a}
+#pub::backdrop,#keys::backdrop{background:#000a}#pub form,#keys form{display:grid;gap:14px;padding:24px}#keys dl{display:grid;grid-template-columns:1fr auto;gap:9px 20px;margin:0;font-size:15px}#keys dd{margin:0;text-align:right;color:var(--mute)}#pub h2,#keys h2{font-weight:500;font-size:26px;line-height:1.05;margin:0}#pub label{font-size:14px;color:var(--mute);display:grid;gap:2px}#pub p{margin:0;font-size:15px}
 </style>
-<dialog id="pub" aria-label="Share to gallery"><form id="pf"><h2>Hang it in the gallery</h2><p>Anyone will be able to see this board. It goes up right away, and you can remove it later from this browser.</p>
+<dialog id="pub" aria-label="Share to gallery"><form id="pf"><h2>Share to the gallery</h2><p>Anyone will be able to see this board. It appears right away, and you can remove it later from this browser.</p>
 <label>Board name<input type="text" id="pt" maxlength="60"></label><label>Your first name (optional)<input type="text" id="pn" maxlength="40" autocomplete="off"></label>
-<p class="note">Leave out anything private, and only use pictures you are happy to share publicly.</p><p id="ps" role="status" hidden></p><div class="row"><button type="submit" class="hot" id="pgo">Share it</button><button type="button" id="px">Not now</button></div></form></dialog>
+<p class="note">Leave out anything private, and only use pictures you are happy to share publicly.</p><p id="ps" role="status" hidden></p><div class="row"><button type="submit" class="hot" id="pgo">Share board</button><button type="button" id="px">Cancel</button></div></form></dialog>
+<dialog id="keys" aria-label="Keyboard shortcuts"><form method="dialog"><h2>Shortcuts</h2><dl></dl><div class="row"><button class="hot">Done</button></div></form></dialog>
+<script src="light.js"></script>
 <script src="site.js"></script>
 <script src="draw.js"></script>
+<script src="scraps.js"></script>
+<script src="magazine.js"></script>
 <script>{
 const $=i=>document.getElementById(i),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const PAPERS=['#ffffff','#f8f0e1','#eadcc3','#d5c4a8','#d9cfc9','#c4c9bd','#5a1a22','#26352c','#2b1a10'],DARK=PAPERS.slice(6).concat('#000000','#1426ff','#d92b1c','#1d2f5e','#2b2b2b');
@@ -129,26 +189,38 @@ const VIBES=['slow mornings','cozy apartment','women founders','ocean light','di
 /* ---------- state, history, saving ---------- */
 const S=new Map([['board',{size:'wide',bg:'#ffffff',title:''}]]),base=new Map([['board',JSON.stringify(S.get('board'))]]);
 const T=new Map(),blobs=new Map(),assetOf=new Map(),known=new Set(),dirty=new Map();
+const lost=new Set(); // pictures that could not be saved yet
 let past=[],future=[],sel=null,active=null,db=null,busy=false,mem=false,upl=0,bad='';
-const B=()=>S.get('board'),dims=()=>SIZES[B().size]||SIZES.wide;
+const B=()=>S.get('board'),dims=()=>sizeOf(B());
 const path=id=>id==='board'?'meta/board':'pieces/'+id;
-function stat(){ $('stat').textContent=bad||(mem?'Not saving in this view':!db?'Connecting…':dirty.size||upl?'Saving…':window.studio?'Saved on this device':'Saved') }
+const missing=()=>lost.size>0&&[...S.values()].some(p=>lost.has(p.img));
+function stat(){ $('stat').classList.toggle('bad',!!bad||missing()||mem);$('stat').textContent=bad||(missing()?'A picture is not saved':mem?'Not saving in this view':!db?'Connecting…':dirty.size||upl?'Saving…':window.studio?'Saved on this device':'Saved') }
 function queue(p,d){dirty.set(p,d);stat();pump()}
 async function pump(){
-  if(!db||busy)return;busy=true;let fails=0;
-  while(dirty.size){const [p,d]=dirty.entries().next().value;
-    try{d?await db.doc(p).set(d):await db.doc(p).delete();if(dirty.get(p)===d)dirty.delete(p);fails=0;bad=''}
+  if(!db||busy)return;busy=true;let fails=0,wrote=false;await null; // wait for the rest of this change, so it is saved in one go
+  while(dirty.size){const all=db.batch?[...dirty]:[dirty.entries().next().value],[p,d]=all[0];
+    try{if(db.batch)await db.batch(all);else d?await db.doc(p).set(d):await db.doc(p).delete();for(const [q,v] of all)if(dirty.get(q)===v)dirty.delete(q);fails=0;bad='';wrote=true}
     catch(e){if(++fails>3||(e&&e.code==='quota_exceeded')){bad='Could not save. Your next change will retry';break}await new Promise(r=>setTimeout(r,900*fails+Math.random()*400))}}
-  busy=false;stat()}
+  busy=false;stat();if(!dirty.size&&wrote)tabs?.postMessage(studio.id)}
 function save(id){const p=S.get(id);if(!p)return queue(path(id),null);
-  if(p.kind==='cut'){const a=assetOf.get(p.img);if(!a)return;const f=assetOf.get(p.from);queue(path(id),{...p,asset:a,...(f&&{fromAsset:f})})}else queue(path(id),{...p})}
+  if(p.kind==='cut'){const a=assetOf.get(p.img);if(!a){if(lost.delete(p.img))upload(p.img,blobs.get(p.img));return}const f=assetOf.get(p.from);queue(path(id),{...p,asset:a,...(f&&{fromAsset:f})})}else queue(path(id),{...p})}
 function commit(){const ch=[];
   for(const id of new Set([...S.keys(),...base.keys()])){const n=S.has(id)?JSON.stringify(S.get(id)):null,o=base.get(id)??null;if(n!==o){ch.push([id,o,n]);n===null?base.delete(id):base.set(id,n)}}
   if(ch.length){past.push(ch);if(past.length>150)past.shift();future=[];ch.forEach(c=>save(c[0]))}render()}
 function travel(from,to,i){const ch=from.pop();if(!ch)return;to.push(ch);
   for(const c of ch){const v=c[i];if(v===null){S.delete(c[0]);base.delete(c[0])}else{S.set(c[0],JSON.parse(v));base.set(c[0],v)}save(c[0])}
   if(!S.has(sel))sel=null;render()}
-const undo=()=>travel(past,future,1),redo=()=>travel(future,past,2);
+const still=()=>{if(g||st)return false;clearTimeout(wd);commit();return true}; // keep what is half done first, so undo takes back only that
+const undo=()=>still()&&travel(past,future,1),redo=()=>still()&&travel(future,past,2);
+
+/* ---------- leaving, other tabs ---------- */
+const tabs=window.studio&&window.BroadcastChannel?new BroadcastChannel('vision-board'):null;let stale=false;
+const unsaved=()=>!mem&&(dirty.size>0||upl>0||missing());
+if(tabs)tabs.onmessage=e=>{if(e.data===studio.id)stale=true};
+addEventListener('focus',()=>{if(stale&&!unsaved()&&!document.querySelector('dialog[open]'))location.reload()}); // another tab changed this board
+addEventListener('pageshow',e=>{if(e.persisted&&window.studio&&!unsaved())location.reload()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden||g||st)return;clearTimeout(wd);B().title=$('title').value.trim();commit()});
+if(window.studio)addEventListener('beforeunload',e=>{if(unsaved())e.preventDefault()});
 
 let tt;function toast(m){$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,5000)}
 const use=n=>window.claude&&claude.use?claude.use(n).catch(()=>null):Promise.resolve(null);
@@ -156,8 +228,8 @@ const assetsP=use('assets');
 async function upload(key,blob){blobs.set(key,blob);upl++;stat();
   try{const a=await assetsP;if(!a){if(db)bad='New pictures cannot be saved in this view';return}
     let r;try{r=await a.upload(blob)}catch(e){await new Promise(r=>setTimeout(r,1500));r=await a.upload(blob)}
-    assetOf.set(key,r.id);for(const [id,p] of S)if(p.img===key||p.from===key)save(id);for(const [id,t] of T)if(t.img===key)queue('photos/'+id,{...t,asset:r.id})}
-  catch(e){bad='A picture could not be saved';toast('That picture is on your board but could not be saved. Try adding it again.')}
+    lost.delete(key);assetOf.set(key,r.id);for(const [id,p] of S)if(p.img===key||p.from===key)save(id);for(const [id,t] of T)if(t.img===key)queue('photos/'+id,{...t,asset:r.id})}
+  catch(e){lost.add(key);toast('That picture could not be saved, so it will be gone if you close this page. This device may be out of space. Moving the picture tries again.')}
   finally{upl--;stat()}}
 
 /* ---------- pictures for every kind of piece ---------- */
@@ -166,123 +238,291 @@ async function pic(key){let b=blobs.get(key);const a=assetOf.get(key);
   if(!b&&a&&window.studio){b=await studio.blob(a);if(b)blobs.set(key,b)}
   if(!b&&a){try{const r=await fetch('/_blob/'+a);if(r.ok){b=await r.blob();blobs.set(key,b)}}catch(e){}}
   return loadImg(b?URL.createObjectURL(b):'/_blob/'+a)}
-const keyOf=p=>p.kind==='cut'?p.img:p.kind==='word'?'w'+JSON.stringify([p.text,p.font,p.col]):'t'+p.tape;
+const keyOf=p=>p.kind==='cut'?p.img:p.kind==='word'?'w'+JSON.stringify([p.text,p.font,p.col]):p.kind==='scrap'?'s'+JSON.stringify([p.look,p.text,p.shape||0]):'t'+p.tape;
 function art(p){const k=keyOf(p);let c=cache.get(k);
-  if(!c){c={};c.p=(p.kind==='cut'?pic(p.img):p.kind==='word'?drawWord(p):Promise.resolve(drawTape(p.tape))).then(e=>{
+  if(!c){c={};c.p=(p.kind==='cut'?pic(p.img):p.kind==='word'?drawWord(p):p.kind==='scrap'?drawScrap(p):Promise.resolve(drawTape(p.tape))).then(e=>{
       c.el=e;c.w=e.naturalWidth||e.width;c.h=e.naturalHeight||e.height;c.src=e.src||e.toDataURL();
       try{const m=document.createElement('canvas');m.width=m.height=90;const x=m.getContext('2d');x.drawImage(e,0,0,90,90);c.hit=x.getImageData(0,0,90,90).data}catch(_){}
       return c});c.p.catch(()=>cache.delete(k));cache.set(k,c)}return c}
 
 /* ---------- drawing the board ---------- */
-const nodes=new Map();let K=1;
-function place(el,p){const h=p.w/p.a;el.style.cssText+=`;left:${p.x-p.w/2}px;top:${p.y-h/2}px;width:${p.w}px;height:${h}px;transform:rotate(${p.r}deg)`}
-function fit(){const [,W,H]=dims(),s=$('stage'),w=s.clientWidth,h=s.clientHeight;K=Math.max(.05,Math.min((w-32)/W,(h-(h>430?64:32))/H));
-  const b=$('board');b.style.width=W+'px';b.style.height=H+'px';b.style.transform=`translate(${(w-W*K)/2}px,${(h-H*K)/2}px) scale(${K})`;b.style.setProperty('--ik',1/K);
-  const e=$('empty');e.style.inset=`${(h-H*K)/2}px ${(w-W*K)/2}px`}
+const nodes=new Map();let K=1,st=null;
+function place(el,p){const h=p.w/p.a;el.style.cssText+=`;left:${p.x-p.w/2}px;top:${p.y-h/2}px;width:${p.w}px;height:${h}px;transform:rotate(${p.r}deg);--sn:${Math.sin(p.r*Math.PI/180).toFixed(3)};--cs:${Math.cos(p.r*Math.PI/180).toFixed(3)}`} // the shadow falls down the wall however a picture is turned
+/* ---------- how much of the screen the board takes ---------- */
+// fold: 0 shows all the tools, 1 folds the tray down to its tabs, 2 gives the board the whole window.
+// part: how much of the space left by the tools the board fills, 1 being all of it.
+const HEAD=document.querySelector('header'),taking={fold:0,part:1};let over=false,bx=0,by=0;
+try{const v=JSON.parse(localStorage.vbView||'{}');if([0,1,2].includes(v.fold)&&v.part>=.2&&v.part<=1)Object.assign(taking,v)}catch(e){}
+const tabsH=()=>$('tabs').offsetHeight+8;
+function region(f=taking.fold){const s=$('stage'),w=s.clientWidth,h=s.clientHeight,t=f<2?HEAD.offsetHeight:0,b=h-(f<1?$('tray').offsetHeight:f<2?tabsH():0),m=!f&&b-t>430?24:18;return{x0:18,x1:w-18,y0:t+m,y1:b-m,w:w-36,h:b-t-m*2}}
+const scale=(W,H,q=region())=>Math.max(.03,Math.min(q.w/W,q.h/H));
+function bars(f=taking.fold){const c=document.body.classList,s=$('stage').style,tb=tabsH();c.toggle('f1',f===1);c.toggle('f2',f===2);c.toggle('over',over);$('tray').style.setProperty('--tabs',tb+'px');
+  s.setProperty('--top',(f<2||over?HEAD.offsetHeight:0)+'px');s.setProperty('--bot',(!f||over?$('tray').offsetHeight:f<2?tb:0)+'px');$('show').hidden=f<2||over||!!st;$('full').setAttribute('aria-pressed',taking.fold===2);$('full').lastChild.textContent=taking.fold===2?'Exit full screen':'Full screen';$('full').title=$('full').lastChild.textContent;$('full').setAttribute('aria-label',$('full').lastChild.textContent)}
+function open(v){over=v&&taking.fold>0;bars()}
+function look(fold,part){taking.fold=fold;taking.part=part>.985?1:Math.max(.2,part);over=false;try{localStorage.vbView=JSON.stringify(taking)}catch(e){}settle();fit()}
+function hang(W,H,k,x,y){const b=$('board'),s=$('stage');K=k;bx=x;by=y;b.style.width=W+'px';b.style.height=H+'px';b.style.transform=`translate(${x}px,${y}px) scale(${k})`;b.style.setProperty('--ik',1/k);
+  $('empty').style.inset=`${y}px ${s.clientWidth-x-W*k}px ${s.clientHeight-y-H*k}px ${x}px`}
+// The turn and resize handles sit just outside the piece, on a side that can be reached
+function handles(p){const w=$('stage').clientWidth,h=$('stage').clientHeight-(taking.fold<1?$('tray').offsetHeight:taking.fold<2?tabsH():0),lid=taking.fold<2?HEAD.offsetHeight:0,el=$('sel'),pw=p.w,ph=p.w/p.a,t=p.r*Math.PI/180,C=Math.cos(t),N=Math.sin(t),ox=bx,oy=by,small=Math.min(22,Math.max(0,(88-Math.min(pw,ph)*K)/2))/K,E=$('edit'),bw=E.offsetWidth||300,bh=E.offsetHeight||40;
+  const at=(x,y)=>[ox+(p.x+x*C-y*N)*K,oy+(p.y+x*N+y*C)*K],half=(Math.abs(N)*pw+Math.abs(C)*ph)/2*K,[mx,my]=at(0,0),roomy=w>=700,gap=12+small*K*2;let ex=w/2-bw/2,ey=lid+10,below=false; // on a phone they stay at the top, out from under the hand
+  if(roomy){ex=Math.max(8,Math.min(w-bw-8,mx-bw/2));ey=my-half-bh-gap;if(ey<lid+8){below=true;ey=my+half+gap;if(ey+bh>h-8){below=false;ey=lid+8}}}
+  E.style.left=ex+'px';E.style.top=ey+'px';E.style.transform='none';
+  const free=([x,y],m)=>x>=m&&y>=lid+m&&x<=w-m&&y<=h-m&&!(x>ex-m&&x<ex+bw+m&&y>ey-m&&y<ey+bh+m);
+  const pick=(list,m)=>list.find(q=>free(at(...q),m))||(([x,y])=>{const a=(Math.max(m,Math.min(w-m,x))-ox)/K-p.x,b=(Math.max(lid+76,Math.min(h-m,y))-oy)/K-p.y;return[a*C+b*N,b*C-a*N]})(at(...list[0]));
+  const X=pw/2+small,Y=ph/2+small,far=30/K,r=pick(roomy&&!below?[[0,ph/2+far],[pw/2+far,0],[-pw/2-far,0],[0,-ph/2-far]]:[[0,-ph/2-far],[0,ph/2+far],[-pw/2-far,0],[pw/2+far,0]],16),s=pick([[X,Y],[X,-Y],[-X,Y],[-X,-Y]],12);
+  for(const [k,v] of [['--hrx',r[0]+pw/2],['--hry',r[1]+ph/2],['--hsx',s[0]+pw/2],['--hsy',s[1]+ph/2]])el.style.setProperty(k,v+'px')}
+function fit(){if(st)return;const [,W,H]=dims(),q=region(),k=scale(W,H,q)*taking.part;bars();hang(W,H,k,q.x0+(q.w-W*k)/2,q.y0+(q.h-H*k)/2);if(S.get(sel)&&!g)handles(S.get(sel))}
 function render(){
   const b=B();fit();$('paper').style.backgroundColor=b.bg;if(document.activeElement!==$('title'))$('title').value=b.title;
   for(const [id,n] of nodes)if(!S.has(id)){n.remove();nodes.delete(id)}
   for(const [id,p] of S){if(id==='board')continue;let n=nodes.get(id);
-    if(!n){n=document.createElement('div');n.className='pc';n.tabIndex=0;n.setAttribute('role','img');n.append(new Image);n.firstChild.alt='';n.firstChild.draggable=false;n.onfocus=()=>{if(sel!==id&&n.matches(':focus-visible')){sel=id;render()}};nodes.set(id,n);$('paper').append(n)}
-    n.setAttribute('aria-label',p.kind==='word'?p.text:p.kind==='tape'?'Tape':'Picture cutout');
+    if(!n){n=document.createElement('div');n.className='pc';n.tabIndex=0;n.setAttribute('role','img');n.append(new Image);n.firstChild.alt='';n.firstChild.draggable=false;n.onfocus=()=>{if(sel!==id&&n.matches(':focus-visible')){sel=id;render()}};nodes.set(id,n);$('pieces').append(n)}
+    n.setAttribute('aria-label',p.kind==='word'?p.text:p.kind==='tape'?'Tape':p.kind==='scrap'?scrapName(p):'Picture cutout');
     n.style.zIndex=p.z;place(n,p);const k=keyOf(p);
     if(n.dataset.k!==k){n.dataset.k=k;art(p).p.then(c=>{if(n.dataset.k!==k)return;n.firstChild.src=c.src;const q=S.get(id);if(q&&Math.abs(q.a-c.w/c.h)>.01){q.a=c.w/c.h;if(base.has(id))base.set(id,JSON.stringify(q));render()}}).catch(()=>{delete n.dataset.k})}
     n.firstChild.style.transform=p.flip?'scaleX(-1)':''}
-  const p=S.get(sel);$('sel').hidden=$('edit').hidden=!p;$('recut').hidden=p?.kind!=='cut';if(p)place($('sel'),p);
+  const p=S.get(sel);$('sel').hidden=$('edit').hidden=!p;$('recut').hidden=p?.kind!=='cut'&&p?.look!=='art';if(p){place($('sel'),p);if(!g){$('stage').classList.remove('shaping');handles(p)}}
+  if(ed&&ed!==sel){ed=null;$('wt').value=''}$('wadd').textContent=ed?'Done':'Add words';
   $('empty').hidden=S.size>1;$('undo').disabled=!past.length;$('redo').disabled=!future.length;
   marks()}
-new ResizeObserver(fit).observe($('stage'));
+{const ro=new ResizeObserver(fit);for(const e of [$('stage'),HEAD,$('tray')])ro.observe(e)}
 const pcs=()=>[...S].filter(e=>e[0]!=='board').sort((a,b)=>a[1].z-b[1].z);
 const top=()=>Math.max(0,...pcs().map(e=>e[1].z))+1;
-function put(o){const [,W,H]=dims(),id=uid(),j=n=>(Math.random()-.5)*n;
-  S.set(id,{x:W/2+j(W*.35),y:H/2+j(H*.35),r:Math.round(j(12)),z:top(),flip:false,...o});sel=id;commit();return id}
+// The emptiest place on the board for something this big, preferring the middle
+function space(w,h){const [,W,H]=dims(),P=pcs().map(e=>e[1]),x0=Math.min(w/2+W*.03,W/2),y0=Math.min(h/2+H*.03,H/2);let best=null,least=1/0;
+  for(let i=0;i<=10;i++)for(let k=0;k<=8;k++){const x=x0+(W-2*x0)*i/10,y=y0+(H-2*y0)*k/8;let n=.35*Math.hypot(x-W/2,y-H/2)/Math.hypot(W/2,H/2);
+    for(const p of P)n+=Math.max(0,Math.min(x+w/2,p.x+p.w/2)-Math.max(x-w/2,p.x-p.w/2))*Math.max(0,Math.min(y+h/2,p.y+p.w/p.a/2)-Math.max(y-h/2,p.y-p.w/p.a/2))/Math.min(w*h,p.w*p.w/p.a);
+    if(n<least){least=n;best=[x,y]}}return best}
+function put(o){const [,W,H]=dims(),id=uid(),j=n=>(Math.random()-.5)*n,[x,y]=space(o.w,o.w/o.a);
+  S.set(id,{x:x+j(W*.03),y:y+j(H*.03),r:Math.round(j(12)),z:top(),flip:false,...o});sel=id;commit();return id}
 
 /* ---------- moving, turning, resizing ---------- */
-const pt=e=>{const r=$('board').getBoundingClientRect();return[(e.clientX-r.left)/K,(e.clientY-r.top)/K]};
-function hit(x,y){for(const [id,p] of pcs().reverse()){const t=-p.r*Math.PI/180,dx=x-p.x,dy=y-p.y,h=p.w/p.a;let u=(dx*Math.cos(t)-dy*Math.sin(t))/p.w+.5,v=(dx*Math.sin(t)+dy*Math.cos(t))/h+.5;
+const pt=e=>{const r=$('board').getBoundingClientRect(),k=r.width/dims()[1]||K;return[(e.clientX-r.left)/k,(e.clientY-r.top)/k]}; // measured, as the board may still be settling
+function hit(x,y){const [,BW,BH]=dims();if(x<0||y<0||x>BW||y>BH)return null;for(const [id,p] of pcs().reverse()){const t=-p.r*Math.PI/180,dx=x-p.x,dy=y-p.y,h=p.w/p.a;let u=(dx*Math.cos(t)-dy*Math.sin(t))/p.w+.5,v=(dx*Math.sin(t)+dy*Math.cos(t))/h+.5;
     if(u<0||v<0||u>=1||v>=1)continue;if(p.flip)u=1-u;const c=art(p);if(!c.hit||p.kind==='word'||c.hit[((v*90|0)*90+(u*90|0))*4+3]>25)return id}return null}
-const ptr=new Map();let g=null;
+const ptr=new Map();let g=null,nudged=false,tap={t:0},held=null;
+// With a mouse, the picture under the cursor grows and floats above the others. Nothing on the board really moves.
+let up1=null,upT;
+function lift(id){if(id===sel||!['cut','scrap'].includes(S.get(id)?.kind))id=null;if(id===up1)return;clearTimeout(upT);const o=nodes.get(up1);up1=id;
+  if(o?.classList.contains('lift')){o.classList.replace('lift','land');setTimeout(()=>o.classList.remove('land'),230)}
+  if(id)upT=setTimeout(()=>{const n=nodes.get(id),p=S.get(id);if(!n||!p||up1!==id)return;
+    const [,W,H]=dims(),h=p.w/p.a,t=p.r*.6*Math.PI/180,C=Math.abs(Math.cos(t)),N=Math.abs(Math.sin(t)),bw=p.w*C+h*N,bh=p.w*N+h*C; // small pictures grow more; none outgrows the board
+    const s=Math.max(1,Math.min(Math.max(1.08,Math.min(1.7,1+70/(Math.max(p.w,h)*K))),W*.97/bw,H*.97/bh)),keep=(v,b,L)=>b*s>=L?0:Math.max(b*s/2,Math.min(L-b*s/2,v))-v;
+    n.style.setProperty('--up',s);n.style.setProperty('--tw',Math.abs(p.r)<40?-p.r*.4+'deg':'0deg');n.style.setProperty('--dx',keep(p.x,bw,W)+'px');n.style.setProperty('--dy',keep(p.y,bh,H)+'px');n.classList.remove('land');n.classList.add('lift')},o?20:90)}
+$('stage').addEventListener('pointerleave',()=>lift(null));
+// A picture being carried lifts a little and swings with the hand. Only for show: the swing is never saved.
+let swing=0,wasX=0;
+function carry(){const n=nodes.get(sel);if(!n||n.classList.contains('held'))return;n.classList.remove('drop');n.classList.add('held');$('stage').classList.add('moving');swing=0;wasX=S.get(sel).x;
+  const step=()=>{const p=S.get(sel);if(!n.classList.contains('held')||!p)return;swing+=(Math.max(-4,Math.min(4,(p.x-wasX)*K*.4))-swing)*.14;wasX=p.x;n.style.setProperty('--sw',swing.toFixed(2)+'deg');requestAnimationFrame(step)};step()}
+function setDown(){$('stage').classList.remove('moving');for(const n of document.querySelectorAll('.pc.held')){n.classList.replace('held','drop');setTimeout(()=>n.classList.remove('drop'),300)}}
 function grab(mode){const p=S.get(sel);if(!p)return g=null;const a=[...ptr.values()];active=sel;
-  g={mode,o:{...p},a,ang:mode==='pinch'?Math.atan2(a[1][1]-a[0][1],a[1][0]-a[0][0]):Math.atan2(a[0][1]-p.y,a[0][0]-p.x),d:mode==='pinch'?Math.hypot(a[1][0]-a[0][0],a[1][1]-a[0][1]):Math.hypot(a[0][0]-p.x,a[0][1]-p.y)}}
-$('stage').addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;const s=$('stage');if(document.activeElement?.matches('input'))document.activeElement.blur();
+  g={mode,o:{...p},a,ang:mode==='pinch'?Math.atan2(a[1][1]-a[0][1],a[1][0]-a[0][0]):Math.atan2(a[0][1]-p.y,a[0][0]-p.x),d:mode==='pinch'?Math.hypot(a[1][0]-a[0][0],a[1][1]-a[0][1]):Math.max(20/K,Math.hypot(a[0][0]-p.x,a[0][1]-p.y))}}
+$('stage').addEventListener('pointerdown',e=>{if(st||e.target.closest('button'))return;if(over)open(false);const s=$('stage');if(document.activeElement?.matches('input'))document.activeElement.blur();
+  if(e.target.dataset.g)return void(ptr.size||e.button||pull(e));
   if(ptr.size>1)return;ptr.set(e.pointerId,pt(e));try{s.setPointerCapture(e.pointerId)}catch(_){}
-  if(ptr.size===2)return grab('pinch');
+  if(ptr.size===2){if(!S.has(sel)&&S.has(held)){sel=held;render()}return grab('pinch')} // two fingers anywhere work on the last piece touched
   if(e.target.id==='hr')return grab('turn');if(e.target.id==='hs')return grab('size');
-  sel=hit(...pt(e));grab('move');render();if(sel&&S.get(sel).kind==='word'){const w=S.get(sel);$('wt').value=w.text;wf=w.font;wc=w.col;tab('words')}});
-$('stage').addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;ptr.set(e.pointerId,pt(e));const p=S.get(sel);if(!g||!p)return;
-  const a=[...ptr.values()],o=g.o,[,W,H]=dims(),lim=w=>Math.max(40,Math.min(W*2.5,w));
-  if(g.mode==='move'){p.x=Math.max(0,Math.min(W,o.x+a[0][0]-g.a[0][0]));p.y=Math.max(0,Math.min(H,o.y+a[0][1]-g.a[0][1]))}
+  // the second press of a double click is for the same piece, even if the board has moved under it
+  const twice=e.timeStamp-tap.t<450&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<8&&S.has(tap.id);if(S.has(sel))held=sel;
+  sel=twice?tap.id:hit(...pt(e));tap={t:e.timeStamp,x:e.clientX,y:e.clientY,id:sel};lift(null);if(sel)s.style.cursor='grabbing';grab('move');render()});
+$('stage').addEventListener('pointermove',e=>{if(st)return tug(e);
+  if(!ptr.size&&e.pointerType==='mouse'){const id=e.target.closest('#edit,#sel,.eg')?null:hit(...pt(e));$('stage').style.cursor=id?'grab':'';return lift(id)}
+  if(!ptr.has(e.pointerId))return;ptr.set(e.pointerId,pt(e));const p=S.get(sel);if(!g||!p)return;
+  const a=[...ptr.values()],o=g.o,[,W,H]=dims(),lim=w=>Math.max(40,Math.min(Math.max(W,H)*2.5,w));
+  if(g.mode==='move'){p.x=Math.max(0,Math.min(W,o.x+a[0][0]-g.a[0][0]));p.y=Math.max(0,Math.min(H,o.y+a[0][1]-g.a[0][1]));if(Math.hypot(p.x-o.x,p.y-o.y)*K>3)carry()}else{setDown();$('stage').classList.add('shaping')}
   if(g.mode==='turn'){let r=o.r+(Math.atan2(a[0][1]-o.y,a[0][0]-o.x)-g.ang)*180/Math.PI;r=((r+540)%360+360)%360-180;p.r=Math.abs(r)<3?0:Math.round(r*10)/10}
   if(g.mode==='size')p.w=lim(o.w*Math.hypot(a[0][0]-o.x,a[0][1]-o.y)/Math.max(1,g.d));
   if(g.mode==='pinch'&&a.length>1){p.w=lim(o.w*Math.hypot(a[1][0]-a[0][0],a[1][1]-a[0][1])/Math.max(1,g.d));p.r=Math.round(o.r+(Math.atan2(a[1][1]-a[0][1],a[1][0]-a[0][0])-g.ang)*180/Math.PI)}
-  place(nodes.get(sel),p);place($('sel'),p)});
-const up=e=>{if(!ptr.delete(e.pointerId))return;if(ptr.size&&S.get(sel))return grab('move');g=null;active=null;commit()};
+  place(nodes.get(sel),p);place($('sel'),p);if(g.mode==='pinch')handles(p)});
+const up=e=>{if(st)return letGo(e);if(!ptr.delete(e.pointerId))return;if(ptr.size&&S.get(sel))return grab('move');g=null;active=null;setDown();$('stage').style.cursor=e.pointerType==='mouse'&&sel?'grab':'';commit();if(S.get(sel)?.kind==='word')editWord()};
 $('stage').addEventListener('pointerup',up);$('stage').addEventListener('pointercancel',up);
+
+/* ---------- making the board bigger ---------- */
+// The edge being dragged goes where the hand goes and stays there, up to the edges of the screen; the tools move out of its way.
+// A side adds paper. A corner makes everything bigger, pictures too, and adds paper only once that has filled one direction.
+const LEAST=500,MOST=4000,GAP=40;
+for(const g of ['t','b','l','r','tl','tr','bl','br']){const i=document.createElement('i');i.className=g[1]?'eg c':'eg';i.dataset.g=g;i.title=g[1]?'Drag to make the board bigger':'Drag to stretch the board';$('board').insertBefore(i,$('sel'))}
+// How far each side can come in before it reaches the middle of a picture
+function slack(){const [,W,H]=dims(),P=pcs().map(e=>e[1]),X=P.map(p=>p.x),Y=P.map(p=>p.y),f=v=>Math.max(0,v-GAP);return{l:f(Math.min(W,...X)),r:f(W-Math.max(0,...X)),t:f(Math.min(H,...Y)),b:f(H-Math.max(0,...Y))}}
+function settle(){const b=$('board');b.classList.add('settle');clearTimeout(settle.t);settle.t=setTimeout(()=>b.classList.remove('settle'),420)}
+function pull(e){const g=e.target.dataset.g,[,W,H]=dims(),z=slack(),q=region(2),w=W*K,h=H*K,sx=g.includes('l')?-1:g.includes('r')?1:0,sy=g.includes('t')?-1:g.includes('b')?1:0;
+  // how far this edge can travel, and how much the board can grow while it does
+  const dx=Math.max(1,sx>0?q.x1-bx-w:bx-q.x0),dy=Math.max(1,sy>0?q.y1-by-h:by-q.y0),wide=Math.max(w,q.w),high=Math.max(h,q.h);
+  sel=null;lift(null);over=false;st={id:e.pointerId,el:e.target,W,H,w,h,z,sx,sy,dx,dy,wide,high,gx:Math.max(1,(wide-w)/dx),gy:Math.max(1,(high-h)/dy),k0:K,x:bx,y:by,px:e.clientX,py:e.clientY,q:[region(0),region(1),q],f:taking.fold,now:null};
+  render();$('board').classList.remove('settle');$('board').classList.add('pull');e.target.classList.add('on');try{$('stage').setPointerCapture(e.pointerId)}catch(_){}}
+function tug(e){if(e.pointerId===st.id)stretch((e.clientX-st.px)*st.sx,(e.clientY-st.py)*st.sy)}
+function stretch(ox,oy){const s=st,{W,H,z}=s,out=(o,d,g,len,most,inn)=>o>=0?Math.min(most,len+Math.min(o,d)*g):len+o*inn;
+  let w=s.sx?out(ox,s.dx,s.gx,s.w,s.wide,2):s.w,h=s.sy?out(oy,s.dy,s.gy,s.h,s.high,1):s.h,k=s.k0;
+  if(s.sx&&s.sy){const a=w/s.w,b=h/s.h,most=Math.min(s.wide/s.w,s.high/s.h),r=Math.max(Math.min(1,Math.max(170/s.w,110/s.h)),Math.min(most,Math.abs(Math.log(a))>Math.abs(Math.log(b))?a:b)),full=r>=most-1e-6;k*=r;w=full?Math.max(w,s.w*r):s.w*r;h=full?Math.max(h,s.h*r):s.h*r}
+  const fitIn=(v,was,slack)=>Math.round(Math.max(Math.min(was,Math.max(LEAST,was-slack)),Math.min(Math.max(was,MOST),v))),nw=fitIn(w/k,W,z.l+z.r),nh=fitIn(h/k,H,z.t+z.b),stuck=nw>w/k+2||nh>h/k+2;w=nw*k;h=nh*k;
+  // new paper appears where the board grows; paper is taken from the dragged side first
+  const cut=(n,a,b,s,half)=>{const near=Math.min(half?n/2:n,s>0?b:a),rest=Math.min(n-near,s>0?a:b);return s>0?[-rest,-(n-rest)]:[-(n-rest),-rest]},grow=(n,g,s)=>s>0?[n-n/g,n/g]:[n/g,n-n/g],X=nw-W,Y=nh-H;
+  const [l]=X<0?cut(-X,z.l,z.r,s.sx||1,true):grow(X,s.sx?s.gx:2,s.sx||1),[t]=Y<0?cut(-Y,z.t,z.b,s.sy||1):grow(Y,s.sy?s.gy:2,s.sy||1),up=h>s.h?(h-s.h)/s.gy:h-s.h;
+  const x=s.x+(s.w-w)/2,y=s.sy>0?s.y+s.h+(h>s.h?up:h-s.h)-h:s.sy<0?(h>s.h?s.y-up:s.y+s.h-h):s.y;
+  s.f=[0,1,2].find(f=>y>=s.q[f].y0-14&&y+h<=s.q[f].y1+14)??2;s.now={nw,nh,k,w,h,l:Math.round(l),t:Math.round(t)};bars(s.f);hang(nw,nh,k,x,y);$('pieces').style.translate=`${s.now.l}px ${s.now.t}px`;
+  const st_=$('stage'),n=Math.round(100*w*h/(st_.clientWidth*st_.clientHeight));$('room').hidden=false;$('room').textContent=stuck?'Your pictures need this much room':w>=s.wide-2&&h>=s.high-2?'The whole screen':n+'% of the screen'}
+function letGo(e){if(e.pointerId!==st.id)return;const s=st,n=s.now;st=null;s.el.classList.remove('on');$('board').classList.remove('pull');$('pieces').style.translate='';$('room').hidden=true;
+  if(!n||e.type!=='pointerup'){settle();return fit()}
+  if(n.nw!==s.W||n.nh!==s.H){for(const [,p] of pcs()){p.x+=n.l;p.y+=n.t}Object.assign(B(),{size:'custom',w:n.nw,h:n.nh})}
+  const f=[0,1,2].find(f=>n.w<=s.q[f].w+2&&n.h<=s.q[f].h+2)??2;look(f,n.k/scale(n.nw,n.nh,s.q[f]));commit()}
+// The same without dragging: bigger, smaller, everything
+let small={fold:0,part:1};
+function full(){if(taking.fold===2)return look(small.fold,small.part);small={...taking};look(2,1)}
+function zoom(by){const [,W,H]=dims(),k=K*by,f=[0,1,2].find(f=>k<=scale(W,H,region(f))*1.001)??2;if(by>1&&K>=scale(W,H,region(2))*.995)return toast('That is as big as this shape goes. Drag an edge to stretch it.');look(f,k/scale(W,H,region(f)))}
+$('full').onclick=full;$('show').onclick=()=>open(true);
+
 function act(k){const p=S.get(sel);if(!p)return;if(k==='cut')return void recut();
   if(k==='front')p.z=top();if(k==='back')p.z=Math.min(0,...pcs().map(e=>e[1].z))-1;if(k==='flip')p.flip=!p.flip;
   if(k==='copy'){const [,W,H]=dims();return void put({...p,x:Math.min(W,p.x+50),y:Math.min(H,p.y+50),z:top()})}
   if(k==='del'){S.delete(sel);sel=null}commit()}
 $('edit').onclick=e=>act(e.target.dataset.e);
-$('stage').addEventListener('dblclick',e=>{if(!e.target.closest('button'))act('cut')});
+$('stage').addEventListener('dblclick',e=>{if(e.target.closest('button,i'))return;words()||act('cut')});
 $('undo').onclick=undo;$('redo').onclick=redo;
-addEventListener('keydown',e=>{if(e.target.matches('input[type=text]')||document.querySelector('dialog[open]'))return;const m=e.metaKey||e.ctrlKey,k=e.key.toLowerCase();
-  if(m&&k==='z'){e.preventDefault();return e.shiftKey?redo():undo()}if(m&&k==='y'){e.preventDefault();return redo()}
-  const p=S.get(sel);if(!p)return;if(m&&k==='d'){e.preventDefault();return act('copy')}
-  if(k==='backspace'||k==='delete'){e.preventDefault();return act('del')}if(k==='escape'){sel=null;return render()}
-  const d={arrowleft:[-1,0],arrowright:[1,0],arrowup:[0,-1],arrowdown:[0,1]}[k];if(d){e.preventDefault();const s=e.shiftKey?40:8,[,W,H]=dims();p.x=Math.max(0,Math.min(W,p.x+d[0]*s));p.y=Math.max(0,Math.min(H,p.y+d[1]*s));commit()}});
+const typing=e=>e.target.matches?.('input[type=text]')||!!document.querySelector('dialog[open]');
+addEventListener('keydown',e=>{const m=e.metaKey||e.ctrlKey,k=e.key.toLowerCase(),yes=f=>{e.preventDefault();f()};
+  if(st){if(k==='escape')letGo({pointerId:st.id,type:'cancel'});return}
+  if(m&&k==='s'&&!e.shiftKey){if($('done').open)return yes(()=>give('jpg'));if(!document.querySelector('dialog[open]'))return yes(finish)}
+  if(typing(e)||e.altKey)return;
+  if(m&&k==='z')return yes(e.shiftKey?redo:undo);if(m&&k==='y')return yes(redo);
+  if(m&&(k==='+'||k==='='))return yes(()=>zoom(1.15));if(m&&k==='-')return yes(()=>zoom(1/1.15));if(m&&k==='0')return yes(()=>look(0,1));
+  if(m&&k==='f'&&!e.shiftKey)return yes(()=>{tab('find');open(true);$('q').focus();$('q').select()});
+  if(!m&&k==='f')return yes(full);if(!m&&k==='?')return yes(()=>$('keys').showModal());
+  if(!m&&k>='1'&&k<='5')return yes(()=>{tab($('tabs').children[k-1].dataset.t);open(true)});
+  if(k==='escape'){if(S.has(sel)){sel=null;return render()}return over?open(false):taking.fold===2?full():undefined}
+  const p=S.get(sel);if(!p)return;
+  if(m&&k==='d')return yes(()=>act('copy'));if(m&&k==='arrowup')return yes(()=>act('front'));if(m&&k==='arrowdown')return yes(()=>act('back'));
+  if(k==='backspace'||k==='delete')return yes(()=>act('del'));
+  if(k==='enter'&&!e.target.closest('button,a'))return yes(()=>words()||act('cut'));
+  if(m)return;
+  const d={arrowleft:[-1,0],arrowright:[1,0],arrowup:[0,-1],arrowdown:[0,1]}[k],z={'+':1.05,'=':1.05,'-':1/1.05}[k],r={'[':-3,']':3}[k],[,W,H]=dims();if(!d&&!z&&!r)return;e.preventDefault();
+  if(d){const s=e.shiftKey?40:8;p.x=Math.max(0,Math.min(W,p.x+d[0]*s));p.y=Math.max(0,Math.min(H,p.y+d[1]*s))}
+  if(z)p.w=Math.max(40,Math.min(Math.max(W,H)*2.5,p.w*z));if(r)p.r=((p.r+r+540)%360+360)%360-180;nudged=true;render()});
+// Copy and cut put the piece on the real clipboard, so whatever was copied last is what gets pasted
+const KIND='application/x-vision-board',lifted=e=>{const p=S.get(sel);if(typing(e)||!p)return false;e.preventDefault();e.clipboardData.setData(KIND,JSON.stringify({p,asset:assetOf.get(p.img),from:assetOf.get(p.from)}));e.clipboardData.setData('text/plain',p.text||'A piece of my vision board');return true};
+addEventListener('copy',e=>{if(lifted(e))toast('Copied.')});addEventListener('cut',e=>{if(lifted(e))act('del')});
+function pasted(d){let c;try{c=JSON.parse(d);if(!c.p||!(c.p.w>0))return}catch(e){return}const {p}=c,[,W,H]=dims();if(p.kind==='cut'){if(c.asset&&!assetOf.has(p.img))assetOf.set(p.img,c.asset);if(c.from&&!assetOf.has(p.from))assetOf.set(p.from,c.from);if(!assetOf.has(p.img)&&!blobs.has(p.img))return}put({...p,x:Math.min(W,p.x+50),y:Math.min(H,p.y+50),z:top()})}
+{const M=/mac|iphone|ipad/i.test(navigator.platform)?'\u2318 ':'Ctrl ',L=[['Copy, cut, paste',M+'C, X, V'],['Make another',M+'D'],['Delete','Delete'],['Undo, redo',M+'Z, '+M+'Shift Z'],['Bigger or smaller board',M+'+ or \u2212'],['Board back to normal',M+'0'],['Full screen','F'],['Find pictures',M+'F'],['Save photo',M+'S'],['Move a piece','Arrow keys'],['Resize a piece','+ or \u2212'],['Turn a piece','[ or ]'],['Bring to front, send to back',M+'\u2191, \u2193'],['Edit a cut, words or a clipping','Enter'],['Switch tabs','1 to 5'],['This list','?']];
+  for(const [a,b] of L){const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=a;d.textContent=b;$('keys').querySelector('dl').append(t,d)}$('keyb').onclick=()=>$('keys').showModal()}
+addEventListener('keyup',()=>{if(nudged){nudged=false;commit()}}); // holding a key is one step to undo
 
 /* ---------- tray ---------- */
-let wf=12,wc=0;
-function tab(t){for(const b of $('tabs').children){const on=b.dataset.t===t;b.setAttribute('aria-selected',on);$('p-'+b.dataset.t).hidden=!on}marks()}
-$('tabs').onclick=e=>{if(e.target.dataset.t)tab(e.target.dataset.t)};
+let wf=12,wc=0,ed=null; // ed is the word being changed; otherwise the box is for a new one
+function editWord(){const w=S.get(sel);ed=sel;$('wt').value=w.text;wf=w.font;wc=w.col;tab('words');render()}
+// The words of the chosen piece, ready to be typed over
+function words(){const p=S.get(sel),i=p?.kind==='word'?$('wt'):p?.kind==='scrap'&&p.look!=='art'?$('sw'):null;if(!i)return false;i===$('wt')?editWord():(tab('scraps'),marks());open(true);i.focus();i.select();return true}
+let now='';function tab(t){if(now&&now!==t)settle();now=t;if(t==='scraps'&&!$('pile').children.length)mix();for(const b of $('tabs').children){const on=b.dataset.t===t;b.setAttribute('aria-selected',on);$('p-'+b.dataset.t).hidden=!on}marks()}
+$('tabs').onclick=e=>{const t=e.target.dataset.t;if(!t)return;const same=over&&t===now&&taking.fold===1;tab(t);open(!same)};
 const mk=(host,list,f)=>list.forEach((v,i)=>{const b=document.createElement('button');b.type='button';f(b,v,i);$(host).append(b)});
 mk('vibes',VIBES,(b,v)=>{b.textContent=v;b.onclick=()=>{$('q').value=v;links();if(window.studio)find()}});
-mk('fonts',FONTS,(b,v,i)=>{b.textContent='Dream';b.style.cssText=`${i===9||i===10?'display:none;':''}order:${i>10?-2:i>5?-1:0};font:${v[1]} 20px "${v[0]}"`;b.setAttribute('aria-label',v[0]);b.onclick=()=>{wf=i;word()}});
+mk('fonts',FONTS,(b,v,i)=>{b.textContent='Words';b.style.cssText=`${i===9||i===10?'display:none;':''}order:${i>10?-2:i>5?-1:0};font:${v[1]} 20px "${v[0]}"`;b.setAttribute('aria-label',v[0]);b.onclick=()=>{wf=i;word()}});
 mk('cols',COLS,(b,v,i)=>{b.textContent='Aa';b.className='sw';if(i>1&&i<18&&i!==7&&i!==8)b.style.display='none';b.style.color=v[1];b.style.background=v[0]||(v[1]==='#ffffff'?'#b98':'#eee');if(!v[0])b.style.borderStyle='dashed';b.setAttribute('aria-label',v[0]?'Paper '+v[0]:'No paper');b.onclick=()=>{wc=i;word()}});
-mk('tapes',TAPES,(b,v,i)=>{b.className='tape';if(i<16&&i!==7)b.style.display='none';b.setAttribute('aria-label','Add tape '+(i+1));b.append(drawTape(i));b.onclick=()=>put({kind:'tape',tape:i,w:300,a:520/110})});
-mk('sizes',Object.keys(SIZES),(b,v)=>{b.textContent=SIZES[v][0];b.dataset.v=v;b.onclick=()=>{const [,w,h]=dims(),[,W,H]=SIZES[v];for(const [,p] of pcs()){p.x*=W/w;p.y*=H/h}B().size=v;commit()}});
+mk('sizes',Object.keys(SIZES),(b,v)=>{b.textContent=SIZES[v][0];b.dataset.v=v;b.onclick=()=>{const [,w,h]=dims(),[,W,H]=SIZES[v],k=B().size==='custom'?Math.min(1,Math.sqrt(W*H/w/h)):1;for(const [,p] of pcs()){p.x*=W/w;p.y*=H/h;p.w=Math.max(40,p.w*k)}B().size=v;delete B().w;delete B().h;commit()}});
 mk('papers',PAPERS,(b,v)=>{b.className='sw';b.style.background=v;b.dataset.v=v;b.setAttribute('aria-label','Board colour '+v);b.onclick=()=>{B().bg=v;commit()}});
 function marks(){const p=(id,f)=>[...$(id).children].forEach((b,i)=>b.setAttribute('aria-pressed',f(b,i)));
-  p('fonts',(b,i)=>i===wf);p('cols',(b,i)=>i===wc);p('sizes',b=>b.dataset.v===B().size);p('papers',b=>b.dataset.v===B().bg)}
+  p('fonts',(b,i)=>i===wf);p('cols',(b,i)=>i===wc);const o=S.get(sel),i=$('sw'),on=o?.kind==='scrap';$('snote').hidden=on;$('again').hidden=!on;i.hidden=!on||o.look==='art';if(on&&document.activeElement!==i)i.value=KEYED.includes(o.look)?o.text.split(' / ').slice(0,2).join(' / '):o.text;
+  p('sizes',b=>b.dataset.v===B().size);p('papers',b=>b.dataset.v===B().bg)}
 const curWord=()=>{const p=S.get(sel);return p&&p.kind==='word'?p:null};
-let wd;function word(){marks();const p=curWord(),t=$('wt').value.trim();if(!p||!t)return;const id=sel,sc=p.w/(art(p).w||p.w);p.text=t;p.font=wf;p.col=wc;
-  p.w=Math.max(40,p.w);art(p).p.then(c=>{const q=S.get(id);if(!q||keyOf(q)!==keyOf({kind:'word',text:t,font:p.font,col:p.col}))return;q.a=c.w/c.h;q.w=Math.max(40,sc*c.w);render();clearTimeout(wd);wd=setTimeout(commit,500)})}
-$('wt').oninput=word;
-$('wadd').onclick=async()=>{const text=$('wt').value.trim();if(!text)return $('wt').focus();const o={kind:'word',text,font:wf,col:wc},c=await art(o).p;put({...o,a:c.w/c.h,w:Math.min(dims()[1]*.7,c.w*.8)})};
-$('wt').onkeydown=e=>{if(e.key==='Enter')curWord()?e.target.blur():$('wadd').click()};
+let wd;function word(){marks();const p=curWord(),t=ed===sel?$('wt').value.trim():p?.text;if(!p||!t)return;const id=sel,sc=p.w/(art(p).w||p.w);p.text=t;p.font=wf;p.col=wc;
+  p.w=Math.max(40,p.w);art(p).p.then(c=>{const q=S.get(id);if(!q||keyOf(q)!==keyOf({kind:'word',text:t,font:p.font,col:p.col}))return;q.a=c.w/c.h;q.w=Math.max(40,sc*c.w);render();clearTimeout(wd);wd=setTimeout(()=>{commit();const on=new Set([...S.values()].filter(p=>p.kind==='word').map(keyOf));for(const k of cache.keys())if(k[0]==='w'&&k[1]==='['&&!on.has(k))cache.delete(k)},500)})}
+$('wt').oninput=()=>{if(ed)word()};
+/* ---------- the magazine pile ---------- */
+const KEYED=['stamp','print','clip']; // these keep the name of a picture as the last part of their text
+let swt;$('sw').oninput=()=>{const p=S.get(sel),v=$('sw').value.trim();if(p?.kind!=='scrap'||!v.replace(/[\s/]/g,''))return;const id=sel;clearTimeout(swt);swt=setTimeout(()=>{const p=S.get(id);if(!p)return;p.text=KEYED.includes(p.look)?[...v.split(/\s+\/\s+/),''].slice(0,2).map(t=>t||'\u00a0').join(' / ')+' / '+p.text.split(' / ')[2]:v;render();commit()},250)};
+$('sw').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
+let told=false;const blend=L=>{L=[...L];for(let i=L.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[L[i],L[j]]=[L[j],L[i]]}return L};
+const dealt={};const next=(k,list)=>{if(!dealt[k]?.length)dealt[k]=blend(list);return dealt[k].pop()};
+// The number that decides how a piece is cut. Jigsaw, starburst and zigzag cuts are no longer dealt, though boards that have them keep them.
+const roll=(look,text)=>{for(;;){const n=1+(Math.random()*99990|0),v=dice(n)();if(look==='art'?(ART[text]?.[4]?[1,3].includes(v*4|0):![7,8,9,11].includes(v*13|0)):look==='clip'||look==='snip'||v<.72||v>.86)return n}};
+// Deals a pile from many worlds at once: photographs, covers and adverts, cut-out words, old papers and a few good lines.
+// Everything is seen once before anything comes back, and no world is allowed to take over
+function deal(){const seen=new Set,pick=(k,list)=>{let t,id;do{t=next(k,list);id=['stamp','print'].includes(k)?t.split(' / ')[2]:t}while(seen.has(id));seen.add(id);return t},W=blend(Object.keys(WORLDS)),art=text=>({look:'art',text,shape:roll('art',text)});
+  const photos=Array.from({length:14},(_,n)=>pick(W[n%W.length],Object.keys(WORLDS[W[n%W.length]]))).map((k,n)=>n<9?{look:'clip',text:[pick('heads',HEADS),pick('lines',LINES),k].join(' / '),shape:roll('clip')}:art(k));
+  const papers=[...blend(['quote','quote','poster','print']).slice(0,2),...blend(Object.keys(SCRAPS).filter(k=>!['quote','poster','print'].includes(k))).slice(0,3)].map(look=>({look,text:pick(look,SCRAPS[look]),shape:roll(look)}));
+  return blend([...photos,...papers,...[1,2,3,4].map(()=>art(pick('covers',Object.keys(COVERS)))),art(pick('archive',Object.keys(ARCHIVE).filter(k=>k!=='march'&&(!ARCHIVE[k][4]||k==='mandala')))),art(pick('classics',CLASSICS)),...[1,2,3,4,5].map(()=>({look:'snip',text:pick('snips',PUTS),shape:roll('snip')}))])}
+let pile=[],took=0,turn=0,high=0;
+const forget=o=>{o.b.remove();o.n?.remove();setTimeout(()=>o.url&&URL.revokeObjectURL(o.url),900)};
+const addScrap=async(o,at)=>{try{const {look,text,shape}=o,c=(await art({kind:'scrap',look,text,shape}).p).el;put({kind:'scrap',look,text,shape,a:c.width/c.height,w:Math.min(scrapWidth(o,c),dims()[1]*.7),...at});if(look==='art'&&!told&&!$('heap').open){told=true;toast(`Double-${matchMedia('(pointer:coarse)').matches?'tap':'click'} a picture to cut it yourself.`)}return true}catch(e){toast('That clipping could not be added. Try again.');return false}};
+async function mix(){const me=++turn;peek(null);pile.forEach(forget);took=0;high=0;heapNote();$('pile').scrollLeft=0;
+  pile=deal().map((o,n)=>({...o,n:null,at:n}));const mine=pile;
+  for(const o of mine){const b=o.b=document.createElement('button'),i=o.i=new Image;b.className='hit';b.style.setProperty('--lean',(Math.random()*20-10).toFixed(1)+'deg');b.style.setProperty('--dip',(Math.random()*10-5).toFixed(0)+'px');b.title=scrapName(o);b.dataset.look=o.look;b.setAttribute('aria-label','Add '+b.title);i.alt='';b.append(i);$('pile').append(b);
+    b.onclick=async()=>{b.disabled=true;const ok=await addScrap(o);b.disabled=false;if(ok){peek(null);tab('scraps');took++;leave(o)}};i.ondragstart=()=>{peek(null);tow=async(x,y)=>{if(await addScrap(o,{x,y}))leave(o)}}}
+  // one at a time, so the page never stutters
+  for(const o of mine){if(me!==turn)return;try{const c=await drawScrap({look:o.look,text:o.text,shape:o.shape,small:true}),s=Math.min(1,620/Math.max(c.width,c.height)),m=document.createElement('canvas'),e=document.createElement('canvas');m.width=c.width*s;m.height=c.height*s;m.getContext('2d').drawImage(c,0,0,m.width,m.height);
+      e.width=e.height=48;const y=e.getContext('2d',{willReadFrequently:true});y.drawImage(c,0,0,48,48);o.hit=y.getImageData(0,0,48,48).data;o.a=c.width/c.height;o.w=scrapWidth(o,c);const url=URL.createObjectURL(await toBlob(m,'image/png'));if(me!==turn)return URL.revokeObjectURL(url);o.url=o.i.src=url;if($('heap').open)fling(o)}
+    catch(e){leave(o)}await new Promise(r=>setTimeout(r,8))}}
+function leave(o){pile=pile.filter(q=>q!==o);if(o.n){o.n.classList.add('gone');const n=o.n;o.n=null;setTimeout(()=>n.remove(),450)}o.b.remove();if(o.url)setTimeout(()=>URL.revokeObjectURL(o.url),900);if(pile.length<4&&!$('heap').open)mix();heapNote()}
+function heapNote(){$('hn').textContent=took?`${took} added to your board.${pile.length?'':' That was the whole pile. Shuffle for a new one.'}`:matchMedia('(pointer:coarse)').matches?'Tap a piece to add it to your board.':'Click a piece to add it to your board. Drag pieces aside to see what is underneath.'}
+/* ---------- the pile on the floor ---------- */
+// Each piece has its own patch of floor, then lands somewhere near it and usually over a neighbour
+const plot={};
+function ground(){const f=$('floor'),w=f.clientWidth,n=30,phone=w<700,h=Math.max(f.clientHeight,phone?w*4.6:0),cols=Math.max(2,Math.round(Math.sqrt(n*w/h*.8))),rows=Math.ceil(n/cols);$('heapin').style.height=h+'px';Object.assign(plot,{w,h,cols,rows,order:blend([...Array(cols*rows).keys()]),size:Math.sqrt(w*h/n)/300*(phone?1.02:1.16)})}
+function fling(o){if(o.n||!o.url)return;const {w,h,cols,rows,order,size}=plot,k=order[o.at%order.length],b=o.n=document.createElement('button'),i=new Image,L=Math.sqrt(o.w*o.w/o.a),fair=o.look==='snip'?.86:Math.max(.72,Math.min(1.3,330/L)),W=Math.min(o.w*size*fair,w*.62,h*.62*o.a),H=W/o.a,cx=((k%cols)+.5+(Math.random()-.5)*.8)*w/cols,cy=((k/cols|0)+.5+(Math.random()-.5)*.8)*h/rows;
+  Object.assign(o,{x:Math.max(-W*.12,Math.min(w-W*.88,cx-W/2)),y:Math.max(-H*.08,Math.min(h-H*.92,cy-H/2)),W,H,r:(Math.random()-.5)*(o.look==='snip'?40:52)*(H>W*1.5||W>H*1.8?.6:1),z:++high+(o.look==='snip'?40:0)});
+  b.className='bit toss';b.setAttribute('aria-label',o.b.getAttribute('aria-label'));i.alt='';i.src=o.url;b.append(i);b.style.cssText=`width:${W}px;height:${H}px;z-index:${o.z};--r:${o.r.toFixed(1)}deg;--grow:${Math.max(1.06,Math.min(1.5,1+60/Math.max(W,H)))};--fx:${w*(.3+Math.random()*.4)-W/2}px;--fy:${-H*1.4+$('floor').scrollTop}px`;lay(o);b.onclick=()=>grabBit(o);$('heapin').append(b);requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.remove('toss')))}
+const lay=o=>{o.n.style.setProperty('--x',o.x+'px');o.n.style.setProperty('--y',o.y+'px')};
+async function grabBit(o){if(o.busy||!o.n)return;o.busy=true;if(await addScrap(o)){took++;leave(o)}else o.busy=false}
+// What is really under the pointer: the highest piece with paper there, not just its box
+function bitAt(e){const r=$('heapin').getBoundingClientRect(),X=e.clientX-r.left,Y=e.clientY-r.top;return pile.filter(o=>o.n).sort((a,b)=>b.z-a.z).find(o=>{const t=-o.r*Math.PI/180,x=X-o.x-o.W/2,y=Y-o.y-o.H/2,u=(x*Math.cos(t)-y*Math.sin(t))/o.W+.5,v=(x*Math.sin(t)+y*Math.cos(t))/o.H+.5;return u>=0&&v>=0&&u<1&&v<1&&o.hit[((v*48|0)*48+(u*48|0))*4+3]>60})}
+let over1=null,dragging=null;const raise=o=>{if(o===over1)return;over1?.n?.classList.remove('up');over1=o;o?.n?.classList.add('up');$('floor').style.cursor=o?'pointer':''};
+$('floor').addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const g=dragging;if(!g)return raise(bitAt(e));const dx=e.clientX-g.x,dy=e.clientY-g.y;if(!g.far&&Math.hypot(dx,dy)<6)return;if(!g.far){g.far=true;raise(null);g.o.z=++high+60;g.o.n.style.zIndex=g.o.z;g.o.n.classList.add('drag')}g.o.x=g.ox+dx;g.o.y=g.oy+dy;lay(g.o)});
+$('floor').addEventListener('pointerdown',e=>{if(e.button||e.pointerType==='touch')return;const o=bitAt(e);if(!o)return;e.preventDefault();dragging={o,x:e.clientX,y:e.clientY,ox:o.x,oy:o.y};$('floor').setPointerCapture(e.pointerId)});
+$('floor').addEventListener('pointerup',e=>{const g=dragging;dragging=null;if(!g)return;g.o.n?.classList.remove('drag');if(!g.far){raise(null);grabBit(g.o)}});
+$('floor').addEventListener('pointercancel',()=>{dragging?.o.n?.classList.remove('drag');dragging=null});$('floor').addEventListener('pointerleave',()=>dragging||raise(null));
+$('floor').addEventListener('click',e=>{if(e.pointerType!=='touch'||e.target.closest('.bit'))return;const o=bitAt(e);if(o)grabBit(o)});
+$('dig').onclick=()=>{peek(null);took=0;$('heap').showModal();$('hx').blur();ground();$('heapin').textContent='';high=0;for(const o of pile)o.n=null;heapNote();[...pile].forEach((o,n)=>setTimeout(()=>{if($('heap').open&&pile.includes(o))fling(o)},n*22))};
+$('toss').onclick=()=>{$('floor').scrollTop=0;ground();mix()};$('hx').onclick=()=>$('heap').close();$('heap').onclose=()=>{raise(null);dragging=null;$('heapin').textContent='';for(const o of pile)o.n=null;if(pile.length<4)mix()};
+let rsT;addEventListener('resize',()=>{if(!$('heap').open)return;clearTimeout(rsT);rsT=setTimeout(()=>{$('heapin').textContent='';ground();high=0;for(const o of pile){o.n=null;fling(o)}},200)});
+$('again').onclick=async()=>{const id=sel,o=S.get(id);if(o?.kind!=='scrap')return;const n={...o,shape:roll(o.look,o.text)};try{const was=(await art(o).p).el,c=(await art(n).p).el,p=S.get(id);if(!p||p.shape!==o.shape)return;p.shape=n.shape;p.a=c.width/c.height;p.w*=p.look==='art'?Math.sqrt(p.a/o.a):c.width/was.width;commit()}catch(e){toast('That did not work. Try again.')}};
+$('mix').onclick=mix;$('dig0').onclick=()=>{tab('scraps');$('dig').click()};
+$('wadd').onclick=async()=>{if(ed){sel=null;return render()}const text=$('wt').value.trim();if(!text)return $('wt').focus();const o={kind:'word',text,font:wf,col:wc},c=await art(o).p;put({...o,a:c.w/c.h,w:Math.min(dims()[1]*.7,c.w*.8)});$('wt').value=''};
+$('wt').onkeydown=e=>{if(e.key==='Enter'){if(ed)e.target.blur();$('wadd').click()}};
 $('title').onchange=e=>{B().title=e.target.value.trim();commit()};$('title').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
-function links(){const q=encodeURIComponent($('q').value.trim()||'dream life aesthetic');$('l0').href='https://www.pinterest.com/search/pins/?q='+q;$('l1').href='https://unsplash.com/s/photos/'+q;$('l2').href='https://www.google.com/search?udm=2&q='+q}
+function links(){const q=encodeURIComponent($('q').value.trim()||'vision board ideas');$('l0').href='https://www.pinterest.com/search/pins/?q='+q;$('l1').href='https://unsplash.com/s/photos/'+q;$('l2').href='https://www.google.com/search?udm=2&q='+q}
 $('q').oninput=links;$('q').onkeydown=e=>{if(e.key==='Enter')window.studio?find():$('l0').click()};links();
 
 async function find(){const q=$('q').value.trim();if(!q)return $('q').focus();$('fnote').hidden=false;$('fnote').textContent='Looking for '+q+'…';
   try{const R=await studio.search(q);$('found').textContent='';$('found').hidden=!R.length;$('found').scrollLeft=0;
-    for(const p of R){const b=document.createElement('button'),i=new Image;b.className='hit';i.src=p.thumb;i.alt=p.title;i.onerror=()=>b.remove();b.title=p.title+(p.by?' by '+p.by:'')+' ('+p.license+')';b.append(i);
+    for(const p of R){const b=document.createElement('button'),i=new Image;b.className='hit';i.ondragstart=()=>{peek(null);tow=async()=>{try{return await addPhoto(await studio.fetch(p))}catch(e){toast('That picture would not download. Try another one.')}}};i.src=p.thumb;i.alt=p.title;i.onerror=()=>b.remove();b.title=p.title+(p.by?' by '+p.by:'')+' ('+p.license+')';b.append(i);
       b.onclick=async()=>{b.disabled=true;try{const f=await studio.fetch(p);await take([f])}catch(e){toast('That picture would not download. Try another one.')}b.disabled=false};$('found').append(b)}
     $('fnote').textContent=R.length?'Tap a picture to cut it out. Openly licensed photos from Openverse.':'Nothing found. Try simpler words.'}
   catch(e){const h=Math.round(e.wait/3600),m=Math.ceil(e.wait/60);$('fnote').textContent=e.wait?'The free picture search has reached its limit. It opens again in about '+(h>1?h+' hours':h===1&&m>50?'an hour':m>1?m+' minutes':'a minute')+'.':'Search is not answering right now. Try again in a minute.'}}
 if(window.studio){$('sgo').hidden=false;$('sgo').onclick=find}
 
+// The same for the small pictures in the tray: one large copy that glides from picture to picture
+let pkT,pkAt=null;
+function peek(i){clearTimeout(pkT);const k=$('peek'),im=k.firstChild,r=(i||pkAt)?.getBoundingClientRect();
+  if(!i){if(!pkAt)return;pkT=setTimeout(()=>{if(r.width)k.style.transform=`translate(${r.left}px,${r.top}px) scale(${r.width/k.offsetWidth})`;k.classList.remove('on');pkAt=null},70);return}
+  if(!i.naturalWidth||!r.width)return;pkT=setTimeout(()=>{
+    const a=i.naturalWidth/i.naturalHeight,h=Math.min(300,innerHeight*.42,Math.min(420,innerWidth*.8)/a),w=h*a,x=Math.max(10,Math.min(innerWidth-w-10,r.left+r.width/2-w/2)),y=Math.max(10,r.top-h-12);
+    if(!pkAt){k.classList.add('now');k.style.width=w+'px';k.style.height=h+'px';k.style.transform=`translate(${r.left}px,${r.top}px) scale(${r.width/w})`;k.offsetWidth;k.classList.remove('now')}
+    k.classList.toggle('torn',!!i.closest('#pile'));im.src=i.currentSrc||i.src;k.style.width=w+'px';k.style.height=h+'px';k.style.transform=`translate(${x}px,${y}px) scale(1)`;k.classList.add('on');pkAt=i},pkAt?0:90)}
+for(const id of ['thumbs','found','pile']){$(id).addEventListener('pointerover',e=>{if(e.pointerType==='mouse'&&!e.buttons)peek(e.target.closest('.x')?null:e.target.closest('.th,.hit')?.querySelector('img'))});$(id).addEventListener('pointerleave',()=>peek(null));$(id).addEventListener('pointerdown',()=>peek(null))}
+$('tray').addEventListener('scroll',()=>peek(null),true);
+
 /* ---------- adding photos ---------- */
 $('add').onclick=$('add0').onclick=()=>$('file').click();
 $('file').onchange=e=>{take([...e.target.files]);e.target.value=''};
-async function take(files){const ims=files.filter(f=>/^image\//.test(f.type)||/\.(heic|jpe?g|png|webp)$/i.test(f.name));if(!ims.length)return;let first,n=0;
-  for(const f of ims){try{const u=URL.createObjectURL(f),i=await loadImg(u),W=i.naturalWidth||800,H=i.naturalHeight||800,s=Math.min(1,1800/Math.max(W,H)),c=document.createElement('canvas');c.width=Math.round(W*s);c.height=Math.round(H*s);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);
-      const clear=/png|webp|svg|gif/.test(f.type),b=await toBlob(c,clear?'image/png':'image/jpeg',.88),id=uid(),img=uid();
-      T.set(id,{img,ts:Date.now()+n++});upload(img,b);first??=id;thumbs()}
+async function take(files){const ims=files.filter(f=>/^image\//.test(f.type)||/\.(heic|jpe?g|png|webp)$/i.test(f.name));if(!ims.length)return;let first;
+  for(const f of ims){try{const id=await addPhoto(f);first??=id}
     catch(e){toast('I could not open '+(f.name||'that picture')+'. Try a JPEG or PNG.')}}
-  tab('pics');if(first&&ims.length===1&&!document.querySelector('dialog[open]'))openCut(first);else if(first)toast('Tap a picture below to cut it out.')}
+  tab('pics');if(first&&ims.length===1&&!document.querySelector('dialog[open]'))openCut(first);else if(first)toast('Tap a picture below to cut it out, or drag it onto the board.')}
+async function addPhoto(f){const u=URL.createObjectURL(f),i=await loadImg(u),W=i.naturalWidth||800,H=i.naturalHeight||800,s=Math.min(1,1800/Math.max(W,H)),c=document.createElement('canvas');c.width=Math.round(W*s);c.height=Math.round(H*s);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);
+      const clear=/png|webp|svg|gif/.test(f.type),b=await toBlob(c,clear?'image/png':'image/jpeg',.88),id=uid(),img=uid();
+      T.set(id,{img,ts:Math.max(Date.now(),...[...T.values()].map(t=>t.ts+1))});upload(img,b);thumbs();return id}
+let tow=null; // the tray picture being dragged onto the board
+addEventListener('dragend',()=>{tow=null;$('stage').classList.remove('drop')});
 const tn=new Map();
 function thumbs(){for(const [id,n] of tn)if(!T.has(id)){n.remove();tn.delete(id)}
   for(const [id,t] of [...T].sort((a,b)=>b[1].ts-a[1].ts)){let d=tn.get(id);
-    if(!d){d=document.createElement('div');d.className='th';const b=document.createElement('button'),x=document.createElement('button'),i=new Image;i.alt='Cut out this picture';b.append(i);b.onclick=()=>openCut(id);x.className='x';x.textContent='×';x.setAttribute('aria-label','Remove picture');
-      x.onclick=()=>{if(x.textContent==='×'){x.textContent='Remove?';setTimeout(()=>x.textContent='×',3000);return}const a=assetOf.get(t.img);T.delete(id);queue('photos/'+id,null);thumbs();if(a&&![...S.values()].some(p=>p.from===t.img))assetsP.then(s=>s&&s.delete(a)).catch(()=>{})};
-      d.append(b,x);tn.set(id,d);pic(t.img).then(e=>i.src=e.src).catch(()=>i.alt='Picture unavailable')}
+    if(!d){d=document.createElement('div');d.className='th';const b=document.createElement('button'),x=document.createElement('button'),i=new Image;i.alt='Cut out this picture';i.ondragstart=()=>{peek(null);tow=()=>id};b.append(i);b.onclick=()=>openCut(id);x.className='x';x.textContent='×';x.setAttribute('aria-label','Remove picture');
+      x.onclick=()=>{if(x.textContent==='×'){x.textContent='Remove?';setTimeout(()=>x.textContent='×',3000);return}const a=assetOf.get(t.img);T.delete(id);queue('photos/'+id,null);thumbs();if(a&&![...S.values()].some(p=>p.from===t.img))Promise.all([assetsP,window.studio?.used(undefined,id)]).then(([s,on])=>s&&!on?.has(a)&&s.delete(a)).catch(()=>{})};
+      d.append(b,x);tn.set(id,d);pic(t.img).then(async e=>{const W=e.naturalWidth,H=e.naturalHeight,s=Math.min(1,700/Math.max(W,H)),c=document.createElement('canvas');if(!(s<1))return i.src=e.src;c.width=W*s;c.height=H*s;c.getContext('2d').drawImage(e,0,0,c.width,c.height);i.src=URL.createObjectURL(await toBlob(c,'image/webp',.85))}).catch(()=>i.alt='Picture unavailable')}
     $('thumbs').append(d)}
   $('hint').hidden=T.size>0}
-addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])];if(f.length){e.preventDefault();take(f)}else if(!e.target.matches?.('input'))toast('No picture copied yet. Right-click a picture and choose Copy image.')});
+addEventListener('paste',e=>{const own=!typing(e)&&e.clipboardData?.getData(KIND);if(own){e.preventDefault();return pasted(own)}const f=[...(e.clipboardData?.files||[])];if(f.length){e.preventDefault();take(f)}else if(!e.target.matches?.('input'))toast('No picture copied yet. Right-click a picture and choose Copy image.')});
 addEventListener('dragover',e=>{e.preventDefault();$('stage').classList.add('drop')});
 addEventListener('dragleave',e=>{if(!e.relatedTarget)$('stage').classList.remove('drop')});
-addEventListener('drop',e=>{e.preventDefault();$('stage').classList.remove('drop');const f=[...e.dataTransfer.files];f.length?take(f):toast('That site only shared a link. Right-click the picture, Copy image, then paste here.')});
+addEventListener('drop',e=>{e.preventDefault();$('stage').classList.remove('drop');if(tow){const t=tow,[x,y]=pt(e),[,W,H]=dims();tow=null;if(e.target.closest('#stage')){const X=Math.max(0,Math.min(W,x)),Y=Math.max(0,Math.min(H,y));Promise.resolve(t(X,Y)).then(id=>id&&hangWhole(id,X,Y))}return}const f=[...e.dataTransfer.files];f.length?take(f):toast('That site only shared a link. Right-click the picture, Copy image, then paste here.')});
 
 /* ---------- scissors ---------- */
 const TOOLS=[['free','Scissors','Draw around the part you want.'],['dots','Point by point','Tap around the edge, one corner at a time. Tap the first dot to finish.'],['box','Rectangle','Drag a rectangle.'],['oval','Oval','Drag an oval.'],['heart','Heart','Drag a heart.']];
@@ -296,7 +536,11 @@ const mending=()=>closed&&tool===kind; // picking another tool means drawing a n
 function begin(o){pts=o?Array.from({length:o.p.length/2},(_,i)=>[o.p[i*2],o.p[i*2+1]]):[];closed=!!o;if(o)tool=kind=o.k;hist=[];drag=null;$('snip').textContent=re?'Save changes':'Cut it out';$('cut').showModal();show()}
 async function openCut(id){try{ph=await pic(src=T.get(id).img)}catch(e){return toast('That picture could not be opened.')}re=null;old=false;$('edge').checked=edgeOn();begin()}
 // Reopen a piece on its photo with its outline. Pieces cut before outlines were kept can still be trimmed smaller.
-async function recut(){const id=sel,p=S.get(id);if(p?.kind!=='cut')return;let o=p.cut;
+// A piece of famous art opens on the whole picture, which then joins the uploads
+const whole=new Map();
+async function recutArt(id,p){try{const {cut}=(await art(p).p).el;if(!T.has(whole.get(p.text))){const r=await fetch('scraps/'+p.text+'.jpg');if(!r.ok)throw 0;whole.set(p.text,await addPhoto(await r.blob()))}
+  ph=await pic(src=T.get(whole.get(p.text)).img);old=false;$('edge').checked=cut.e;re={id,box:null};begin(cut);re.box=extent(pts,cut.e)}catch(e){toast('That picture could not be opened.')}}
+async function recut(){const id=sel,p=S.get(id);if(p?.look==='art')return recutArt(id,p);if(p?.kind!=='cut')return;let o=p.cut;
   try{if(!o)throw 0;ph=await pic(src=p.from)}catch(e){o=null;try{ph=await pic(src=p.img)}catch(e){return toast('That picture could not be opened.')}}
   old=!o;$('edge').checked=!!o?.e;re={id,box:{x:0,y:0,w:ph.naturalWidth,h:ph.naturalHeight}};begin(o);if(o)re.box=extent(pts,o.e)}
 function show(){[...$('tools').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===tool));$('cz').disabled=!hist.length;
@@ -313,9 +557,9 @@ function dots(){if(cornered())return pts.map((_,i)=>i);const g=spacing(),r=[0];l
 let vs=1;
 function view(){if(!ph)return;const w=$('cw'),c=$('cv'),W=ph.naturalWidth,H=ph.naturalHeight,s=Math.min((w.clientWidth-32)/W,(w.clientHeight-32)/H),d=Math.min(2,devicePixelRatio||1);if(s<=0)return;
   vs=s;c.width=W*s*d;c.height=H*s*d;c.style.width=W*s+'px';c.style.height=H*s+'px';const x=c.getContext('2d'),photo=()=>{x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(ph,0,0)};x.scale(s*d,s*d);photo();
-  if(closed){x.fillStyle='#34180fb8';x.fillRect(0,0,W,H);x.save();trace(x,pts,round(kind));x.closePath();x.clip();photo();x.restore()}
-  if(pts.length){trace(x,pts,closed?round(kind):0);if(closed)x.closePath();x.lineWidth=4/s;x.strokeStyle='#fff';x.stroke();x.lineWidth=2/s;x.setLineDash([9/s,6/s]);x.strokeStyle='#a35f2e';x.stroke();x.setLineDash([]);
-    if(mending()||!closed&&kind==='dots')for(const i of dots()){const first=!closed&&!i;x.beginPath();x.arc(...pts[i],(first?9:6)/s,0,7);x.fillStyle=first?'#a35f2e':'#fff';x.fill();x.lineWidth=2/s;x.strokeStyle='#a35f2e';x.stroke()}}
+  if(closed){x.fillStyle='#141a18c4';x.fillRect(0,0,W,H);x.save();trace(x,pts,round(kind));x.closePath();x.clip();photo();x.restore()}
+  if(pts.length){trace(x,pts,closed?round(kind):0);if(closed)x.closePath();x.lineWidth=4/s;x.strokeStyle='#fff';x.stroke();x.lineWidth=2/s;x.setLineDash([9/s,6/s]);x.strokeStyle='#17201d';x.stroke();x.setLineDash([]);
+    if(mending()||!closed&&kind==='dots')for(const i of dots()){const first=!closed&&!i;x.beginPath();x.arc(...pts[i],(first?9:6)/s,0,7);x.fillStyle=first?'#17201d':'#fff';x.fill();x.lineWidth=2/s;x.strokeStyle='#17201d';x.stroke()}}
   $('snip').disabled=pts.length<3||(!closed&&kind!=='dots')}
 new ResizeObserver(()=>$('cut').open&&view()).observe($('cw'));
 const hold=(x,y)=>[Math.max(0,Math.min(ph.naturalWidth,x)),Math.max(0,Math.min(ph.naturalHeight,y))];
@@ -361,22 +605,28 @@ const unsnip=()=>{if(hist.length&&!drag){undraw(hist.pop());if(!closed&&pts.leng
 $('cut').onkeydown=e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'){e.preventDefault();unsnip()}};
 // The part of the photo an outline takes up, with its white edge
 function extent(p,e){const X=p.map(q=>q[0]),Y=p.map(q=>q[1]),x=Math.min(...X),y=Math.min(...Y),w=Math.max(...X)-x,h=Math.max(...Y)-y,m=e?Math.max(w,h)*.016:0;return{x:x-m,y:y-m,w:w+m*2,h:h+m*2,m}}
-async function snip(p,k){if(!$('cut').open)return;$('cut').close();const e=$('edge').checked,was=re,from=src,o=extent(p,e),s=Math.min(1.5,1200/Math.max(o.w,o.h));
+const seeThrough=i=>{const c=document.createElement('canvas');c.width=c.height=48;const x=c.getContext('2d');x.drawImage(i,0,0,48,48);const d=x.getImageData(0,0,48,48).data;for(let n=3;n<d.length;n+=4)if(d[n]<200)return true;return false};
+const snip=(p,k)=>{if(!$('cut').open)return;$('cut').close();open(false);return make(ph,src,p,k,$('edge').checked,re)};
+const corners=i=>[[0,0],[i.naturalWidth,0],[i.naturalWidth,i.naturalHeight],[0,i.naturalHeight]];
+async function hangWhole(id,x,y){const t=T.get(id);try{if(t)await make(await pic(t.img),t.img,corners(await pic(t.img)),'box',edgeOn(),null,x===undefined?null:{x,y})}catch(e){toast('That picture could not be opened.')}}
+async function make(ph,from,p,k,e,was,at){if(e&&k==='box'&&seeThrough(ph))e=false; // a picture that is already cut out gets no white box behind it
+  const o=extent(p,e),s=Math.min(1.5,1200/Math.max(o.w,o.h));
   const c=document.createElement('canvas');c.width=Math.ceil(o.w*s);c.height=Math.ceil(o.h*s);const x=c.getContext('2d');x.scale(s,s);x.translate(-o.x,-o.y);trace(x,p,round(k));x.closePath();
   if(e){x.fillStyle=x.strokeStyle='#fff';x.lineWidth=o.m*2;x.lineJoin='round';x.stroke();x.fill()}x.clip();x.drawImage(ph,0,0);
-  const b=await toBlob(c,'image/webp',.92),img=uid(),a=c.width/c.height,[,W,H]=dims(),L=Math.min(W,H)*.48,cut={k,e,p:p.flat().map(v=>Math.round(v*10)/10)};blobs.set(img,b);
-  if(!was)put({kind:'cut',img,a,w:a>1?L:L*a,from,cut});
+  const b=await toBlob(c,'image/webp',.92),img=uid(),a=c.width/c.height,[,W,H]=dims(),L=Math.min(W,H,1300)*.48,cut={k,e,p:p.flat().map(v=>Math.round(v*10)/10)};blobs.set(img,b);
+  if(!was)put({kind:'cut',img,a,w:a>1?L:L*a,from,cut,...at});
   else{const q=S.get(was.id);if(!q)return; // same size, and the photo stays where it was on the board
     const z=q.w/was.box.w,dx=(o.x+o.w/2-was.box.x-was.box.w/2)*z*(q.flip?-1:1),dy=(o.y+o.h/2-was.box.y-was.box.h/2)*z,t=q.r*Math.PI/180,C=Math.cos(t),N=Math.sin(t);
-    Object.assign(q,{img,a,w:Math.max(40,o.w*z),from,cut,x:Math.max(0,Math.min(W,q.x+dx*C-dy*N)),y:Math.max(0,Math.min(H,q.y+dx*N+dy*C))});sel=was.id;commit()}
+    for(const k of ['look','text','shape'])delete q[k];Object.assign(q,{kind:'cut',img,a,w:Math.max(40,o.w*z),from,cut,x:Math.max(0,Math.min(W,q.x+dx*C-dy*N)),y:Math.max(0,Math.min(H,q.y+dx*N+dy*C))});sel=was.id;commit()}
   upload(img,b)}
 $('snip').onclick=()=>snip(pts,kind);
-$('whole').onclick=()=>{const W=ph.naturalWidth,H=ph.naturalHeight;snip([[0,0],[W,0],[W,H],[0,H]],'box')};
+$('whole').onclick=()=>snip(corners(ph),'box');
 $('cr').onclick=()=>{if(pts.length)keep();pts=[];closed=false;show()};$('cz').onclick=unsnip;$('cx').onclick=()=>$('cut').close();
 
 /* ---------- finished photo ---------- */
 let jpg=null,out=null;const dlP=use('downloads');
-async function finish(){sel=null;render();$('finish').disabled=true;$('finish').textContent='Making it…';
+const dn=$('dn').textContent;
+async function finish(){if(!pcs().length)return toast('Put a picture or some words on the board first.');$('dn').textContent=dn;sel=null;render();$('finish').disabled=true;$('finish').textContent='Making it…';
   try{const {c,miss}=await paint(B(),pcs().map(e=>e[1]),p=>art(p).p.then(a=>a.el),3000);
     jpg=await toBlob(c,'image/jpeg',.93);out=[c.width,c.height];URL.revokeObjectURL($('pimg').src);$('pimg').src=URL.createObjectURL(jpg);$('done').showModal();
     if(miss)$('dn').textContent=miss+' picture(s) could not load and are missing. Go back and try again.'}
@@ -388,25 +638,28 @@ async function pdf(){const [w,h]=out,s=1190/Math.max(w,h),W=(w*s).toFixed(1),H=(
   obj(4,`<</Type/XObject/Subtype/Image/Width ${w}/Height ${h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${im.length}>>\nstream\n`);add(im);add('\nendstream\nendobj\n');obj(5,`<</Length ${ct.length}>>\nstream\n${ct}\nendstream\nendobj\n`);
   const x=n;add('xref\n0 6\n0000000000 65535 f \n'+[1,2,3,4,5].map(i=>String(off[i]).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);return new Blob(parts,{type:'application/pdf'})}
 async function give(ext){const d=await dlP;if(!d){$('dn').textContent='Downloads are not available in this view. Press and hold, or right-click, the picture to save it.';return}
-  const name=((B().title||'My 2027').replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'Vision board')+'.'+ext;
+  const name=((B().title||$('title').placeholder).replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'Vision board')+'.'+ext;
   try{await d.save({filename:name,data:ext==='pdf'?await pdf():jpg});$('dn').textContent='Saved '+name}
   catch(e){$('dn').textContent=e&&e.code==='declined'?'Not saved. Press the button again whenever you like.':'That did not save. Press and hold, or right-click, the picture instead.'}}
 $('finish').onclick=finish;$('jpg').onclick=()=>give('jpg');$('pdf').onclick=()=>give('pdf');$('dx').onclick=()=>$('done').close();
 
 /* ---------- sharing (website only) ---------- */
 let sent=null;
-if(window.studio){$('home').hidden=false;
+if(window.studio){$('home').hidden=$('fresh').hidden=false;if(studio.id)$('title').placeholder='Untitled board';
   // finish saving before leaving, so the last change is not lost
-  $('home').onclick=async e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;commit();if(mem||bad||!dirty.size&&!upl)return;e.preventDefault();for(let n=0;n<60&&!bad&&(dirty.size||upl);n++)await new Promise(r=>setTimeout(r,50));location.href='/'};
+  const leave=async to=>{commit();for(let n=0;n<60&&!bad&&(dirty.size||upl);n++)await new Promise(r=>setTimeout(r,50));location.href=to};
+  $('home').onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();leave('/')};$('fresh').onclick=()=>leave('/studio?new');
   studio.gallery().then(ok=>$('share').hidden=!ok);
-  $('share').onclick=()=>{$('pt').value=B().title;$('ps').hidden=true;$('pgo').hidden=false;$('pgo').disabled=false;$('px').textContent='Not now';$('pub').showModal()};$('px').onclick=()=>$('pub').close();
+  $('share').onclick=()=>{$('pt').value=B().title;const up=sent===jpg;$('ps').hidden=!up;$('ps').textContent=up?'This board is already up in the gallery.':'';$('pgo').hidden=up;$('pgo').disabled=false;$('px').textContent=up?'Done':'Cancel';$('pub').showModal()};$('px').onclick=()=>$('pub').close();
   $('pf').onsubmit=async e=>{e.preventDefault();if(sent===jpg)return;$('pgo').disabled=true;$('ps').hidden=false;$('ps').textContent='Sending your board…';
-    try{const at=async(n,q)=>{const i=await loadImg($('pimg').src),k=n/Math.max(i.naturalWidth,i.naturalHeight),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(i,0,0,c.width,c.height);return toBlob(c,'image/jpeg',q)};
-      await studio.share({title:$('pt').value,name:$('pn').value,image:await at(1600,.84),thumb:await at(640,.8)});sent=jpg;$('ps').textContent='Shared. It is up in the gallery now.';$('pgo').hidden=true;$('px').textContent='Done'}
+    try{const at=async(w,h,q)=>{const i=await loadImg($('pimg').src),k=Math.min(w/i.naturalWidth,h/i.naturalHeight),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(i,0,0,c.width,c.height);return toBlob(c,'image/jpeg',q)};
+      await studio.share({title:$('pt').value,name:$('pn').value,image:await at(1600,1600,.84),thumb:await at(640,1200,.8)});sent=jpg;$('ps').textContent='Shared. Your board is in the gallery.';$('pgo').hidden=true;$('px').textContent='Done'}
     catch(x){$('ps').textContent=x.message||'That did not send. Try again.';$('pgo').disabled=false}}}
 
 /* ---------- start ---------- */
-tab('pics');render();stat();
+// Upload comes last on a computer and first on a phone
+{const big=matchMedia('(min-width:900px)'),lay=()=>{const T=$('tabs'),u=T.querySelector('[data-t=pics]');big.matches?T.append(u):T.prepend(u)};lay();big.addEventListener('change',lay)}
+tab($('tabs').firstChild.dataset.t);render();stat();
 use('db').then(d=>{if(!d){mem=true;return stat()}db=d;
   const slow=setTimeout(()=>{$('stat').textContent='Still loading your board…'},10000),dead=()=>{clearTimeout(slow);bad='Saved board could not load. Reopen the page';stat()};
   const ok=s=>{if(!s.metadata.fromCache){clearTimeout(slow);stat()}};
@@ -414,7 +667,7 @@ use('db').then(d=>{if(!d){mem=true;return stat()}db=d;
     for(const q of s.docs){const id=q.id;seen.add(id);known.add(id);if(dirty.has(path(id))||id===active)continue;const {asset,fromAsset,...p}=q.data();if(asset)assetOf.set(p.img,asset);if(fromAsset)assetOf.set(p.from,fromAsset);if(base.get(id)!==undefined&&base.get(id)!==JSON.stringify(S.get(id)))continue;S.set(id,p);base.set(id,JSON.stringify(p))}
     if(!s.metadata.fromCache)for(const id of [...S.keys()])if(id!=='board'&&known.has(id)&&!seen.has(id)&&!dirty.has(path(id))){S.delete(id);base.delete(id);if(sel===id)sel=null}
     if(!g)render()},dead);
-  db.doc('meta/board').onSnapshot(q=>{if(!q.exists||dirty.has('meta/board'))return;const p={...B(),...q.data()};S.set('board',p);base.set('board',JSON.stringify(p));render()},dead);
+  db.doc('meta/board').onSnapshot(q=>{if(!q.exists||dirty.has('meta/board')||st)return;const p={...B(),...q.data()};S.set('board',p);base.set('board',JSON.stringify(p));render()},dead);
   db.collection('photos').onSnapshot(s=>{const seen=new Set;for(const q of s.docs){seen.add(q.id);if(dirty.has('photos/'+q.id))continue;const {asset,...t}=q.data();if(asset)assetOf.set(t.img,asset);T.set(q.id,t)}
     if(!s.metadata.fromCache)for(const [id,t] of T)if(assetOf.has(t.img)&&!seen.has(id)&&!dirty.has('photos/'+id))T.delete(id);thumbs()},dead);
   pump()});

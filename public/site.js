@@ -1,32 +1,44 @@
 // Used only when the page runs as its own website, not inside Claude.
 // Keeps the board in this browser (IndexedDB), saves files, and searches Openverse for photos.
 if (!window.claude && window.top === window.self) {
-  const open = new Promise((ok, no) => {
+  let link = null; // browsers can drop the connection while the page sleeps, so it is opened again when needed
+  const open = () => link ??= new Promise((ok, no) => {
     const r = indexedDB.open('vision-board', 1);
     r.onupgradeneeded = () => { r.result.createObjectStore('docs'); r.result.createObjectStore('blobs'); };
-    r.onsuccess = () => ok(r.result);
-    r.onerror = () => no(r.error);
+    r.onsuccess = () => { r.result.onclose = () => { link = null; }; ok(r.result); };
+    r.onerror = () => { link = null; no(r.error); };
   });
   const run = async (store, mode, fn) => {
-    const t = (await open).transaction(store, mode), q = fn(t.objectStore(store));
+    let t;
+    try { t = (await open()).transaction(store, mode); } catch (e) { link = null; t = (await open()).transaction(store, mode); }
+    const q = fn(t.objectStore(store));
     return new Promise((ok, no) => {
       t.oncomplete = () => ok(q.result);
       t.onerror = t.onabort = () => no(t.error);
     });
   };
+  // Which board this page is about: /studio?b=<id>, /studio?new for a fresh one, or plain /studio for the last one opened.
+  // The first board is '' and has no prefix, because it was saved before there could be several.
+  const PAGE = location.pathname === '/studio', ask = new URLSearchParams(location.search), keep = f => { try { return f(); } catch (e) { return null; } };
+  const now = ask.has('new') ? Date.now().toString(36) + Math.random().toString(36).slice(2, 8) : ask.has('b') ? ask.get('b').replace(/[^a-z0-9]/g, '') : keep(() => localStorage.vbBoard) || '';
+  if (PAGE) { keep(() => { localStorage.vbBoard = now; }); if (ask.has('new')) history.replaceState(null, '', '/studio?b=' + now); }
+  const pre = id => id ? 'b/' + id + '/' : '', P = pre(now), touched = id => ['boards/' + (id || 'first'), { at: Date.now() }];
+  const range = p => IDBKeyRange.bound(p, p + '\uffff');
   const meta = { fromCache: false, hasPendingWrites: false };
   const snap = (id, d) => ({ id, exists: d !== undefined, data: () => d, metadata: meta });
   const db = {
+    // several changes saved together: all of them or none
+    batch: list => run('docs', 'readwrite', s => { for (const [path, d] of [...list.map(([path, d]) => [P + path, d]), touched(now)]) d ? s.put(JSON.parse(JSON.stringify(d)), path) : s.delete(path); return {}; }),
     doc: path => ({
-      set: d => run('docs', 'readwrite', s => s.put(JSON.parse(JSON.stringify(d)), path)),
-      delete: () => run('docs', 'readwrite', s => s.delete(path)),
-      onSnapshot(next, fail) { run('docs', 'readonly', s => s.get(path)).then(d => next(snap(path.split('/').pop(), d)), fail); }
+      set: d => run('docs', 'readwrite', s => s.put(JSON.parse(JSON.stringify(d)), P + path)),
+      delete: () => run('docs', 'readwrite', s => s.delete(P + path)),
+      onSnapshot(next, fail) { run('docs', 'readonly', s => s.get(P + path)).then(d => next(snap(path.split('/').pop(), d)), fail); }
     }),
     collection: name => ({
       onSnapshot(next, fail) {
-        const range = IDBKeyRange.bound(name + '/', name + '/\uffff');
-        Promise.all([run('docs', 'readonly', s => s.getAllKeys(range)), run('docs', 'readonly', s => s.getAll(range))])
-          .then(([k, v]) => next({ docs: k.map((p, i) => snap(p.slice(name.length + 1), v[i])), metadata: meta }), fail);
+        const at = P + name + '/';
+        Promise.all([run('docs', 'readonly', s => s.getAllKeys(range(at))), run('docs', 'readonly', s => s.getAll(range(at)))])
+          .then(([k, v]) => next({ docs: k.map((p, i) => snap(p.slice(at.length), v[i])), metadata: meta }), fail);
       }
     })
   };
@@ -54,7 +66,7 @@ if (!window.claude && window.top === window.self) {
       return { status: 'saved' };
     }
   };
-  window.claude = { use: async n => (n === 'db' ? await open.then(() => db, () => null) : n === 'assets' ? await open.then(() => assets, () => null) : n === 'downloads' ? downloads : null) };
+  window.claude = { use: async n => (n === 'db' ? await open().then(() => db, () => null) : n === 'assets' ? await open().then(() => assets, () => null) : n === 'downloads' ? downloads : null) };
   const b64 = async blob => { const u = new Uint8Array(await blob.arrayBuffer()); let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode(...u.subarray(i, i + 8192)); return btoa(s); };
   window.studio = {
     gallery: () => fetch('/healthz').then(r => r.ok, () => false),
@@ -66,10 +78,28 @@ if (!window.claude && window.top === window.self) {
       // the token is what lets this browser remove the board later
       try { localStorage.vbMine = JSON.stringify({ ...JSON.parse(localStorage.vbMine || '{}'), [d.id]: d.token }); } catch (e) { /* private mode */ }
     },
-    // the board kept in this browser, or null when nothing has been put on it yet
-    async board() {
-      const [board, pieces] = await Promise.all([run('docs', 'readonly', s => s.get('meta/board')), run('docs', 'readonly', s => s.getAll(IDBKeyRange.bound('pieces/', 'pieces/\uffff')))]);
-      return pieces.length ? { size: 'wide', bg: '#ffffff', title: '', ...board, pieces } : null;
+    id: now,
+    // a board kept in this browser, or null when nothing has been put on it yet
+    async board(id = now) {
+      const [board, pieces, seen] = await Promise.all([run('docs', 'readonly', s => s.get(pre(id) + 'meta/board')), run('docs', 'readonly', s => s.getAll(range(pre(id) + 'pieces/'))), run('docs', 'readonly', s => s.get(touched(id)[0]))]);
+      return pieces.length ? { size: 'wide', bg: '#ffffff', title: '', ...board, id, at: seen?.at || 0, pieces } : null;
+    },
+    // every board, the one worked on last first
+    async boards() {
+      const ids = (await run('docs', 'readonly', s => s.getAllKeys(range('boards/')))).map(k => k.slice(7)).filter(k => k !== 'first');
+      return (await Promise.all(['', ...ids].map(id => this.board(id)))).filter(Boolean).sort((a, b) => b.at - a.at);
+    },
+    // which pictures the boards use, leaving out one board or one photo
+    async used(but, photo) {
+      const [k, v] = await Promise.all([run('docs', 'readonly', s => s.getAllKeys()), run('docs', 'readonly', s => s.getAll())]), of = key => key.startsWith('b/') ? key.split('/')[1] : '';
+      return new Set(k.flatMap((key, i) => key.startsWith('boards/') || of(key) === but || photo && key === P + 'photos/' + photo ? [] : [v[i].asset, v[i].fromAsset]).filter(Boolean));
+    },
+    async remove(id) {
+      const p = pre(id), parts = p ? [p] : ['meta/', 'pieces/', 'photos/'], docs = (await Promise.all(parts.map(q => run('docs', 'readonly', s => s.getAll(range(q)))))).flat(), kept = await this.used(id);
+      await run('docs', 'readwrite', s => { for (const q of parts) s.delete(range(q)); s.delete(touched(id)[0]); return {}; });
+      await run('blobs', 'readwrite', s => { for (const d of docs) for (const a of [d.asset, d.fromAsset]) if (a && !kept.has(a)) s.delete(a); return {}; });
+      if (keep(() => localStorage.vbBoard) === id) keep(() => { delete localStorage.vbBoard; });
+      window.BroadcastChannel && new BroadcastChannel('vision-board').postMessage(id);
     },
     blob: id => run('blobs', 'readonly', s => s.get(id)).catch(() => undefined),
     async search(q) {

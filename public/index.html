@@ -1,42 +1,53 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Vision board gallery</title>
-<meta name="description" content="A wall of vision boards. Look through what other people want more of, then make your own.">
+<title>Vision board studio</title>
+<meta name="description" content="Make a vision board from a pile of magazines, posters and photographs. Your boards are saved in your own browser, and you can share the ones you want to.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Bagel+Fat+One&family=Tenor+Sans&family=Cormorant+Garamond:wght@500;600&family=UnifrakturMaguntia&family=Syne:wght@600;800&family=Instrument+Sans:wght@400;500;600&family=Abril+Fatface&family=Anton&family=Caprasimo&family=Permanent+Marker&family=Playfair+Display:ital,wght@1,600&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Bagel+Fat+One&family=Tenor+Sans&family=Cormorant+Garamond:wght@500;600&family=UnifrakturMaguntia&family=Syne:wght@600;800&family=Instrument+Sans:wdth,wght@75..100,400..600&family=Abril+Fatface&family=Anton&family=Caprasimo&family=Permanent+Marker&family=Playfair+Display:ital,wght@1,600&family=Reenie+Beanie&family=Special+Elite&family=Shrikhand&family=Bowlby+One&display=swap">
 <style>
-:root{color-scheme:dark;--bar:#1b110b;--ink:#f4e9d8;--mute:#cbb69b;--act:#ead2a8;--on:#24160d;--rule:#f4e9d82e}
+:root{color-scheme:dark;--bar:#1d2321;--ink:#eeede7;--mute:#b3bab5;--act:#eeede7;--on:#1d2321;--rule:#eeede73d}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#1b110b;color:var(--ink);font:16px/1.5 'Instrument Sans',system-ui,sans-serif;min-height:100vh}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#140b06b3,#140b0666 30%,#140b0699),url(room.jpg) center/cover}
-@media(max-aspect-ratio:3/4){body::before{background:linear-gradient(#140b06b3,#140b0666 30%,#140b0699),url(tall.jpg) center/cover}}
-button,.go{font:500 15px/1 'Instrument Sans',system-ui,sans-serif;color:var(--ink);background:none;border:1px solid var(--rule);border-radius:22px;min-height:44px;padding:0 18px;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}
-.hot{background:var(--act);border-color:var(--act);color:var(--on)}
-:focus-visible{outline:2px solid #d9a35f;outline-offset:3px}[hidden]{display:none!important}
-header{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;padding:clamp(28px,6vw,72px) max(4vw,16px) clamp(20px,3vw,36px)}
-h1{font:500 clamp(40px,6.4vw,76px)/.98 'Cormorant Garamond',Garamond,Georgia,serif;margin:0;max-width:10em;text-wrap:balance}
-#own{display:flex;flex-wrap:wrap;gap:20px clamp(20px,3vw,40px);align-items:center;margin:0 max(4vw,16px) clamp(32px,5vw,56px)}
-#see{padding:0;border:0;border-radius:3px;overflow:hidden;background:#eee3d0;box-shadow:0 2px 4px #0008,0 18px 34px #0009;max-width:100%}#see img{display:block;max-width:100%;max-height:min(46vh,380px)}
-#own div{flex:1 1 240px}h2{font:500 clamp(28px,3.4vw,40px)/1.05 'Cormorant Garamond',Garamond,Georgia,serif;margin:0;overflow-wrap:anywhere}#own p{margin:8px 0 18px;max-width:30em;text-shadow:0 1px 4px #000}
+body{margin:0;background:#1d2321;color:var(--ink);font:16px/1.5 'Instrument Sans',system-ui,sans-serif;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#1d232180,#1d232159 40%,#1d2321b3),url(room.jpg?v=2) center/cover}
+@media(max-aspect-ratio:3/4){body::before{background:linear-gradient(#1d232180,#1d232159 40%,#1d2321b3),url(tall.jpg?v=2) center/cover}}
+button,.go{font:500 15px/1 'Instrument Sans',system-ui,sans-serif;color:var(--ink);background:none;border:1px solid var(--rule);border-radius:6px;min-height:44px;padding:0 16px;cursor:pointer;transition:background .18s,border-color .18s;display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}
+button:hover,.go:hover{border-color:var(--mute)}.hot{background:var(--act);border-color:var(--act);color:var(--on)}.hot:hover{background:#fff;border-color:#fff}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}[hidden]{display:none!important}
+header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px clamp(20px,5vw,80px);align-items:center;padding:clamp(24px,4vw,56px) max(4vw,16px) clamp(32px,5vw,72px)}header.wait{visibility:hidden}#lead{display:grid;gap:clamp(20px,2.6vw,34px);justify-items:start}
+header.back{display:block;padding-bottom:clamp(20px,2.4vw,32px)}.back #lead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}.back h1{font-size:clamp(34px,4vw,52px)}.back #strewn{display:none}
+#strewn{position:relative;aspect-ratio:1.24;pointer-events:none}#strewn img{position:absolute;translate:-50% -50%;filter:drop-shadow(0 1px 1px #0007) drop-shadow(0 12px 18px #0008)}
+@media(max-width:760px){header:not(.back){grid-template-columns:minmax(0,1fr)}#strewn{order:-1;margin:0 4%}}
+h1{font-family:'Instrument Sans',system-ui,sans-serif;font-stretch:80%;font-weight:500;letter-spacing:-.03em;font-size:clamp(42px,6.2vw,92px);line-height:.94;margin:0;max-width:8.5em;text-wrap:balance}
+#own{margin:0 max(4vw,16px) clamp(44px,6vw,80px)}#mine{display:flex;flex-wrap:wrap;gap:28px clamp(18px,2.4vw,34px);align-items:end}
+.own{margin:0;display:grid;gap:14px 12px;grid-template-columns:minmax(0,1fr) auto;align-items:center;max-width:100%}.own .see{grid-column:1/-1}.own h3{font-weight:500;font-size:17px;line-height:1.25;margin:0;overflow-wrap:anywhere}.own .go{min-height:36px;padding:0 13px}@media(pointer:coarse){.own .go{min-height:44px}}
+#wallname{margin:0 max(4vw,16px) 20px}
+#mine .see{padding:0;border:0;border-radius:1px;overflow:hidden;background:#e6e5df;box-shadow:0 2px 4px #0008,0 18px 34px #0009;max-width:100%;transition:scale .32s cubic-bezier(.23,1,.32,1)}.see img{display:block;max-width:100%;max-height:min(46vh,380px)}
+h2{font-family:'Instrument Sans',system-ui,sans-serif;font-stretch:80%;font-weight:500;letter-spacing:-.03em;letter-spacing:-.02em;font-size:clamp(24px,2.6vw,32px);line-height:1.05;margin:0;overflow-wrap:anywhere}#own p{margin:26px 0 0;max-width:44em;font-size:14px;color:var(--mute)}
 #wall{position:relative;margin:0 max(4vw,16px)}
-.card{position:absolute;margin:0}
-.card button{display:block;width:100%;padding:0;border:0;border-radius:3px;overflow:hidden;background:#eee3d0;box-shadow:0 2px 4px #0008,0 18px 34px #0009;transition:transform .25s}
-.card button:hover{transform:translateY(-4px)}.card img{display:block;width:100%;height:100%}
+.card{position:absolute;margin:0;z-index:0;transition:z-index 0s .32s}
+.card button{display:block;width:100%;padding:0;border:0;border-radius:1px;overflow:hidden;background:#e6e5df;box-shadow:0 2px 4px #0008,0 18px 34px #0009;transition:scale .32s cubic-bezier(.23,1,.32,1),box-shadow .32s;transform-origin:50% 100%}
+.card:has(button:focus-visible){z-index:2;transition-delay:0s}.card button:focus-visible{scale:1.14}
+@media(hover:hover) and (pointer:fine){.card:has(button:hover){z-index:2;transition-delay:0s}.card button:hover{scale:1.14;box-shadow:0 4px 8px #0008,0 34px 70px #000c}.see:hover{scale:1.03}}
+.card img{display:block;width:100%;height:100%}
 figcaption{padding:10px 2px 0;font-size:14px;line-height:1.35;color:var(--mute);text-shadow:0 1px 4px #000;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}figcaption b{color:var(--ink);font-weight:600}
-#none{padding:0 max(4vw,16px) 60px;max-width:34em;font-size:18px}
+#none{padding:0 max(4vw,16px) 60px;margin:0;color:var(--mute)}
 #more{display:flex;justify-content:center;padding:36px 16px 72px}
-dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#140b06f5;color:var(--ink)}
+dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#121615f5;color:var(--ink)}
 dialog[open]{display:flex;flex-direction:column}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;background:var(--bar)}.bar p{margin:0;flex:1 1 180px;overflow-wrap:anywhere}
 #pic{flex:1;min-height:0;padding:16px;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center}#pic img{max-width:100%;max-height:100%;box-shadow:0 24px 60px #000}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.card button,.see{scale:1!important}}
 </style></head><body>
-<header><h1>What people want more of</h1><a class="go hot" id="make" href="/studio">Make a board</a></header>
-<main><section id="own" aria-label="Your board" hidden><button id="see" aria-label="See your board" hidden><img alt=""></button><div><h2></h2><p></p><a class="go hot" href="/studio">Keep working on it</a></div></section>
+<header class="wait"><div id="lead"><h1>Make a vision board from a pile of magazines</h1><a class="go hot" id="make" href="/studio?new">Make a board</a></div><div id="strewn" aria-hidden="true"></div></header>
+<main><section id="own" aria-label="Your boards" hidden><div id="mine"></div><p></p></section>
+<h2 id="wallname">Gallery</h2>
 <p id="none" role="status">Opening the gallery…</p><div id="wall"></div><div id="more"><button hidden>Show more</button></div></main>
-<dialog id="big" aria-label="Vision board"><div class="bar"><button id="shut">Close</button><p id="who"></p><a class="go hot" id="work" href="/studio" hidden>Keep working on it</a><button id="flag">Report</button><button id="gone" hidden>Remove my board</button></div><div id="pic"><img alt=""></div></dialog>
+<dialog id="big" aria-label="Vision board"><div class="bar"><button id="shut">Close</button><p id="who"></p><a class="go hot" id="work" href="/studio" hidden>Edit board</a><button id="flag">Report</button><button id="toss" hidden>Delete board</button><button id="gone" hidden>Remove my board</button></div><div id="pic"><img alt=""></div></dialog>
+<script src="light.js"></script>
 <script src="site.js"></script>
 <script src="draw.js"></script>
+<script src="scraps.js"></script>
+<script src="magazine.js"></script>
 <script>{
 const $=i=>document.getElementById(i),all=[],wall=$('wall'),more=$('more').firstChild;let next=null,busy=false,cur=null;
 const mine=()=>{try{return JSON.parse(localStorage.vbMine||'{}')}catch(e){return{}}};
@@ -46,23 +57,31 @@ function lay(){const W=wall.clientWidth,g=W<520?14:26,n=Math.max(2,Math.min(5,Ma
 function add(b){const el=document.createElement('figure'),k=document.createElement('button'),i=new Image,c=document.createElement('figcaption'),t=document.createElement('b');el.className='card';
   i.loading='lazy';i.alt=b.title;i.src='/thumb/'+b.id;k.append(i);k.setAttribute('aria-label','Open '+b.title);k.onclick=()=>show(b);t.textContent=b.title;c.append(t);if(b.name)c.append(' by '+b.name);el.append(k,c);wall.append(el);all.push({b,el})}
 async function load(){if(busy)return;busy=true;more.disabled=true;
-  try{const r=await fetch('/api/boards'+(next?'?after='+next:''));if(!r.ok)throw 0;const d=await r.json();d.boards.forEach(add);next=d.next;lay();more.hidden=!next;more.textContent='Show more';$('none').hidden=all.length>0;if(!all.length)$('none').textContent='The walls are bare. Make the first board, share it, and it will hang here.'}
-  catch(e){$('none').hidden=all.length>0;$('none').textContent='The gallery did not open.';more.hidden=false;more.textContent='Try again'}
+  try{const r=await fetch('/api/boards'+(next?'?after='+next:''));if(!r.ok)throw 0;const d=await r.json();d.boards.forEach(add);next=d.next;lay();more.hidden=!next;more.textContent='Show more';$('none').hidden=all.length>0;if(!all.length)$('none').textContent='No one has shared a board yet. When you share one, it appears here.'}
+  catch(e){$('none').hidden=all.length>0;$('none').textContent='The gallery could not be loaded.';more.hidden=false;more.textContent='Try again'}
   busy=false;more.disabled=false}
-function show(b){cur=b;const i=$('pic').firstChild;i.src=b.src||'/board/'+b.id;$('work').hidden=!b.src;$('flag').hidden=!!b.src;i.alt=b.title;$('who').textContent=b.title+(b.name?' by '+b.name:'');$('gone').hidden=!mine()[b.id];$('gone').textContent='Remove my board';$('flag').disabled=false;$('flag').textContent='Report';$('big').showModal()}
+function show(b){cur=b;const i=$('pic').firstChild;i.src=b.src||'/board/'+b.id;$('work').hidden=$('toss').hidden=!b.src;$('work').href='/studio?b='+(b.own??'');$('toss').textContent='Delete board';$('flag').hidden=!!b.src;i.alt=b.title;$('who').textContent=b.title+(b.name?' by '+b.name:'');$('gone').hidden=!mine()[b.id];$('gone').textContent='Remove my board';$('flag').disabled=false;$('flag').textContent='Report';$('big').showModal()}
 $('shut').onclick=()=>$('big').close();$('pic').onclick=e=>{if(e.target===$('pic'))$('big').close()};
 $('flag').onclick=async()=>{$('flag').disabled=true;try{const r=await fetch(`/api/boards/${cur.id}/report`,{method:'POST'});if(!r.ok)throw 0;$('flag').textContent='Reported. Thank you'}catch(e){$('flag').disabled=false;$('flag').textContent='Try again'}};
 $('gone').onclick=async()=>{const g=$('gone');if(g.textContent!=='Remove for good?'){g.textContent='Remove for good?';return}
   const m=mine(),r=await fetch('/api/boards/'+cur.id,{method:'DELETE',headers:{'x-board-token':m[cur.id]}}).catch(()=>null);if(!r?.ok){g.textContent='Could not remove. Try again';return}
-  delete m[cur.id];try{localStorage.vbMine=JSON.stringify(m)}catch(e){}const k=all.findIndex(x=>x.b.id===cur.id);all[k].el.remove();all.splice(k,1);$('big').close();lay()};
-/* the visitor's own board, drawn from what the studio saved in this browser */
-let drawn='';
-async function own(){const b=await window.studio?.board().catch(()=>null),now=JSON.stringify(b??null);if(now===drawn)return;drawn=now;$('own').hidden=!b;$('make').hidden=!!b;if(!b)return;
-  const title=b.title||'My 2027',i=$('see').firstChild,p=$('own').querySelector('p');$('own').querySelector('h2').textContent=title;p.textContent='Your board, saved in this browser. Nobody else can see it unless you share it.';
-  const art=async p=>p.kind==='word'?drawWord(p):p.kind==='tape'?drawTape(p.tape):loadImg(URL.createObjectURL(await studio.blob(p.asset)));
-  const {c,miss}=await paint(b,b.pieces,art,2000),src=URL.createObjectURL(await toBlob(c,'image/jpeg',.9));if(now!==drawn)return;
-  URL.revokeObjectURL(i.src);i.src=src;$('see').hidden=false;$('see').onclick=()=>show({title,src});
-  if(miss)p.textContent+=' Some of its pictures ('+miss+') could not be opened.'}
+  delete m[cur.id];try{localStorage.vbMine=JSON.stringify(m)}catch(e){}const k=all.findIndex(x=>x.b.id===cur.id);all[k].el.remove();all.splice(k,1);$('big').close();lay();drawn='';own()};
+/* the visitor's own boards, drawn from what the studio saved in this browser */
+let drawn='';const cards=new Map(),nameOf=b=>b.title||(b.id?'Untitled board':'My 2027');
+const art=async p=>p.kind==='word'?drawWord(p):p.kind==='tape'?drawTape(p.tape):p.kind==='scrap'?drawScrap(p):loadImg(URL.createObjectURL(await studio.blob(p.asset)));
+const photo=async(b,long)=>{const {c,miss}=await paint(b,b.pieces,art,long);return{miss,src:URL.createObjectURL(await toBlob(c,'image/jpeg',.9))}};
+async function own(){const list=await window.studio?.boards().catch(()=>null)||[],now=JSON.stringify(list)+Object.keys(mine()).length;if(now===drawn)return;drawn=now;const had=list.length>0,H=document.querySelector('header');$('own').hidden=!had;H.className=had?'back':'';H.querySelector('h1').textContent=had?'Your boards':'Make a vision board from a pile of magazines';$('make').textContent=had?'New board':'Make a board';if(!had)strew();
+  $('own').querySelector('p').textContent=Object.keys(mine()).length?'Saved in this browser only. The gallery has copies of the boards you shared, and later changes do not reach them.':'Saved in this browser only. Nobody else can see them unless you share them.';
+  for(const [id,c] of cards)if(!list.some(b=>b.id===id)){c.el.remove();cards.delete(id)}
+  for(const b of list){let c=cards.get(b.id);if(!c){const el=document.createElement('figure'),k=document.createElement('button'),h=document.createElement('h3'),a=document.createElement('a');el.className='own';k.className='see';k.append(new Image);k.firstChild.alt='';a.className='go';a.textContent='Edit';a.setAttribute('aria-label','Edit '+nameOf(b));a.href='/studio?b='+b.id;el.append(k,h,a);cards.set(b.id,c={el,k,h})}
+    c.h.textContent=nameOf(b);c.k.setAttribute('aria-label','See '+nameOf(b));c.k.onclick=async()=>{const {src}=await photo(b,2000);show({title:nameOf(b),src,own:b.id})};$('mine').append(c.el)}
+  for(const b of list){const c=cards.get(b.id),as=JSON.stringify(b);if(!c||c.as===as)continue;const {src,miss}=await photo(b,900);if(now!==drawn)return URL.revokeObjectURL(src);c.as=as;URL.revokeObjectURL(c.k.firstChild.src);c.k.firstChild.src=src;c.k.title=miss?'Some of its pictures ('+miss+') could not be opened.':''}}
+$('toss').onclick=async()=>{const t=$('toss');if(t.textContent!=='Delete for good?'){t.textContent='Delete for good?';return}try{await studio.remove(cur.own);$('big').close();own()}catch(e){t.textContent='Could not delete. Try again'}};
+// For someone new, a few real clippings from the pile, always the same ones
+const FEW=[ // look, words or picture, cut, then where: across, down, width, turn
+  ['art','vfnight',27450,72,34,40,5],['clip','Sleep under something enormous / First person / balloons',88266,23,28,38,-7],['art','vfmoon',21985,50,40,21,9],
+  ['clip','The art of showing up overdressed / Our readers write / volvo',81193,70,77,44,-4],['clip','Swim first, talk later / The summer issue / frame',34599,20,72,29,4],['snip','slowly',18698,40,93,25,-9]];
+let strewn=false;function strew(){if(strewn)return;strewn=true;for(const [look,text,shape,x,y,w,r] of FEW)drawScrap({look,text,shape}).then(c=>{const i=new Image;i.alt='';i.src=c.toDataURL();i.style.cssText=`left:${x}%;top:${y}%;width:${w}%;rotate:${r}deg;z-index:${FEW.findIndex(f=>f[2]===shape)}`;$('strewn').append(i)}).catch(()=>{})}
 own();addEventListener('pageshow',e=>{if(e.persisted)own()});addEventListener('focus',own);
 more.onclick=load;const seen=new IntersectionObserver(e=>{if(e[0].isIntersecting&&next)load()},{rootMargin:'600px'});seen.observe($('more'));
 const ro=new ResizeObserver(lay);ro.observe(document.body);load();

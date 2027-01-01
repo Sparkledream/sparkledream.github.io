@@ -21,6 +21,13 @@ jobs:
       - uses: actions/checkout@v7
       # each version names its own scripts, so a browser never mixes a new page with scripts it kept from an old one
       - run: sed -i -E "s/(<script src=\"[a-z]+\.js)\"/\1?v=${GITHUB_SHA::8}\"/" public/*.html && grep -h "<script src" public/*.html
+      # the magazine pictures are kept as a release, so they are on the site without being in the repo
+      - run: |
+          curl -fsSL --retry 5 --retry-all-errors -o /tmp/magazines.zip https://github.com/Sparkledream/sparkledream.github.io/releases/download/magazine-pictures/magazines.zip
+          unzip -qn /tmp/magazines.zip -d public/scraps
+          for k in $(grep -o '"key": "[a-z]*"' magazines/list.json | cut -d'"' -f4); do
+            test -s public/scraps/$k.jpg && test -s public/scraps/small/$k.jpg || { echo "missing $k"; exit 1; }
+          done
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

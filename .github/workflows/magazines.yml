@@ -1,0 +1,18 @@
+# Collects the magazine pictures named in magazines/list.json and keeps them as a release called magazine-pictures.
+# Run it by hand after the list changes, then publish the site again. The pictures stay on GitHub and never enter the repo
+name: Collect magazine pictures
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 -m venv /tmp/v && /tmp/v/bin/pip install -q pillow && /tmp/v/bin/python magazines/collect.py
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view magazine-pictures >/dev/null 2>&1 || gh release create magazine-pictures --title "Magazine pictures" --notes "Public domain and CC0 covers and photographs for the pile. Sources are in SCRAPS.md." --latest=false
+          gh release upload magazine-pictures magazines.zip --clobber

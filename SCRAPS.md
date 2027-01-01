@@ -706,6 +706,123 @@ These fill the magazine pages, and are also dealt on their own. Photographs from
 
 **The magazine pages are made up.** The headlines, small lines, magazine names (Afterglow, Wander, Parlor and so on) and cut-out words were written for this app in `public/magazine.js`, and have nothing to do with the people or places in the photographs. Keep it that way: no headline should claim something about a real person. The small print on every page is from Lewis Carroll, *Alice's Adventures in Wonderland* (1865).
 
+# Pictures from real magazines
+
+Covers, and photographs made for magazines or by magazine photographers. Their files are not in this repo: GitHub collects them from the list in `magazines/list.json` and adds them when the site is published. They never get a made-up headline, since the people in them are real.
+
+| File | Picture | Source |
+| --- | --- | --- |
+| `dolphintank.jpg` | Underwater in a dolphin tank, Marineland, 1939, photograph by Toni Frissell | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Fashion_model_underwater_in_dolphin_tank,_Marineland,_Florida_cph3g08173u.jpg), public domain |
+| `weekiwachee.jpg` | Underwater at Weeki Wachee Spring, 1947, photograph by Toni Frissell | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Letni_pod_vodou_%28underwater_summer_photo%29.jpg), public domain |
+| `tennisoutfit.jpg` | Tennis outfit, mountain view, 1947, photograph by Toni Frissell | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Flickr_-_%E2%80%A6trialsanderrors_-_Toni_Frissell,_Woman_in_tennis_outfit,_1947.jpg), public domain |
+| `paddington.jpg` | Paddington Station, 1951, photograph by Toni Frissell | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lisa_Fonssagrives_at_Paddington_Station,_London,_1951.jpg), public domain |
+| `wheathorse.jpg` | A horse in a wheat field, Chile, 1940, photograph by Toni Frissell | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gauchowheat_edit2.jpg), public domain |
+| `lighthousemodel.jpg` | By the lighthouse, about 1951, photograph by Toni Frissell | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:1951_Toni_Frissell_outdoor_fashion_photo_of_model_and_lighthouse_%28enhanced%29.jpg), no known restrictions |
+| `fridaagave.jpg` | Frida Kahlo beside an agave, 1937, photograph by Toni Frissell | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Frida_Kahlo_standing_next_to_an_agave_plant,_05052u.jpg), public domain |
+| `skiportrait.jpg` | Ann Bonfoey Taylor on skis, 1964, photograph by Toni Frissell | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ann_Bonfoey_Taylor,_full-length_portrait,_on_skis,_in_1964.jpg), public domain |
+| `huntclothes.jpg` | Ann Bonfoey Taylor in hunting clothes, 1967, photograph by Toni Frissell | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ann_Bonfoey_Taylor_in_hunting_clothes_in_1967.jpg), public domain |
+| `jeffersonsteps.jpg` | Evening gown at the Jefferson Memorial, 1949, photograph by Toni Frissell | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Toni_Frissell,_Fashion_model,_Washington,_D.C.,_1949.jpg), public domain |
+| `montegobay.jpg` | On the edge of a boat, Montego Bay, 1946, photograph by Toni Frissell | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Toni_Frissell,_Fashion_model_on_edge_of_boat,_Montego_Bay,_Jamaica,_1946.jpg), public domain |
+| `swimfins.jpg` | Swimsuits and swim fins, 1950, photograph by Toni Frissell | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Toni_Frissell,_Swim_fashion,_1950.jpg), public domain |
+| `cuscollamas.jpg` | With llamas in Cusco, 1952, photograph by Toni Frissell | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Toni_Frissell,_Llamas,_Cusco,_Peru,_1952.jpg), public domain |
+| `myshadow.jpg` | My Shadow, 1944, photograph by Toni Frissell | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:My_Shadow_by_Toni_Frissell.jpg), public domain |
+| `duderanch.jpg` | Trail Creek, a Wyoming dude ranch, 1959, photograph by Toni Frissell | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Trail_Creek,_Wyoming_Dude_Ranch_%28LOC%29_-_Flickr_-_The_Library_of_Congress.jpg), no known restrictions |
+| `vogueann.jpg` | Ann Taylor for Vogue, 1967, photograph by Toni Frissell | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vogue,_Ann_Taylor_%28LOC%29.jpg), public domain |
+| `vogueabreu.jpg` | Didi Abreu for Vogue, 1967, photograph by Toni Frissell | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vogue_-_Didi_Abreu,_Details_thru_Didi_%28LOC%29_-_Flickr_-_The_Library_of_Congress.jpg), no known restrictions |
+| `swingstreet.jpg` | 52nd Street, New York, July 1948, photograph by William P. Gottlieb | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:%2852nd_Street,_New_York,_N.Y.,_ca._July_1948%29_%28LOC%29_%284977075418%29.jpg), public domain |
+| `swingnight.jpg` | 52nd Street, New York, 1948, photograph by William P. Gottlieb | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:%2852nd_Street,_New_York,_N.Y.,_ca._1948%29_%28LOC%29_%284976463491%29_%28cropped%29.jpg), public domain |
+| `swinglights.jpg` | 52nd Street, New York, 1948, photograph by William P. Gottlieb | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:%2852nd_Street,_New_York,_N.Y.,_ca._1948%29_%28LOC%29_%285269526574%29.jpg), public domain |
+| `swingneon.jpg` | 52nd Street, New York, 1948, photograph by William P. Gottlieb | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:%2852nd_Street,_New_York,_N.Y.,_ca._1948%29_%28LOC%29_%285269527940%29.jpg), public domain |
+| `swingcorner.jpg` | 52nd Street, New York, 1948, photograph by William P. Gottlieb | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:%2852nd_Street,_New_York,_N.Y.,_ca._1948%29_%28LOC%29_%285268916501%29.jpg), public domain |
+| `nolasdancers.jpg` | Dancers at Nola’s, New York, 1947, photograph by William P. Gottlieb | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:%28Dancers,_Nola%27s,_New_York,_N.Y.,_ca._Feb._1947%29_%28LOC%29_%285436418706%29_%28cropped%29.jpg), public domain |
+| `girardone.jpg` | Adele Girard, Washington, photograph by William P. Gottlieb | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:%28Portrait_of_Adele_Girard,_Turkish_Embassy,_Washington,_D.C.,_193-%29_%28LOC%29_%284977085064%29.jpg), public domain |
+| `girardtwo.jpg` | Adele Girard at the Turkish Embassy, Washington, photograph by William P. Gottlieb | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:%28Portrait_of_Adele_Girard,_Turkish_Embassy,_Washington,_D.C.,_between_1938_and_1948%29_%28LOC%29_%284977085246%29.jpg), public domain |
+| `caseybarefield.jpg` | Al Casey and Eddie Barefield, Café Society, photograph by William P. Gottlieb | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:%28Portrait_of_Al_Casey_and_Eddie_%28Emmanuel%29_Barefield,_Caf%C3%A9_Society_%28Downtown%29,_New_York,_N.Y.,_between_1946_and_1948%29_%28LOC%29_%284888671468%29.jpg), public domain |
+| `delteil.jpg` | Desha Delteil, Shadowland, October 1922, photograph by Nickolas Muray | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Desha_Delteil_-_Oct_1922_Shadowland.jpg), public domain |
+| `dalton.jpg` | Dorothy Dalton, Shadowland, April 1922, photograph by Edwin Bower Hesser | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Dorothy_Dalton_-_Apr_1922_Shadowland.jpg), public domain |
+| `ludmila.jpg` | Anna Ludmila, Shadowland, January 1922, painting by Eggleston | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Anna_Ludmila_-_Jan_1922_Shadowland.jpg), public domain |
+| `monterey.jpg` | Carlotta Monterey, Shadowland, May 1922, photograph by Maurice Goldberg | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Carlotta_Monterey_-_May_1922_Shadowland.jpg), public domain |
+| `maclaren.jpg` | Ian Maclaren, Shadowland, September 1922, photograph by Francis Bruguière | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ian_Maclaren_-_Sep_1922_Shadowland.jpg), public domain |
+| `foolsparadise.jpg` | Scene from Fool’s Paradise, 1921, Paramount Pictures | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Fool%27s_Paradise_%281921%29_-_4.jpg), public domain |
+| `demillefilm.jpg` | Scene from Manslaughter, 1922, Cecil B. DeMille | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Manslaughter_%281922%29_-_6.jpg), public domain |
+| `frederick.jpg` | Pauline Frederick, Shadowland, 1922, photograph by W. F. Seely | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pauline_Frederick_-_Feb_1922_Shadowland.jpg), public domain |
+| `vaughn.jpg` | Olive Vaughn, Shadowland, April 1922, photograph by Alfred Cheney Johnston | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Olive_Vaughn_-_Apr_1922_Shadowland.jpg), public domain |
+| `kyotokimono.jpg` | Kimono in Kyoto, 1927, photograph by Franklin Price Knott | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:A_Geisha_girl_poses_in_her_Kimono_in_Kyoto,_June_1927.jpg), public domain |
+| `lastcowboy.jpg` | Cowboy, early color photograph, photograph by Franklin Price Knott | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:%22As_the_settler_encroaches_further_and_further_upon_the_cattle_country,_the_cowboy_and_the_romance_of_his_calling_are_rapidly_approaching_the_point_where_they_will_exist_only_on_the_motion_picture_screen_and_in_the_Wild_West_show,.jpg), public domain |
+| `drydock.jpg` | The Mauretania in drydock, 1928, photograph by Clifton R. Adams | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mauretania_in_drydock_1928_autochrome_process_starboard_side.jpg), public domain |
+| `shadowlanda.jpg` | Shadowland, October 1922, A. M. Hopfmüller | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Shadowland_October_1922_-_A._M._Hopfm%C3%BCller.jpg), public domain |
+| `shadowlandb.jpg` | Shadowland, June 1920, A. M. Hopfmüller | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Shadowland_June_1920_cover.jpg), public domain |
+| `shadowlandc.jpg` | Shadowland, May 1922, A. M. Hopfmüller | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Shadowland_cover_May_1922.jpg), public domain |
+| `shadowlandd.jpg` | Shadowland, September 1919, A. M. Hopfmüller | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Shadowland_cover_1919_Sep.jpg), public domain |
+| `shadowlande.jpg` | Shadowland, November 1919 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Shadowland_cover_1919_Nov.jpg), public domain |
+| `shadowlandf.jpg` | Shadowland, December 1919, A. M. Hopfmüller | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Shadowland_cover_1919_Dec.jpg), public domain |
+| `shadowlandg.jpg` | Shadowland, January 1920 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Shadowland_cover_Jan_1920.jpg), public domain |
+| `shadowlandh.jpg` | Shadowland, July 1920, A. M. Hopfmüller | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Shadowland_cover_Jul_1920.jpg), public domain |
+| `shadowlandi.jpg` | Shadowland, January 1923, A. M. Hopfmüller | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Shadowland_cover_Jan_1923.jpg), public domain |
+| `shadowlandj.jpg` | Shadowland, March 1923, A. M. Hopfmüller | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Shadowland_cover_Mar_1923.jpg), public domain |
+| `shadowlandk.jpg` | Shadowland, April 1923, A. M. Hopfmüller | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Shadowland_cover_Apr_1923.jpg), public domain |
+| `shadowlandl.jpg` | Shadowland, May 1923, A. M. Hopfmüller | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Shadowland_cover_May_1923.jpg), public domain |
+| `shadowlandm.jpg` | Shadowland, June 1923, A. M. Hopfmüller | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Shadowland_cover_Jun_1923.jpg), public domain |
+| `shadowlandn.jpg` | Shadowland, July 1923, A. M. Hopfmüller | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Shadowland_cover_Jul_1923.jpg), public domain |
+| `shadowlando.jpg` | Shadowland, August 1923, A. M. Hopfmüller | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Shadowland_cover_Aug_1923.jpg), public domain |
+| `shadowlandp.jpg` | Shadowland, November 1921, A. M. Hopfmüller | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Shadowland_cover_November_1921.jpg), public domain |
+| `yorkera.jpg` | The New Yorker, 28 February 1925 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:TheNewYorker28Feb1925.jpg), public domain |
+| `yorkerb.jpg` | The New Yorker, 21 March 1925 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:TheNewYorker21Mar1925.jpg), public domain |
+| `yorkerc.jpg` | The New Yorker, 28 March 1925 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:TheNewYorker28Mar1925.jpg), public domain |
+| `yorkerd.jpg` | The New Yorker, 2 May 1925 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:TheNewYorker2May1925.jpg), public domain |
+| `yorkere.jpg` | The New Yorker, 11 September 1926 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:TheNewYorker11Sep1926.jpg), public domain |
+| `yorkerf.jpg` | The New Yorker, 17 April 1926 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:TheNewYorker17Apr1926.jpg), public domain |
+| `yorkerg.jpg` | The New Yorker, 24 March 1928 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:TheNewYorker24Mar1928.jpg), public domain |
+| `yorkerh.jpg` | The New Yorker, 7 March 1925 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:TheNewYorker7Mar1925.jpg), public domain |
+| `yorkeri.jpg` | The New Yorker, 12 September 1925 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:TheNewYorker12Sep1925.jpg), public domain |
+| `yorkerj.jpg` | The New Yorker, 26 September 1925 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:TheNewYorker26Sep1925.jpg), public domain |
+| `yorkerk.jpg` | The New Yorker, 5 June 1926 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:TheNewYorker5Jun1926.jpg), public domain |
+| `yorkerl.jpg` | The New Yorker, 3 April 1926 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:TheNewYorker3Apr1926.jpg), public domain |
+| `yorkerm.jpg` | The New Yorker, 30 January 1926 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:TheNewYorker30Jan1926.jpg), public domain |
+| `voguea.jpg` | Vogue, April 1918, George Wolfe Plank | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vogue_cover_April_1st,_1918,_by_George_Wolfe_Plank.jpg), public domain |
+| `vogueb.jpg` | Vogue, November 1915, George Wolfe Plank | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vogue_cover_November_1st,_1915,_by_George_Wolfe_Plank.jpg), public domain |
+| `voguec.jpg` | Vogue, August 1916, George Wolfe Plank | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vogue_cover_August_1st,_1916,_by_George_Wolfe_Plank.jpg), public domain |
+| `vogued.jpg` | Vogue, July 1919, Helen Dryden | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vogue_cover,_July_1st,_1919,_by_Helen_Dryden.jpg), public domain |
+| `voguee.jpg` | Vogue, June 1920, Helen Dryden | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vogue_cover,_June_1st,_1920,_by_Helen_Dryden.jpg), public domain |
+| `voguef.jpg` | Vogue, November 1912, Helen Dryden | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vogue_cover,_November_1st,_1912,_by_Helen_Dryden.jpg), public domain |
+| `vogueg.jpg` | Vogue, March 1921 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cover_of_Vogue,_March_1921.jpg), CC0 |
+| `vogueh.jpg` | Vogue, October 1913 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cover_of_Vogue,_Oct._1913.jpg), CC0 |
+| `voguei.jpg` | Vogue, July 1916 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cover_of_Vogue,_July_15,_1916.jpg), CC0 |
+| `voguej.jpg` | Vogue, July 1914 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cover_of_Vogue,_July_1914.jpg), CC0 |
+| `voguek.jpg` | Vogue, January 1922 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cover_of_Vogue,_Jan._15,_1922.jpg), CC0 |
+| `vanitya.jpg` | Vanity Fair, December 1919, Georges Lepape | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vanity_Fair_cover_by_Georges_Lepape_1919.jpg), public domain |
+| `vanityb.jpg` | Vanity Fair, April 1921, John Held, Jr. | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:JohnHeld_VanityFair_1921_edit.jpg), public domain |
+| `vanityc.jpg` | Vanity Fair, December 1914, Harriet Fish | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vanity_Fair_December_1914_Cover_Harriet_Fish.jpg), public domain |
+| `popscia.jpg` | Popular Science, May 1924 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:PopularScienceMay1924.png), public domain |
+| `popscib.jpg` | Popular Science, September 1917 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Popular_Science_1917-09.jpg), public domain |
+| `popscic.jpg` | Popular Science, April 1925 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:PopularScienceApril1925.png), public domain |
+| `popscid.jpg` | Popular Science, February 1925 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:PopularScienceFebruary1925.png), public domain |
+| `popscie.jpg` | Popular Science, December 1923 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:PopularScienceDecember1923.png), public domain |
+| `popscif.jpg` | Popular Science, April 1920 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Popular_Science_1920-04.jpg), public domain |
+| `popscig.jpg` | Popular Science, November 1924 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:PopularScienceNovember1924.png), public domain |
+| `popscih.jpg` | Popular Science, August 1925 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:PopularScienceAugust1925.png), public domain |
+| `popmecha.jpg` | Popular Mechanics, January 1923 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:PopularMechanicsJanuary1923.png), public domain |
+| `fortunea.jpg` | Fortune, 1929, Stark Davis | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Stark_Davis,_Fortune_front_cover,_1929.jpg), public domain |
+| `fortuneb.jpg` | Fortune, 1930 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Fortune_-_1930.02_-_Cover.png), public domain |
+| `inventiona.jpg` | Science and Invention, July 1925, Experimenter Publishing | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Science_and_Invention_July_1925_cover_%28cropped%29.jpg), public domain |
+| `inventionb.jpg` | Science and Invention, November 1928, Experimenter Publishing | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Science_And_Invention_Nov_1928_Cover.png), public domain |
+| `inventionc.jpg` | Science and Invention, September 1927 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Science_and_Invention_1927-09.jpg), public domain |
+| `sunseta.jpg` | Sunset, April 1914 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sunset_April_1914.jpg), public domain |
+| `sunsetb.jpg` | Sunset, August 1914 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sunset_August_1914.jpg), public domain |
+| `sunsetc.jpg` | Sunset, February 1905 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sunset_February_1905.jpg), public domain |
+| `sunsetd.jpg` | Sunset, February 1915 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sunset_February_1915.jpg), public domain |
+| `sunsete.jpg` | Sunset, June 1904 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sunset_June_1904.jpg), public domain |
+| `sunsetf.jpg` | Sunset, November 1913 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sunset_November_1913.jpg), public domain |
+| `sunsetg.jpg` | Sunset, October 1914 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sunset_October_1914.jpg), public domain |
+| `goodhousea.jpg` | Good Housekeeping, 1917, The International Magazine Company | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Good_Housekeeping-Vol._65-0619.png), public domain |
+| `goodhouseb.jpg` | Good Housekeeping, November 1929, Jessie Willcox Smith | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Good_House_Keeping_Cover_November,_1929.jpg), public domain |
+| `ladiesa.jpg` | Ladies’ Home Journal, July 1923, The Curtis Publishing Company | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ladies_Home_Journal_cover_July_1923.png), public domain |
+| `ladiesb.jpg` | Ladies’ Home Journal, July 1924, The Curtis Publishing Company | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ladies_home_journal_july_1924_cover.jpg), public domain |
+| `ladiesc.jpg` | Ladies’ Home Journal, December 1924, The Curtis Publishing Company | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ladies_home_journal_december_1924_christmas.jpg), public domain |
+| `bazara.jpg` | Harper’s Bazar, February 1921, Erté | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Harpers_Bazar_-_cover_-_February_1921_-_Ert%C3%A9.jpg), public domain |
+| `bazarb.jpg` | Harper’s Bazar, June 1913 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Harper%27s_Bazar_June_1913_cover.jpg), public domain |
+| `bazarc.jpg` | Harper’s Bazar, April 1913, Emilie Benson Knipe | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Harper%27s_Bazar_April_1913_cover.jpg), public domain |
+
 # Where the words come from
 
 The papers are drawn by `public/scraps.js` and are make-believe. The words on the quotes, letters, cards and tickets are real: each was checked against the book or letter itself, or against Wikiquote, a publisher, a museum or a library. Please check a new line the same way before adding it.

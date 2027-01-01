@@ -6,7 +6,7 @@ const SIZES={wide:['Landscape',1600,1000],tall:['Portrait',1000,1400],square:['S
 // A board that was dragged to its own size keeps it in w and h
 const sizeOf=b=>b.size==='custom'&&b.w>0&&b.h>0?['Your size',b.w,b.h]:SIZES[b.size]||SIZES.wide;
 
-const loadImg=src=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=src});
+const HOME_SITE='https://sparkledream.github.io/',loadImg=src=>new Promise((ok,no)=>{const i=new Image;if(src.startsWith(HOME_SITE))i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=no;i.src=src});
 const toBlob=(c,t,q)=>new Promise(r=>c.toBlob(r,t,q));
 const grain=loadImg('paper.jpg').catch(()=>null);
 async function drawWord(p){const f=FONTS[p.font]||FONTS[0],font=f[1]+' 110px "'+f[0]+'"',[bg,ink]=COLS[p.col]||COLS[0];

@@ -652,7 +652,7 @@ async function openCut(id){try{ph=await pic(src=T.get(id).img)}catch(e){return t
 // Reopen a piece on its photo with its outline. Pieces cut before outlines were kept can still be trimmed smaller.
 // A piece of famous art opens on the whole picture, which then joins the uploads
 const whole=new Map();
-async function recutArt(id,p){try{const {cut}=(await art(p).p).el;if(!T.has(whole.get(p.text))){const r=await fetch('scraps/'+p.text+'.jpg');if(!r.ok)throw 0;whole.set(p.text,await addPhoto(await r.blob()))}
+async function recutArt(id,p){try{const {cut}=(await art(p).p).el;if(!T.has(whole.get(p.text))){const r=await fetch(picUrl(p.text));if(!r.ok)throw 0;whole.set(p.text,await addPhoto(await r.blob()))}
   ph=await pic(src=T.get(whole.get(p.text)).img);old=false;$('edge').checked=cut.e;re={id,box:null};begin(cut);re.box=extent(pts,cut.e)}catch(e){toast('That picture could not be opened.')}}
 // A clipping opens on the whole page it was torn from. The page is only kept once the piece has been cut again
 async function recutPage(id,p){try{const c=await drawScrap(p),page=c.page||c,b=await toBlob(page,'image/webp',.92);ph=await loadImg(URL.createObjectURL(b));src=uid();old=false;

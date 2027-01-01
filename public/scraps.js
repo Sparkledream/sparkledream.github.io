@@ -41,6 +41,15 @@ const PAGE='In a minute or two the Caterpillar took the hookah out of its mouth 
 const LOOKS={art:['Art',380],clip:['Clipping',430],snip:['Cut-out word',300],print:['Portrait',360],poster:['Poster',350],letter:['Letter',430],book:['Library card',440],fortune:['Fortune',620],quote:['Quote',420],define:['Word card',430],ticket:['Ticket',430],pass:['Boarding pass',560],receipt:['Receipt',270],news:['News clipping',400],note:['Note',330],postmark:['Postmark',380],library:['Library slip',250],key:['Key tag',190],stamp:['Stamp',210]};
 const scrapName=p=>p.look==='art'?(ART[p.text]||['Art']).slice(0,2).join(', '):LOOKS[p.look]?.[0]+': '+p.text.split(' / ').slice(0,{stamp:1,print:2,clip:1}[p.look]||9).join(', ');
 
+// What this browser has already been shown. A clipping counts as seen by its picture and by its words, so neither comes back in another cut
+const seenIn=({look,text})=>{const t=text.split(' / '),c=s=>s.trim().toLowerCase();return look==='art'?['p:'+text]:look==='clip'?['p:'+t[2],'h:'+c(t[0])]:look==='snip'?['w:'+c(text)]:['print','stamp'].includes(look)?['p:'+t[2],'t:'+c(t[0])]:['t:'+c(text)]};
+const seen={L:new Set,brief:s=>s[1]===':'&&s.length>14?s.slice(0,2)+[...s].reduce((h,x)=>Math.imul(h^x.codePointAt(0),16777619)>>>0,2166136261).toString(36):s,
+  read(){if(this.off)return;try{const v=JSON.parse(localStorage.vbSeen||'[]');if(Array.isArray(v))this.L=new Set(v)}catch(e){this.off=true}},
+  has(s){return this.L.has(this.brief(s))},
+  add(list){this.read();for(const s of list)this.L.add(this.brief(s));this.save()},
+  clear(){this.L=new Set;this.save()}, // only when somebody asks to start over
+  save(){try{localStorage.vbSeen=JSON.stringify([...this.L])}catch(e){this.off=true}}}; // nowhere to keep it: it lasts as long as the page
+
 // How wide a freshly drawn scrap should be on the board. `k` is how much paper it has around its words
 function scrapWidth(p,c){const a=c.width/c.height;return p.look==='art'?Math.min(LOOKS.art[1]*Math.sqrt(a),620,560*a):LOOKS[p.look][1]*(c.k||1)}
 
